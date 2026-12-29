@@ -1349,6 +1349,47 @@
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 10px; background: #fff; }
 
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 280;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .qr-modal.open { display: flex; }
+    .qr-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 26px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .qr-card h3 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 900; }
+    .qr-card p { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
+    .qr-card img {
+      width: 240px;
+      height: 240px;
+      display: block;
+      margin: 0 auto 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fff;
+    }
+    .qr-url {
+      font-size: 0.76rem;
+      color: var(--coral-dark);
+      word-break: break-all;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .qr-actions { display: flex; gap: 8px; justify-content: center; }
+
     .toast-msg {
       position: fixed;
       bottom: 20px;
@@ -1400,7 +1441,7 @@
       * { animation: none !important; transition: none !important; }
       body { background: #fff !important; font-size: 9pt; }
       .site-header, .filter-bar, .shop-controls, .add-item-bar, .mode-bar,
-      .focus-overlay, .lightbox, .toast-msg, .card-done-btn, .custom-del,
+      .focus-overlay, .lightbox, .qr-modal, .toast-msg, .card-done-btn, .custom-del,
       #tab-recettes .recipes-grid { display: none !important; }
       .page-wrap { max-width: none; padding: 0; }
       .section { display: block !important; opacity: 1 !important; page-break-before: always; }
@@ -1486,6 +1527,10 @@
         <button class="sync-pill live" id="syncPill" onclick="showSyncInfo()" title="Synchronisation partagée temps réel">
           <span class="sync-dot"></span>
           <span id="syncText">En direct</span>
+        </button>
+        <button class="btn" onclick="openQrModal()" title="Afficher le QR Code à scanner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-1"/><path d="M14 20h7"/></svg>
+          <span class="btn-label-hide-sm">QR</span>
         </button>
         <button class="btn" onclick="window.print()" title="Imprimer ou exporter le guide complet en PDF">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1810,6 +1855,18 @@
     <div class="focus-content" id="focusBody"></div>
   </div>
 
+  <div class="qr-modal" id="qrModal" onclick="if(event.target===this) closeQrModal()">
+    <div class="qr-card">
+      <h3>Scanner pour ouvrir le guide</h3>
+      <p>Scannez ce QR Code avec l’appareil photo d’un téléphone pour rejoindre la cuisine en direct.</p>
+      <img src="QR-Code-Reveillon-31.png" alt="QR Code Réveillon 31" />
+      <div class="qr-url">https://julberthier.github.io/reveillon-31-decembre/</div>
+      <div class="qr-actions">
+        <button class="btn btn-coral btn-sm" onclick="copySiteLink()">Copier le lien</button>
+        <button class="btn btn-sm" onclick="closeQrModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
     <img id="lightboxImg" src="" alt="Agrandissement photo recette" />
   </div>
@@ -3393,10 +3450,24 @@
       document.getElementById('lightbox').classList.add('open');
     }
 
+    function openQrModal() {
+      document.getElementById('qrModal').classList.add('open');
+    }
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.remove('open');
+    }
+    function copySiteLink() {
+      navigator.clipboard.writeText('https://julberthier.github.io/reveillon-31-decembre/')
+        .then(() => showToast('Lien du site copié !'))
+        .catch(() => showToast('Copie impossible sur ce navigateur.'));
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const qr = document.getElementById('qrModal');
         const lb = document.getElementById('lightbox');
-        if (lb.classList.contains('open')) lb.classList.remove('open');
+        if (qr.classList.contains('open')) closeQrModal();
+        else if (lb.classList.contains('open')) lb.classList.remove('open');
         else if (ui.focusId) closeFocus();
       }
     });

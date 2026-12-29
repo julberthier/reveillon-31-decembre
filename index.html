@@ -3,678 +3,1343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Réveillon 31 Décembre · Tour du Monde Apéro Dînatoire (13 pers.)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Réveillon 31 · Carnet de Cuisine Collaboratif (13 pers.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --surface-alt: #f4efe6;
-      --text: #1c1917;
-      --muted: #57534e;
-      --border: #e7dfd3;
-      --gold: #b8860b;
-      --gold-soft: #fef5dc;
-      --accent: #1e293b;
-      --p1: #0f766e; --p1-bg: #ccfbf1;
-      --p2: #1d4ed8; --p2-bg: #dbeafe;
-      --p3: #c2410c; --p3-bg: #ffedd5;
-      --p4: #be123c; --p4-bg: #ffe4e6;
-      --p5: #6d28d9; --p5-bg: #ede9fe;
-      --shadow: 0 8px 26px rgba(28, 25, 23, 0.06);
-      --radius: 16px;
-    }
-    [data-theme="dark"] {
-      --bg: #111318;
-      --surface: #191d26;
-      --surface-alt: #222836;
-      --text: #f3f0ea;
-      --muted: #a6adbb;
-      --border: #2c3445;
-      --gold: #e5b94c;
-      --gold-soft: #2e2614;
-      --accent: #f3f0ea;
-      --p1: #2dd4bf; --p1-bg: rgba(45,212,191,0.14);
-      --p2: #60a5fa; --p2-bg: rgba(96,165,250,0.14);
-      --p3: #fb923c; --p3-bg: rgba(251,146,60,0.14);
-      --p4: #fb7185; --p4-bg: rgba(251,113,133,0.14);
-      --p5: #a78bfa; --p5-bg: rgba(167,139,250,0.14);
-      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --bg: #F6F6F6;
+      --white: #FFFFFF;
+      --surface-2: #F2F2F2;
+      --coral: #FF6F61;
+      --coral-dark: #E85244;
+      --coral-soft: #FFF1EF;
+      --coral-border: #FFD4CF;
+      --text: #222222;
+      --text-2: #525252;
+      --muted: #767676;
+      --border: #E6E6E6;
+      --border-soft: #EFEFEF;
+      --green: #18984C;
+      --green-dark: #147D3E;
+      --green-soft: #ECFDF3;
+      --green-border: #BBF7D0;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.12);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+    body.modal-open { overflow: hidden; }
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    button, input, select { font-family: inherit; }
+    a { color: var(--coral-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    /* Top Nav */
-    .topbar {
+    /* ===== HEADER (MARMITON STYLE) ===== */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(12px);
+      z-index: 60;
+      background: var(--white);
       border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
     }
-    .topbar-inner {
-      max-width: 1280px;
+    .header-top {
+      max-width: 1240px;
       margin: 0 auto;
       padding: 10px 18px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 14px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-    .brand-badge {
-      background: linear-gradient(135deg, #c79526, #8f6310);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      flex-shrink: 0;
     }
-    .tab-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
-    .tab-btn.active {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
-    .actions { display: flex; gap: 8px; align-items: center; }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 13px;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      background: var(--coral);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand-name span { color: var(--coral); }
+    .brand-sub {
+      font-size: 0.72rem;
       font-weight: 600;
+      color: var(--muted);
+    }
+
+    .header-search {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .header-search svg {
+      position: absolute;
+      left: 13px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .header-search input {
+      width: 100%;
+      height: 40px;
+      padding: 0 34px 0 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .header-search input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--coral);
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       cursor: pointer;
-      transition: 0.18s ease;
+      display: none;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .search-clear.show { display: grid; }
+    .search-clear:hover { background: var(--border); color: var(--text); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--green-border);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .btn:hover { border-color: var(--gold); }
-    .btn-gold {
-      background: linear-gradient(135deg, #c79526, #9c6e12);
-      color: #fff;
-      border: none;
+    .sync-pill.syncing {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
     }
-    .btn-gold:hover { filter: brightness(1.07); }
+    .sync-pill.offline {
+      border-color: #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .sync-pill.live .sync-dot {
+      animation: pulseDot 2.2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
 
-    /* Hero */
-    .hero {
-      max-width: 1280px;
-      margin: 22px auto 12px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg); border-color: #D4D4D4; }
+    .btn-coral {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+    .btn-coral:hover { background: var(--coral-dark); border-color: var(--coral-dark); color: #fff; }
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .btn-green:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+    .btn-green-outline {
+      background: var(--white);
+      border: 1.5px solid var(--green);
+      color: var(--green-dark);
+    }
+    .btn-green-outline:hover { background: var(--green-soft); }
+    .btn-sm { height: 32px; padding: 0 11px; font-size: 0.78rem; }
+
+    /* Nav tabs row (Marmiton underline style) */
+    .header-nav-wrap {
+      border-top: 1px solid var(--border-soft);
+      background: var(--white);
+    }
+    .header-nav {
+      max-width: 1240px;
+      margin: 0 auto;
       padding: 0 18px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .hero-card {
-      background: linear-gradient(135deg, #171c28 0%, #262133 55%, #2f2319 100%);
-      color: #fbf7f0;
-      border-radius: 24px;
-      padding: 30px 32px;
+    .header-nav::-webkit-scrollbar { display: none; }
+    .nav-tab {
       position: relative;
-      overflow: hidden;
-      box-shadow: 0 16px 42px rgba(17, 19, 24, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
     }
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 86% 18%, rgba(229,185,76,0.24), transparent 48%);
-      pointer-events: none;
+    .nav-tab:hover { color: var(--coral); }
+    .nav-tab.active {
+      color: var(--coral);
+      border-bottom-color: var(--coral);
     }
-    .hero-top {
+    .tab-count {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .nav-tab.active .tab-count {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+    }
+    .tab-count.done-all {
+      background: var(--green-soft) !important;
+      color: var(--green-dark) !important;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .page-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 18px 72px;
+    }
+
+    /* Compact Live Dashboard Strip */
+    .dash-strip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .dash-meters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .meter-card {
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .meter-card:hover { background: var(--bg); }
+    .meter-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      align-items: baseline;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+    .meter-label { font-weight: 700; color: var(--text); }
+    .meter-val { font-weight: 800; color: var(--coral-dark); font-size: 0.84rem; }
+    .meter-val.complete { color: var(--green-dark); }
+    .bar-bg {
+      height: 7px;
+      border-radius: 999px;
+      background: #ECECEC;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--coral);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .bar-fill.green { background: var(--green); }
+    .dash-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
       flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
+      gap: 8px 18px;
+      font-size: 0.8rem;
+      color: var(--text-2);
     }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-      line-height: 1.15;
-      color: #fff7e6;
-    }
-    .hero p {
-      margin: 0;
-      color: #d7d2c9;
-      max-width: 720px;
-      font-size: 0.96rem;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 22px;
-      position: relative;
-      z-index: 1;
-    }
-    .kpi {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-    .kpi .num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #f6d379;
-      line-height: 1.2;
-    }
-    .kpi .lbl {
-      font-size: 0.78rem;
-      color: #d8d3ca;
-      margin-top: 2px;
-    }
+    .dash-meta strong { color: var(--text); }
 
-    /* Main Layout */
-    main {
-      max-width: 1280px;
-      margin: 0 auto 60px;
-      padding: 10px 18px;
-    }
-    .section { display: none; animation: fadeIn 0.2s ease; }
+    /* Sections */
+    .section { display: none; }
     .section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-    .sec-head {
+    .sec-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 14px;
       flex-wrap: wrap;
-      margin: 18px 0 16px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .sec-head h2 {
+    .sec-header h2 {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.015em;
     }
-    .sec-head .sub {
+    .sec-sub {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin: 4px 0 0;
     }
 
-    .card {
-      background: var(--surface);
+    /* ===== FILTER PILLS BAR ===== */
+    .filter-bar {
+      background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .alert-bar {
-      background: var(--gold-soft);
-      border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 0.89rem;
+      padding: 12px 14px;
       margin-bottom: 18px;
       display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+    .fpill {
+      height: 33px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .fpill:hover { border-color: var(--coral); color: var(--coral-dark); }
+    .fpill.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+    .fpill.done-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .fselect {
+      height: 33px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fselect:focus { outline: none; border-color: var(--coral); }
+
+    /* ===== MARMITON RECIPE CARDS GRID ===== */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+      gap: 18px;
+    }
+    .recipe-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .recipe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: #D5D5D5;
+    }
+    .recipe-card.is-done {
+      border-color: var(--green-border);
+      background: #FAFFFC;
+    }
+    .card-thumb {
+      position: relative;
+      height: 186px;
+      background: #EFEFEF;
+      overflow: hidden;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .card-thumb img[src$=".svg"] {
+      object-fit: contain;
+      background: #1B2030;
+      padding: 6px;
+    }
+    .recipe-card:hover .card-thumb img { transform: scale(1.03); }
+    .recipe-card.is-done .card-thumb img { opacity: 0.62; }
+
+    .thumb-escale {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .thumb-j1 {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(34, 34, 34, 0.84);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-done-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: all 0.14s;
+      z-index: 2;
+    }
+    .card-done-btn:hover {
+      border-color: var(--green);
+      color: var(--green-dark);
+      background: var(--green-soft);
+    }
+    .card-done-btn.done {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .card-done-btn.done:hover {
+      background: var(--green-dark);
     }
 
-    /* Badges */
-    .badge {
+    .card-body {
+      padding: 13px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .recipe-card.is-done .card-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.8rem;
+      color: var(--text-2);
+    }
+    .meta-item {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
+    }
+    .meta-item svg { color: var(--coral); flex-shrink: 0; }
+    .card-step-progress {
+      font-size: 0.75rem;
       font-weight: 700;
-      white-space: nowrap;
-    }
-    .b-p1 { color: var(--p1); background: var(--p1-bg); }
-    .b-p2 { color: var(--p2); background: var(--p2-bg); }
-    .b-p3 { color: var(--p3); background: var(--p3-bg); }
-    .b-p4 { color: var(--p4); background: var(--p4-bg); }
-    .b-p5 { color: var(--p5); background: var(--p5-bg); }
-    .b-neutral { color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); }
-    .b-gold { color: #855c06; background: #fef0c7; }
-    [data-theme="dark"] .b-gold { color: #f6d379; background: rgba(229,185,76,0.18); }
-
-    /* Mindmap */
-    .mindmap-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-    .mindmap-svg {
-      width: 100%;
-      min-width: 960px;
-      height: auto;
-      display: block;
-    }
-    .mm-node { cursor: pointer; transition: opacity 0.15s; }
-    .mm-node:hover { opacity: 0.85; }
-
-    /* Already Planned & Escales summary */
-    .escales-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-    .escale-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-    .escale-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.12rem;
-      display: flex;
-      justify-content: space-between;
+      color: var(--coral-dark);
+      background: var(--coral-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      width: fit-content;
     }
-    .escale-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
-    .escale-list li {
-      font-size: 0.87rem;
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 6px 8px;
-      border-radius: 9px;
-      background: var(--surface-alt);
-      cursor: pointer;
+      font-size: 0.78rem;
     }
-    .escale-list li:hover { outline: 1px solid var(--gold); }
-
-    /* Roadmap & Appliance Matrix */
-    .timeline-table-wrap { overflow-x: auto; }
-    table.matrix {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 820px;
-      font-size: 0.85rem;
-    }
-    table.matrix th, table.matrix td {
-      border: 1px solid var(--border);
-      padding: 10px 11px;
-      vertical-align: top;
-      text-align: left;
-    }
-    table.matrix th {
-      background: var(--surface-alt);
+    .poste-tag {
+      background: var(--surface-2);
+      color: var(--text-2);
+      padding: 3px 8px;
+      border-radius: 6px;
       font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
-    table.matrix td.time-col {
+    .open-link {
+      color: var(--coral-dark);
       font-weight: 800;
-      white-space: nowrap;
-      width: 105px;
-      color: var(--gold);
-      background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface));
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
-    .slot {
-      padding: 6px 8px;
-      border-radius: 8px;
-      margin-bottom: 5px;
-      font-size: 0.82rem;
-      line-height: 1.35;
-    }
-    .slot:last-child { margin-bottom: 0; }
-    .slot-oven { background: rgba(194,65,12,0.12); border-left: 3px solid var(--p3); }
-    .slot-af { background: rgba(109,40,217,0.12); border-left: 3px solid var(--p5); }
-    .slot-pan { background: rgba(190,18,60,0.11); border-left: 3px solid var(--p4); }
-    .slot-cold { background: rgba(15,118,110,0.11); border-left: 3px solid var(--p1); }
 
-    .roadmap-list { display: flex; flex-direction: column; gap: 10px; }
-    .rm-item {
+    .done-divider {
+      grid-column: 1 / -1;
       display: flex;
+      align-items: center;
       gap: 12px;
-      align-items: flex-start;
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      margin: 6px 0 -2px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
-    .rm-item.checked { opacity: 0.55; text-decoration: line-through; }
-    .rm-item input[type="checkbox"] {
+    .done-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--green-border);
+    }
+
+    /* ===== FULL-SCREEN RECIPE FOCUS MODAL (MARMITON CUISINE MODE) ===== */
+    .focus-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .focus-overlay.open { display: flex; }
+
+    .focus-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+    .focus-topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .focus-crumb {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .focus-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .focus-content {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .focus-hero {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .focus-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #EFEFEF;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .focus-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .focus-photo img[src$=".svg"] {
+      object-fit: contain;
+      background: #1B2030;
+      padding: 8px;
+    }
+    .focus-photo-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .focus-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--coral-dark);
+      margin-bottom: 6px;
+    }
+    .focus-kicker .creator-sep { color: var(--muted); font-weight: 600; }
+    .focus-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .focus-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .fstat {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .fstat-lbl {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .fstat-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .focus-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .panel-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .panel-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: -4px 0 12px;
+    }
+
+    .ing-check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ing-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      transition: background 0.12s;
+    }
+    .ing-row:hover { background: var(--bg); }
+    .ing-row.checked {
+      background: var(--green-soft);
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .ing-row input {
       width: 19px;
       height: 19px;
       margin-top: 2px;
-      accent-color: var(--gold);
+      accent-color: var(--green);
       cursor: pointer;
       flex-shrink: 0;
     }
-    .rm-time { font-weight: 800; color: var(--gold); min-width: 96px; font-size: 0.86rem; }
 
-    /* Stations (5 Postes) */
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-alt);
+    .steps-focus-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--white);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .step-row:hover { border-color: var(--coral-border); background: #FFFDFD; }
+    .step-row.is-next {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+    .step-row.done {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-row.done .step-num {
+      background: var(--green);
+    }
+    .step-text {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .step-row.done .step-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .chef-tip {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      font-size: 0.9rem;
+      color: #78350F;
+    }
+    .chef-tip strong { color: #92400E; }
+
+    .focus-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    /* ===== SHOPPING LIST (PERMANENT SHARED) ===== */
+    .shop-controls {
+      background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .add-item-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .add-item-bar input[type="text"] {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .add-item-bar input[type="text"]:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--coral);
+    }
+    .add-item-name { flex: 1; min-width: 180px; }
+    .add-item-qty { width: 130px; }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .aisle-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .aisle-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .aisle-head h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .aisle-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      white-space: nowrap;
+    }
+    .aisle-badge.done {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .shop-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
       gap: 4px;
     }
-    .mode-switch button {
+    .shop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .shop-item:hover { background: var(--bg); }
+    .shop-item.checked {
+      opacity: 0.56;
+      background: #FAFAFA;
+    }
+    .shop-item.checked .item-name,
+    .shop-item.checked .item-qty {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .shop-item input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .shop-item-body { flex: 1; font-size: 0.9rem; line-height: 1.38; }
+    .item-qty { font-weight: 800; color: var(--coral-dark); }
+    .item-name { font-weight: 600; color: var(--text); }
+    .item-for { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .custom-del {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .custom-del:hover { background: #FEE2E2; color: #B91C1C; }
+
+    /* ===== STATIONS (5 POSTES) ===== */
+    .mode-bar {
+      display: inline-flex;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-bar button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
       font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-2);
       cursor: pointer;
     }
-    .mode-switch button.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-
+    .mode-bar button.active {
+      background: var(--coral);
+      color: #fff;
+    }
+    .notice-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #78350F;
+    }
     .stations-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
       gap: 16px;
     }
     .station-card {
-      background: var(--surface);
+      background: var(--white);
       border: 1px solid var(--border);
-      border-top: 5px solid var(--gold);
+      border-top: 4px solid var(--coral);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .station-card[data-p="1"] { border-top-color: var(--p1); }
-    .station-card[data-p="2"] { border-top-color: var(--p2); }
-    .station-card[data-p="3"] { border-top-color: var(--p3); }
-    .station-card[data-p="4"] { border-top-color: var(--p4); }
-    .station-card[data-p="5"] { border-top-color: var(--p5); }
-    .station-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .station-card h3 { margin: 4px 0 2px; font-size: 1.2rem; }
-    .chef-input {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1px dashed var(--border);
-      border-radius: 9px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .station-tasks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
-    .station-tasks li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 0.86rem;
-      padding: 7px 9px;
-      border-radius: 9px;
-      background: var(--surface-alt);
-    }
-    .station-tasks li.done { opacity: 0.52; text-decoration: line-through; }
-    .station-tasks input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0; }
-    .station-recipes { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; border-top: 1px solid var(--border); }
-    .mini-chip {
-      font-size: 0.76rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .mini-chip:hover { border-color: var(--gold); }
+    .station-card.p1 { border-top-color: #0D9488; }
+    .station-card.p2 { border-top-color: #2563EB; }
+    .station-card.p3 { border-top-color: #EA580C; }
+    .station-card.p4 { border-top-color: #DB2777; }
+    .station-card.p5 { border-top-color: #7C3AED; }
+    .station-card.absorbed { opacity: 0.62; border-style: dashed; }
 
-    /* Shopping List */
-    .shop-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .progress-wrap {
-      flex: 1;
-      min-width: 220px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-    }
-    .progress-bar-bg {
-      height: 8px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #0f766e, #c79526);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
-    }
-    .aisle-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-    .aisle-card h3 {
-      margin: 0 0 12px;
-      font-size: 1.08rem;
+    .station-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .shop-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
-    .shop-item {
-      display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 7px 8px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      transition: 0.15s;
     }
-    .shop-item:hover { background: var(--surface-alt); }
-    .shop-item.checked { opacity: 0.48; }
-    .shop-item.checked .item-name { text-decoration: line-through; }
-    .shop-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: #0f766e; cursor: pointer; flex-shrink: 0; }
-    .item-qty { font-weight: 800; color: var(--gold); }
-    .item-for { display: block; font-size: 0.75rem; color: var(--muted); }
-
-    /* Recipes */
-    .recipe-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-      align-items: center;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 210px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.88rem;
-    }
-    .filter-select {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .recipes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
-      gap: 18px;
-    }
-    .recipe-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-    .recipe-media {
-      position: relative;
-      height: 225px;
-      background: #171923;
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-    .recipe-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-    .recipe-media img[src$=".svg"] {
-      object-fit: contain;
-      background: #141824;
-      padding: 4px;
-    }
-    .recipe-media:hover img { transform: scale(1.03); }
-    .recipe-media .escale-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(17,19,24,0.82);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      backdrop-filter: blur(4px);
-    }
-    .recipe-media .yield-pill {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(199,149,38,0.94);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    .station-num {
+      font-size: 0.72rem;
       font-weight: 800;
-    }
-    .recipe-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      flex: 1;
-    }
-    .recipe-body h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ing-box {
-      background: var(--surface-alt);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.84rem;
-    }
-    .ing-box h4, .steps-box h4 {
-      margin: 0 0 6px;
-      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
     }
-    .ing-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
-    .steps-box ol { margin: 0; padding-left: 18px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 5px; }
-    .tip-box {
-      margin-top: auto;
-      background: var(--gold-soft);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.8rem;
-      border-left: 3px solid var(--gold);
+    .station-card h3 {
+      margin: 2px 0 4px;
+      font-size: 1.15rem;
+      font-weight: 900;
     }
-    .recipe-foot {
+    .station-zone { font-size: 0.82rem; color: var(--text-2); }
+    .station-gear {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .chef-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .chef-input:focus { outline: none; background: var(--white); border-color: var(--coral); }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.86rem;
+      line-height: 1.42;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .task-row:hover { background: var(--bg); }
+    .task-row.done {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .task-row input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-time {
+      font-weight: 800;
+      color: var(--coral-dark);
+      white-space: nowrap;
+    }
+    .task-row.done .task-time { color: var(--green-dark); }
+
+    .station-recipes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .rec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .rec-chip:hover { border-color: var(--coral); color: var(--coral-dark); background: var(--coral-soft); }
+    .rec-chip.done {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      text-decoration: line-through;
+    }
+
+    /* ===== PLANNING & ESCALES ===== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rm-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .rm-row:hover { background: var(--bg); }
+    .rm-row.done {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .rm-row input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rm-time {
+      font-weight: 800;
+      color: var(--coral-dark);
+      min-width: 118px;
+      flex-shrink: 0;
+    }
+    .rm-row.done .rm-time { color: var(--green-dark); }
+
+    /* Appliance Matrix */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table.matrix {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    table.matrix th {
+      background: var(--bg);
+      color: var(--text);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+    }
+    table.matrix td {
+      padding: 10px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+    }
+    table.matrix tr:last-child td { border-bottom: none; }
+    table.matrix td:last-child { border-right: none; }
+    .time-col { font-weight: 800; color: var(--coral-dark); white-space: nowrap; background: #FAFAFA; width: 112px; }
+    .slot { padding: 7px 9px; border-radius: 8px; margin-bottom: 6px; line-height: 1.4; }
+    .slot:last-child { margin-bottom: 0; }
+    .slot-oven { background: #FFF2F0; border-left: 3px solid var(--coral); }
+    .slot-af { background: #F5F3FF; border-left: 3px solid #7C3AED; }
+    .slot-pan { background: #FFFBEB; border-left: 3px solid #D97706; }
+    .slot-cold { background: #F0F9FF; border-left: 3px solid #0284C7; }
+
+    /* Escales Menu Directory */
+    .escales-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .escale-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+    .escale-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
     }
-    .ig-link {
-      color: var(--gold);
-      font-weight: 700;
-      text-decoration: none;
+    .escale-card-head h4 { margin: 0; font-size: 1rem; font-weight: 900; }
+    .escale-list { display: flex; flex-direction: column; gap: 5px; }
+    .escale-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: background 0.12s;
     }
-    .ig-link:hover { text-decoration: underline; }
+    .escale-item:hover { background: var(--coral-soft); color: var(--coral-dark); }
+    .escale-item.done { background: var(--green-soft); color: var(--green-dark); text-decoration: line-through; }
 
-    /* Lightbox */
+    /* Lightbox & Toast */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(10,12,18,0.88);
-      z-index: 200;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
@@ -682,289 +1347,345 @@
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 88vh;
-      border-radius: 14px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-      background: #111;
-    }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 10px; background: #fff; }
 
     .toast-msg {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #171c28;
+      bottom: 20px;
+      right: 20px;
+      z-index: 350;
+      background: #222;
       color: #fff;
       padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 0.86rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
       font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      box-shadow: var(--shadow-md);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
-      transition: 0.25s;
-      z-index: 300;
+      transition: 0.2s;
     }
-    .toast-msg.show { opacity: 1; transform: none; }
+    .toast-msg.show { opacity: 1; transform: translateY(0); }
 
-    /* Print / Dynamic PDF Mode */
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--white);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Print-only full recipe book (hidden on screen) */
+    .print-only { display: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .header-top { flex-wrap: wrap; gap: 10px; }
+      .header-search { order: 3; max-width: none; width: 100%; flex-basis: 100%; }
+      .dash-meters { grid-template-columns: 1fr; gap: 10px; }
+      .focus-hero { grid-template-columns: 1fr; gap: 14px; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .shop-grid, .stations-grid { grid-template-columns: 1fr; }
+      .rm-row { flex-direction: column; gap: 4px; }
+      .btn-label-hide-sm { display: none; }
+    }
+
+    /* ===== PRINT / PDF COMPLETE A4 ===== */
     @media print {
       @page { size: A4; margin: 10mm; }
       * { animation: none !important; transition: none !important; }
-      body { background: #fff !important; color: #111 !important; font-size: 9.8pt; }
-      .topbar, .actions, .recipe-filters, .shop-toolbar, .mode-switch, .no-print, .lightbox, .toast-msg { display: none !important; }
-      .sec-head { margin: 4px 0 10px; padding-bottom: 6px; break-after: avoid; page-break-after: avoid; }
-      .sec-head h2 { font-size: 1.35rem; }
-      .section { display: block !important; opacity: 1 !important; transform: none !important; page-break-before: always; }
-      .section:first-of-type { page-break-before: avoid; }
-      .hero { margin: 0 0 10px; padding: 0; }
-      .hero-card { box-shadow: none; padding: 14px 18px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .kpi-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
-      .kpi { padding: 8px 10px; }
-      .kpi .num { font-size: 1.05rem; }
-      .kpi .lbl { font-size: 0.68rem; }
-      main { padding: 0; margin: 0; max-width: none; }
-      .card, .mindmap-wrap { box-shadow: none !important; }
-      .escale-card, .station-card, .aisle-card, .recipe-card, .rm-item {
+      body { background: #fff !important; font-size: 9pt; }
+      .site-header, .filter-bar, .shop-controls, .add-item-bar, .mode-bar,
+      .focus-overlay, .lightbox, .toast-msg, .card-done-btn, .custom-del,
+      #tab-recettes .recipes-grid { display: none !important; }
+      .page-wrap { max-width: none; padding: 0; }
+      .section { display: block !important; opacity: 1 !important; page-break-before: always; }
+      #tab-recettes { page-break-before: auto; }
+      .dash-strip { box-shadow: none; border-color: #DDD; margin-bottom: 12px; }
+      .dash-meters { grid-template-columns: repeat(3, 1fr); }
+      .card, .aisle-card, .station-card, .escale-card {
         box-shadow: none !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .mindmap-wrap { break-inside: avoid; page-break-inside: avoid; padding: 10px; }
-      .mindmap-svg { min-width: 0; width: 100%; }
-      .escales-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .recipes-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .recipe-media { height: 132px; }
-      .recipe-body { padding: 9px 11px 10px; gap: 5px; }
-      .recipe-body h3 { font-size: 0.98rem; }
-      .ing-box { padding: 7px 9px; font-size: 0.74rem; }
-      .steps-box ol { font-size: 0.75rem; gap: 3px; }
-      .tip-box { padding: 6px 9px; font-size: 0.73rem; }
-      .stations-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .station-card { padding: 11px 12px; gap: 6px; }
-      .station-card h3 { font-size: 1.02rem; }
-      .station-tasks { gap: 4px; }
-      .station-tasks li { padding: 4px 7px; font-size: 0.74rem; line-height: 1.28; }
-      .mini-chip { font-size: 0.68rem; padding: 2px 7px; }
+      .sec-header { break-after: avoid; page-break-after: avoid; }
       .shop-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .aisle-card { padding: 10px 11px; }
-      .aisle-card h3 { margin-bottom: 7px; font-size: 0.95rem; padding-bottom: 5px; }
-      .shop-list { gap: 3px; }
-      .shop-item { padding: 3px 5px; font-size: 0.75rem; line-height: 1.25; }
-      .item-for { font-size: 0.68rem; }
-      table.matrix { min-width: 0; font-size: 8.1pt; }
-      .slot, .badge, .tip-box, .escale-pill, .yield-pill, .alert-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .aisle-card { padding: 10px; }
+      .shop-item { padding: 3px 4px; font-size: 0.76rem; }
+      .stations-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .station-card { padding: 10px; gap: 6px; }
+      .task-row { padding: 4px 6px; font-size: 0.75rem; }
+      table.matrix { min-width: 0; font-size: 7.8pt; }
+      .slot, .aisle-badge, .chef-tip, .step-num, .bar-fill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Full printable recipe book */
+      .print-only { display: block !important; }
+      .print-recipes-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .print-recipe-card {
+        border: 1px solid #DDD;
+        border-radius: 10px;
+        overflow: hidden;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        display: flex;
+        flex-direction: column;
+      }
+      .print-recipe-media {
+        height: 118px;
+        background: #F3F3F3;
+        position: relative;
+        overflow: hidden;
+      }
+      .print-recipe-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .print-recipe-media img[src$=".svg"] { object-fit: contain; background: #1B2030; padding: 4px; }
+      .print-recipe-body { padding: 9px 11px; font-size: 7.7pt; line-height: 1.32; }
+      .print-recipe-body h4 { margin: 0 0 4px; font-size: 9.6pt; color: #222; }
+      .print-recipe-meta { font-size: 7.3pt; color: #555; margin-bottom: 6px; font-weight: 600; }
+      .print-recipe-body ul, .print-recipe-body ol { margin: 3px 0 6px; padding-left: 15px; }
+      .print-recipe-body li { margin-bottom: 2px; }
+      .print-tip { background: #FFFBEB; border-left: 3px solid #D97706; padding: 4px 7px; border-radius: 4px; font-size: 7.2pt; }
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span>🥂 Réveillon 31 Décembre</span>
-        <span class="brand-badge">TOUR DU MONDE · 13 PERS.</span>
+  <!-- ===== MARMITON-STYLE HEADER ===== -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand" onclick="switchTab('recettes')" title="Accueil Recettes">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+            <line x1="6" y1="17" x2="18" y2="17"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Réveillon<span>31</span></span>
+          <span class="brand-sub">Carnet cuisine · 13 pers.</span>
+        </div>
       </div>
-      <nav class="nav-tabs" aria-label="Sections du guide">
-        <button class="tab-btn active" data-tab="mindmap">🗺️ Mindmap &amp; Menu</button>
-        <button class="tab-btn" data-tab="roadmap">⏱️ Roadmap &amp; Four</button>
-        <button class="tab-btn" data-tab="postes">👨‍🍳 5 Postes Équipe</button>
-        <button class="tab-btn" data-tab="courses">🛒 Courses</button>
-        <button class="tab-btn" data-tab="recettes">📖 23 Recettes</button>
+
+      <div class="header-search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="globalSearch" placeholder="Chercher une recette, un ingrédient (brie, zaatar, saumon…)" oninput="onGlobalSearch(this.value)" />
+        <button class="search-clear" id="searchClearBtn" onclick="clearSearch()" title="Effacer">&times;</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="sync-pill live" id="syncPill" onclick="showSyncInfo()" title="Synchronisation partagée temps réel">
+          <span class="sync-dot"></span>
+          <span id="syncText">En direct</span>
+        </button>
+        <button class="btn" onclick="window.print()" title="Imprimer ou exporter le guide complet en PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span class="btn-label-hide-sm">PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-nav-wrap">
+      <nav class="header-nav" aria-label="Navigation principale">
+        <button class="nav-tab active" data-tab="recettes" onclick="switchTab('recettes')">
+          Recettes <span class="tab-count" id="navRecCount">0/23</span>
+        </button>
+        <button class="nav-tab" data-tab="courses" onclick="switchTab('courses')">
+          Liste de courses <span class="tab-count" id="navShopCount">0/76</span>
+        </button>
+        <button class="nav-tab" data-tab="postes" onclick="switchTab('postes')">
+          Postes équipe <span class="tab-count" id="navPosteCount">0/29</span>
+        </button>
+        <button class="nav-tab" data-tab="planning" onclick="switchTab('planning')">
+          Planning 30 &amp; 31 <span class="tab-count" id="navPlanCount">0/15</span>
+        </button>
       </nav>
-      <div class="actions">
-        <button class="btn btn-gold" onclick="window.print()" title="Exporter toutes les sections en PDF complet">🖨️ PDF Complet</button>
-        <button class="btn" id="themeBtn" onclick="toggleTheme()" title="Mode Clair / Nuit">🌙</button>
-      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-card">
-      <div class="hero-top">
-        <div>
-          <h1>Guide Collaboratif du Réveillon · Cuisine du Monde</h1>
-          <p>Apéro dînatoire géant pour <strong>13 bons mangeurs</strong> (4+2+2+2+3), de <strong>20h00 à 00h00+</strong> (desserts gérés à part). Orchestré pour cuisiner à <strong>4–5 personnes sur 5 postes parallèles</strong> de <strong>15h00 à 19h25</strong> afin de vous laisser <strong>30–35 min de pause douche &amp; tenue avant 20h00</strong> (1 four, 1 Airfryer double bac, mixeurs &amp; poêles — 0 micro-ondes).</p>
+  <main class="page-wrap">
+
+    <!-- COMPACT SHARED LIVE PROGRESS STRIP -->
+    <section class="dash-strip" aria-label="Avancement en direct">
+      <div class="dash-meters">
+        <div class="meter-card" onclick="switchTab('recettes')">
+          <div class="meter-top">
+            <span class="meter-label">Recettes terminées</span>
+            <span class="meter-val" id="mRecText">0 / 23</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill green" id="mRecFill"></div></div>
+        </div>
+        <div class="meter-card" onclick="switchTab('courses')">
+          <div class="meter-top">
+            <span class="meter-label">Courses dans le panier</span>
+            <span class="meter-val" id="mShopText">0 / 76</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="mShopFill"></div></div>
+        </div>
+        <div class="meter-card" onclick="switchTab('postes')">
+          <div class="meter-top">
+            <span class="meter-label">Tâches cuisine &amp; planning</span>
+            <span class="meter-val" id="mTaskText">0 / 44</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill green" id="mTaskFill"></div></div>
         </div>
       </div>
-      <div class="kpi-grid">
-        <div class="kpi"><div class="num">13 pers.</div><div class="lbl">Bons mangeurs · 20h→00h+</div></div>
-        <div class="kpi"><div class="num">7 escales</div><div class="lbl">Levant, France, USA, Italie, Inde, Asie, Nordique</div></div>
-        <div class="kpi"><div class="num">23 recettes</div><div class="lbl">+ 4 prévus (~455 bouchées + 4 dips)</div></div>
-        <div class="kpi"><div class="num">Fin 19h25</div><div class="lbl">30–35 min douche avant 20h !</div></div>
-        <div class="kpi"><div class="num">0 conflit</div><div class="lbl">1 Four (180°→200°→65°) + Airfryer</div></div>
+      <div class="dash-meta">
+        <span><strong>13 pers.</strong> (20h00 → 00h00+)</span>
+        <span><strong>Cuisine :</strong> 15h00 → 19h25 · <strong>Pause douche :</strong> 19h25–19h55</span>
+        <span><strong>Volume :</strong> 23 recettes (~455 bouchées + 64 crackers + 4 dips) + 20 mini burgers, 12 mozza sticks, 10 bagels surgelés (à décongeler), fromage, foie gras &amp; desserts</span>
       </div>
-    </div>
-  </section>
-
-  <main>
-
-    <!-- ===================== SECTION 1: MINDMAP & MENU ===================== -->
-    <section id="tab-mindmap" class="section active">
-      <div class="sec-head">
-        <div>
-          <h2>🗺️ Mindmap du Menu « Tour du Monde »</h2>
-          <p class="sub">Cliquez sur n'importe quelle escale ou recette pour accéder directement à sa fiche détaillée.</p>
-        </div>
-      </div>
-
-      <div class="mindmap-wrap">
-        <svg class="mindmap-svg" viewBox="0 0 1160 660" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="centerGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1e2433"/>
-              <stop offset="100%" stop-color="#352a1e"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Connector Lines (Left branches) -->
-          <g stroke-width="2.5" fill="none" opacity="0.72">
-            <!-- Levant -->
-            <path d="M475,330 C395,330 390,97 310,97" stroke="#0f766e"/>
-            <!-- France & Montagne -->
-            <path d="M475,330 C395,330 390,308 310,308" stroke="#1d4ed8"/>
-            <!-- USA & Street Food -->
-            <path d="M475,330 C395,330 390,534 310,534" stroke="#c2410c"/>
-            <!-- Right branches -->
-            <!-- Italie -->
-            <path d="M685,330 C765,330 770,110 850,110" stroke="#15803d"/>
-            <!-- Inde -->
-            <path d="M685,330 C765,330 770,275 850,275" stroke="#b45309"/>
-            <!-- Asie -->
-            <path d="M685,330 C765,330 770,415 850,415" stroke="#be123c"/>
-            <!-- Nordique -->
-            <path d="M685,330 C765,330 770,555 850,555" stroke="#0369a1"/>
-          </g>
-
-          <!-- Center Node -->
-          <g>
-            <rect x="470" y="255" width="220" height="150" rx="24" fill="url(#centerGrad)" stroke="#d4af37" stroke-width="3"/>
-            <text x="580" y="302" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="700" fill="#fce4a6">RÉVEILLON 31</text>
-            <text x="580" y="328" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#fff">TOUR DU MONDE</text>
-            <text x="580" y="352" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#d8d2c7">13 bons mangeurs · 20h→00h+</text>
-            <text x="580" y="376" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#f6d379">~455 bouchées + 4 dips</text>
-          </g>
-
-          <!-- LEFT 1: LEVANT & TURQUIE -->
-          <g class="mm-node" onclick="jumpToEscale('Levant & Turquie')">
-            <rect x="18" y="10" width="295" height="174" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
-            <rect x="18" y="10" width="295" height="30" rx="16" fill="#0f766e"/>
-            <text x="34" y="30" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇱🇧🇹🇷 LEVANT &amp; TURQUIE (6)</text>
-            <text x="34" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Houmous libanais crémeux (froid)</text>
-            <text x="34" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Sauce Toum émulsion ail (J-1)</text>
-            <text x="34" y="100" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Crackers tortillas au zaatar (64 pcs)</text>
-            <text x="34" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Manouchés double durum ×3 (24 parts)</text>
-            <text x="34" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Lahmacun Rolls oignon (16 max · 1 pâte)</text>
-            <text x="34" y="160" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Muffins Zaatar &amp; Chèvre (6 · moule 6)</text>
-          </g>
-
-          <!-- LEFT 2: FRANCE & MONTAGNE -->
-          <g class="mm-node" onclick="jumpToEscale('France & Montagne')">
-            <rect x="18" y="194" width="295" height="232" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-            <rect x="18" y="194" width="295" height="30" rx="16" fill="#1d4ed8"/>
-            <text x="34" y="214" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇫🇷🏔️ FRANCE &amp; MONTAGNE (8)</text>
-            <text x="34" y="246" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Pain surprise triangles 4 parfums (48)</text>
-            <text x="34" y="267" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Toasts jambon-beurre revisités (26)</text>
-            <text x="34" y="288" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Crostinis brie fouetté, bacon &amp; miel (24)</text>
-            <text x="34" y="309" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Tartelettes sarrasin cancoillotte (12 / opt. 24)</text>
-            <text x="34" y="330" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Pommes d'amour tomates cerises (14–16)</text>
-            <text x="34" y="351" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Brochettes pain d'épices &amp; fromage (18)</text>
-            <text x="34" y="372" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Sapins brie, miel, noix &amp; bretzels (16)</text>
-            <text x="34" y="393" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Chips galette de sarrasin (J-1, 2 bols)</text>
-          </g>
-
-          <!-- LEFT 3: USA & STREET FOOD -->
-          <g class="mm-node" onclick="jumpToEscale('USA & Street Food')">
-            <rect x="18" y="438" width="295" height="196" rx="16" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
-            <rect x="18" y="438" width="295" height="34" rx="16" fill="#c2410c"/>
-            <text x="34" y="460" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇺🇸 USA &amp; STREET FOOD (2 + prévus)</text>
-            <text x="34" y="495" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#7c2d12">• Hot-dogs feuilletés cheddar (16 pcs · 1 pâte)</text>
-            <text x="34" y="519" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#7c2d12">• Mini Egg Rolls (1 paquet = 16–20 pcs)</text>
-            <line x1="34" y1="536" x2="294" y2="536" stroke="#fdba74" stroke-dasharray="4,4"/>
-            <text x="34" y="558" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#9a3412">Déjà prévus (Airfryer / Froid) :</text>
-            <text x="34" y="580" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#7c2d12">• 20 Mini Burgers · 12 Mozza Sticks</text>
-            <text x="34" y="602" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#7c2d12">• 10 Bagels surgelés (à décongeler) · Biscuits</text>
-          </g>
-
-          <!-- RIGHT 1: ITALIE & MÉDITERRANÉE -->
-          <g class="mm-node" onclick="jumpToEscale('Italie')">
-            <rect x="848" y="14" width="294" height="190" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-            <rect x="848" y="14" width="294" height="34" rx="16" fill="#15803d"/>
-            <text x="864" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇮🇹 ITALIE &amp; MÉD. (4)</text>
-            <text x="864" y="72" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Mini bûches roulées 4 parfums (48 pcs)</text>
-            <text x="864" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Crostinis figue &amp; prosciutto (26)</text>
-            <text x="864" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Tuiles/Sucettes parmesan &amp; bacon (24)</text>
-            <text x="864" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Duo tartinades (2 grands bols) :</text>
-            <text x="874" y="164" font-family="Plus Jakarta Sans, sans-serif" font-size="11.2" fill="#16a34a">↳ courgettes rôties-feta &amp; jambon-ricotta</text>
-          </g>
-
-          <!-- RIGHT 2: INDE -->
-          <g class="mm-node" onclick="jumpToEscale('Inde')">
-            <rect x="848" y="218" width="294" height="112" rx="16" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
-            <rect x="848" y="218" width="294" height="34" rx="16" fill="#b45309"/>
-            <text x="864" y="240" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇮🇳 INDE (1)</text>
-            <text x="864" y="278" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#78350f">• Mini Cheese Naans express (24 pcs)</text>
-            <text x="874" y="300" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#b45309">↳ Vache qui Rit, beurre ail-persil · Poêle</text>
-          </g>
-
-          <!-- RIGHT 3: ASIE / BUFFET -->
-          <g class="mm-node" onclick="jumpToEscale('Asie')">
-            <rect x="848" y="360" width="294" height="112" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
-            <rect x="848" y="360" width="294" height="34" rx="16" fill="#be123c"/>
-            <text x="864" y="382" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇯🇵 ASIE / BUFFET (1)</text>
-            <text x="864" y="420" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#881337">• Brochettes bœuf-fromage (16–18 pcs)</text>
-            <text x="874" y="442" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#be123c">↳ carpaccio bœuf, emmental fondant, yakitori</text>
-          </g>
-
-          <!-- RIGHT 4: NORDIQUE / MER -->
-          <g class="mm-node" onclick="jumpToEscale('Nordique & Mer')">
-            <rect x="848" y="502" width="294" height="118" rx="16" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
-            <rect x="848" y="502" width="294" height="34" rx="16" fill="#0369a1"/>
-            <text x="864" y="524" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇳🇴 NORDIQUE &amp; MER (1)</text>
-            <text x="864" y="562" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#0c4a6e">• Blinis sandwichs saumon-crevettes (28)</text>
-            <text x="874" y="584" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#0284c7">↳ pomme Granny, citron vert, aneth · Froid</text>
-          </g>
-        </svg>
-      </div>
-
-      <div class="alert-bar">
-        <span>💡</span>
-        <div>
-          <strong>Déjà prévu &amp; géré à part :</strong> <strong>20 mini burgers</strong> (Airfryer Bac A en 2 vagues), <strong>12 mozza sticks</strong> (Airfryer Bac B brûlants à 19h55), <strong>10 bagels surgelés</strong> (juste à sortir décongeler au frais le 31 matin, 0 prépa), <strong>biscuits apéro</strong>, <strong>plateau fromage, foie gras/saumon &amp; desserts</strong>. Avec les 23 recettes ci-dessous, on arrive à <strong>~455 bouchées garnies + 64 crackers + 4 grands dips/tartinades maison</strong> — et <strong>tout est bouclé à 19h25</strong> pour profiter d'une pause douche tranquille avant 20h00 !
-        </div>
-      </div>
-
-      <div class="escales-grid" id="escalesSummary"></div>
     </section>
 
-    <!-- ===================== SECTION 2: ROADMAP & FOUR ===================== -->
-    <section id="tab-roadmap" class="section">
-      <div class="sec-head">
+    <!-- ===================== TAB 1: RECETTES ===================== -->
+    <section id="tab-recettes" class="section active">
+      <div class="sec-header">
         <div>
-          <h2>⏱️ Roadmap 30 &amp; 31 Décembre + Planning Appareils</h2>
-          <p class="sub">Zéro goulot d'étranglement : 1 Four (montée 180°C → 200°C) + Airfryer double bac + Plaques/Poêles + Froid. <strong>Micro-ondes exclu.</strong></p>
+          <h2>Les 23 recettes du Réveillon</h2>
+          <p class="sec-sub">Cliquez sur une recette pour ouvrir le mode cuisine plein écran, ou cochez « Terminée » dès qu’elle est prête.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group">
+          <button class="fpill active" id="stAll" onclick="setStatusFilter('all')">Toutes</button>
+          <button class="fpill" id="stTodo" onclick="setStatusFilter('todo')">À faire</button>
+          <button class="fpill done-pill" id="stDone" onclick="setStatusFilter('done')">Terminées</button>
+        </div>
+        <span class="pill-divider"></span>
+        <div class="pill-group">
+          <button class="fpill" id="mdAll" onclick="setModeFilter('all')">Toutes cuissons</button>
+          <button class="fpill" id="mdJ1" onclick="setModeFilter('j1')">Faisable le 30</button>
+          <button class="fpill" id="mdFroid" onclick="setModeFilter('froid')">Sans cuisson</button>
+          <button class="fpill" id="mdFour" onclick="setModeFilter('four')">Four</button>
+          <button class="fpill" id="mdPoele" onclick="setModeFilter('poele')">Poêle</button>
+        </div>
+        <span class="pill-divider"></span>
+        <select id="filterPoste" class="fselect" onchange="renderRecipes()">
+          <option value="all">Tous les postes</option>
+          <option value="1">Poste 1 · Dips &amp; Levant</option>
+          <option value="2">Poste 2 · Froid &amp; Mer</option>
+          <option value="3">Poste 3 · Four &amp; Brochettes</option>
+          <option value="4">Poste 4 · Poêles &amp; Naans</option>
+          <option value="5">Poste 5 · Crostinis &amp; Buffet</option>
+        </select>
+        <select id="filterEscale" class="fselect" onchange="renderRecipes()">
+          <option value="all">Toutes les escales (7)</option>
+          <option value="Levant & Turquie">Levant &amp; Turquie (6)</option>
+          <option value="France & Montagne">France &amp; Montagne (8)</option>
+          <option value="USA & Street Food">USA &amp; Street Food (2)</option>
+          <option value="Italie">Italie &amp; Méd. (4)</option>
+          <option value="Inde">Inde (1)</option>
+          <option value="Asie">Asie / Buffet (1)</option>
+          <option value="Nordique & Mer">Nordique &amp; Mer (1)</option>
+        </select>
+      </div>
+
+      <div class="recipes-grid" id="recipesGrid"></div>
+
+      <!-- Print-only complete 23-recipe book for clean A4 PDF export -->
+      <div class="print-only" id="printRecipesBook"></div>
+    </section>
+
+    <!-- ===================== TAB 2: COURSES PARTAGÉES ===================== -->
+    <section id="tab-courses" class="section">
+      <div class="sec-header">
+        <div>
+          <h2>Liste de courses partagée (13 pers.)</h2>
+          <p class="sec-sub">Synchronisée en direct sur tous les téléphones : un article coché passe en bas du rayon pour tout le monde.</p>
+        </div>
+      </div>
+
+      <div class="shop-controls">
+        <div class="pill-group">
+          <button class="fpill active" id="sfTodo" onclick="setShopFilter('todo')">À acheter</button>
+          <button class="fpill" id="sfAll" onclick="setShopFilter('all')">Tout voir</button>
+          <button class="fpill done-pill" id="sfDone" onclick="setShopFilter('done')">Dans le panier</button>
+        </div>
+        <div class="pill-group">
+          <button class="btn btn-coral btn-sm" onclick="copyRemainingShopping()">Copier les manquants</button>
+          <button class="btn btn-sm" onclick="resetShopping()">Tout décocher</button>
+        </div>
+      </div>
+
+      <form class="add-item-bar" onsubmit="addCustomShopItem(event)">
+        <input type="text" id="customName" class="add-item-name" placeholder="+ Ajouter un article oublié (ex : Glaçons, Sopalin, Boissons…)" required />
+        <input type="text" id="customQty" class="add-item-qty" placeholder="Quantité (opt.)" />
+        <select id="customAisle" class="fselect">
+          <option value="Ajouts équipe">Ajouts équipe</option>
+          <option value="🧀 Crèmerie, Fromages & Œufs">Crèmerie &amp; Fromages</option>
+          <option value="🥐 Boulangerie, Pâtes & Pains">Boulangerie &amp; Pains</option>
+          <option value="🥩 Boucherie & Charcuterie">Boucherie &amp; Charcuterie</option>
+          <option value="🐟 Poissonnerie & Mer">Poissonnerie &amp; Mer</option>
+          <option value="🥬 Fruits, Légumes & Herbes Fraîches">Fruits &amp; Légumes</option>
+          <option value="🌍 Épicerie, Condiments & Fruits Secs">Épicerie &amp; Condiments</option>
+          <option value="📦 Consommables & Déjà Prévu">Consommables</option>
+        </select>
+        <button type="submit" class="btn btn-coral btn-sm">Ajouter</button>
+      </form>
+
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <!-- ===================== TAB 3: POSTES ÉQUIPE ===================== -->
+    <section id="tab-postes" class="section">
+      <div class="sec-header">
+        <div>
+          <h2>Organisation en 5 postes parallèles</h2>
+          <p class="sec-sub">Inscrivez les prénoms et cochez chaque tâche réalisée : toute l’équipe suit l’avancement en temps réel.</p>
+        </div>
+        <div class="mode-bar">
+          <button class="active" id="mode5Btn" onclick="setTeamMode(5)">5 personnes</button>
+          <button id="mode4Btn" onclick="setTeamMode(4)">4 personnes</button>
+        </div>
+      </div>
+
+      <div class="notice-box" id="mode4Notice" style="display:none;">
+        <strong>Mode 4 personnes :</strong> le Poste 5 est absorbé en fin de session (17h35–19h20). Le <strong>Poste 1</strong> termine tôt ses dips et reprend les 3 plateaux de Toasts/Crostinis, et le <strong>Poste 2</strong> monte les brochettes/sapins express et dresse le buffet. Tout reste fini à 19h25.
+      </div>
+
+      <div class="stations-grid" id="stationsGrid"></div>
+    </section>
+
+    <!-- ===================== TAB 4: PLANNING 30 & 31 + ESCALES ===================== -->
+    <section id="tab-planning" class="section">
+      <div class="sec-header">
+        <div>
+          <h2>Planning 30 &amp; 31 Décembre + Appareils</h2>
+          <p class="sec-sub">1 Four (180°C → 200°C → maintien 65°C) + Airfryer 2 bacs + Poêles (0 micro-ondes). Tout est bouclé à 19h25 pour la pause douche avant 20h00.</p>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;">📅 J-1 · Mercredi 30 Décembre (Ultra-léger : ~10–25 min en cuisine)</h3>
+        <h3>J-1 · Mercredi 30 Décembre (léger : 10–25 min)</h3>
         <div class="roadmap-list" id="roadmapJ1"></div>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;">🔥 Orchestration Synchronisée du 31 Décembre (15h00 → 19h25 · Pause douche 30–35 min → Service 20h00)</h3>
-        <p style="font-size:0.86rem;color:var(--muted);margin-top:-6px;">Chaque appareil a son propre couloir. Le four enchaîne <strong>180°C → 200°C</strong> puis passe en <strong>maintien au chaud doux (65–70°C)</strong> à 19h15 : <strong>cuisine finie à 19h25</strong>, pause douche tranquille jusqu'à 19h55, et quasi zéro manip après 20h00 !</p>
-        <div class="timeline-table-wrap">
+        <h3>Check-list chronologique du 31 Décembre</h3>
+        <div class="roadmap-list" id="roadmapJ0"></div>
+      </div>
+
+      <div class="card">
+        <h3>Planning synchronisé des appareils (15h00 → 20h00)</h3>
+        <div class="table-wrap">
           <table class="matrix">
             <thead>
               <tr>
                 <th>Horaire</th>
-                <th>🔥 FOUR (1 seul)</th>
-                <th>⚡ AIRFRYER (2 bacs)</th>
-                <th>🍳 PLAQUES / POÊLES</th>
-                <th>❄️ FROID / ROBOTS / DRESSAGE</th>
+                <th>Four (1 seul)</th>
+                <th>Airfryer (2 bacs)</th>
+                <th>Plaques / Poêles</th>
+                <th>Froid / Robots / Dressage</th>
               </tr>
             </thead>
             <tbody>
@@ -1058,110 +1779,39 @@
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;">✅ Check-list Chronologique du 31 Décembre (cochable en direct)</h3>
-        <div class="roadmap-list" id="roadmapJ0"></div>
+        <h3>Vue d’ensemble du menu par escale (7 escales · 23 recettes)</h3>
+        <p class="sec-sub" style="margin:-6px 0 14px;">Cliquez sur une recette pour l’ouvrir directement en mode cuisine.</p>
+        <div class="escales-grid" id="escalesSummary"></div>
       </div>
-    </section>
-
-    <!-- ===================== SECTION 3: 5 POSTES ÉQUIPE ===================== -->
-    <section id="tab-postes" class="section">
-      <div class="sec-head">
-        <div>
-          <h2>👨‍🍳 Organisation en 5 Postes Parallèles</h2>
-          <p class="sub">Écrivez le prénom de chaque personne sur son poste : chacun reste dans sa zone avec son matériel, zéro bouchon !</p>
-        </div>
-        <div class="mode-switch">
-          <button class="active" id="mode5Btn" onclick="setTeamMode(5)">Mode 5 personnes</button>
-          <button id="mode4Btn" onclick="setTeamMode(4)">Mode 4 personnes</button>
-        </div>
-      </div>
-
-      <div class="alert-bar" id="mode4Notice" style="display:none;">
-        <span>🔁</span>
-        <div>
-          <strong>Mode 4 personnes activé :</strong> le <strong>Poste 5 (Crostinis &amp; Dressage)</strong> est absorbé naturellement en fin de session (17h55–19h20) : <strong>Poste 1</strong> termine tôt ses dips/tartinades et prend le montage des <em>Toasts Jambon-Beurre + Crostinis Figue-Prosciutto + Brie Fouetté</em>, tandis que <strong>Poste 2</strong> dresse le buffet froid et sort les <em>10 bagels décongelés</em>. Tout reste bouclé à 19h25 !
-        </div>
-      </div>
-
-      <div class="stations-grid" id="stationsGrid"></div>
-    </section>
-
-    <!-- ===================== SECTION 4: LISTE DE COURSES ===================== -->
-    <section id="tab-courses" class="section">
-      <div class="sec-head">
-        <div>
-          <h2>🛒 Liste de Courses Consolidée (13 bons mangeurs)</h2>
-          <p class="sub">Toutes les quantités des 23 recettes sont additionnées avec marge confort. Vos coches sont mémorisées sur votre appareil.</p>
-        </div>
-      </div>
-
-      <div class="shop-toolbar">
-        <div class="progress-wrap">
-          <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
-            <span>Avancement des courses</span>
-            <span id="shopProgressText">0 / 0 articles</span>
-          </div>
-          <div class="progress-bar-bg"><div class="progress-bar-fill" id="shopProgressFill"></div></div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select class="filter-select" id="shopFilter" onchange="renderShopping()">
-            <option value="all">Tout afficher</option>
-            <option value="todo">Reste à acheter</option>
-            <option value="done">Déjà dans le panier</option>
-          </select>
-          <button class="btn btn-gold" onclick="copyRemainingShopping()">📋 Copier les manquants</button>
-          <button class="btn" onclick="resetShopping()">↺ Tout décocher</button>
-        </div>
-      </div>
-
-      <div class="shop-grid" id="shopGrid"></div>
-    </section>
-
-    <!-- ===================== SECTION 5: 23 RECETTES ILLUSTRÉES ===================== -->
-    <section id="tab-recettes" class="section">
-      <div class="sec-head">
-        <div>
-          <h2>📖 Livre de Recettes Illustré (23 Fiches · 13 pers.)</h2>
-          <p class="sub">Cliquez sur n'importe quelle photo pour l'agrandir. Les liens Instagram ouvrent directement la vidéo originale.</p>
-        </div>
-      </div>
-
-      <div class="recipe-filters">
-        <input type="search" id="recipeSearch" class="search-input" placeholder="Rechercher un ingrédient, une recette (ex: zaatar, cancoillotte, saumon…)" oninput="renderRecipes()" />
-        <select id="filterEscale" class="filter-select" onchange="renderRecipes()">
-          <option value="all">Toutes les escales (7)</option>
-          <option value="Levant & Turquie">🇱🇧🇹🇷 Levant &amp; Turquie</option>
-          <option value="France & Montagne">🇫🇷🏔️ France &amp; Montagne</option>
-          <option value="USA & Street Food">🇺🇸 USA &amp; Street Food</option>
-          <option value="Italie">🇮🇹 Italie</option>
-          <option value="Inde">🇮🇳 Inde</option>
-          <option value="Asie">🇯🇵 Asie</option>
-          <option value="Nordique & Mer">🇳🇴 Nordique &amp; Mer</option>
-        </select>
-        <select id="filterPoste" class="filter-select" onchange="renderRecipes()">
-          <option value="all">Tous les postes (1–5)</option>
-          <option value="1">Poste 1 · Levant &amp; Dips</option>
-          <option value="2">Poste 2 · Froid &amp; Pain Surprise</option>
-          <option value="3">Poste 3 · Feuilletés &amp; Four</option>
-          <option value="4">Poste 4 · Poêles, Naans &amp; Egg Rolls</option>
-          <option value="5">Poste 5 · Crostinis &amp; Dressage</option>
-        </select>
-        <select id="filterMode" class="filter-select" onchange="renderRecipes()">
-          <option value="all">Toutes cuissons</option>
-          <option value="froid">❄️ Sans cuisson</option>
-          <option value="four">🔥 Four</option>
-          <option value="poele">🍳 Poêle / Casserole</option>
-          <option value="j1">📅 Faisable le 30 déc.</option>
-        </select>
-      </div>
-
-      <div class="recipes-grid" id="recipesGrid"></div>
     </section>
 
   </main>
 
+  <!-- ===== FULL-SCREEN RECIPE FOCUS MODAL (MARMITON CUISINE MODE) ===== -->
+  <div class="focus-overlay" id="focusModal" role="dialog" aria-modal="true" aria-labelledby="focusTitle">
+    <div class="focus-topbar">
+      <div class="focus-topbar-inner">
+        <button class="btn btn-sm" onclick="closeFocus()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Retour aux recettes
+        </button>
+        <span class="focus-crumb" id="focusCrumb"></span>
+        <div class="focus-top-actions">
+          <a class="btn btn-sm" id="focusIgBtn" href="#" target="_blank" rel="noopener" style="display:none;">
+            Voir le Reel ↗
+          </a>
+          <button class="btn btn-green-outline btn-sm" id="focusDoneBtn" onclick="toggleFocusRecipeDone()">
+            Marquer terminée
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="focus-content" id="focusBody"></div>
+  </div>
+
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" src="" alt="Aperçu recette" />
+    <img id="lightboxImg" src="" alt="Agrandissement photo recette" />
   </div>
   <div class="toast-msg" id="toast"></div>
 
@@ -2034,294 +2684,1081 @@
       }
     ];
 
-    // === STATE & STORAGE ===
-    const STORE_KEY = 'reveillon31_state_v1';
-    let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-    if (!state.shop) state.shop = {};
-    if (!state.roadmap) state.roadmap = {};
-    if (!state.stationTasks) state.stationTasks = {};
-    if (!state.chefs) state.chefs = {};
-    if (!state.teamMode) state.teamMode = 5;
+    // =========================================================================
+    // SHARED LIVE STATE + FIREBASE REALTIME DATABASE SYNC (ATOMIC PER-KEY PATCH)
+    // =========================================================================
+    const DB_URL = 'https://reveillon-cuisine-31-default-rtdb.europe-west1.firebasedatabase.app/v1';
+    const STORE_KEY = 'reveillon31_v2_cache';
+    const QUEUE_KEY = 'reveillon31_v2_pending';
 
-    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function makeEmptyState() {
+      return {
+        shop: {},
+        recipesDone: {},
+        recipeIngs: {},
+        recipeSteps: {},
+        roadmap: {},
+        stationTasks: {},
+        chefs: {},
+        customShop: {}
+      };
+    }
+
+    function normalizeState(raw) {
+      const base = makeEmptyState();
+      if (!raw || typeof raw !== 'object') return base;
+      for (const k of Object.keys(base)) {
+        if (raw[k] && typeof raw[k] === 'object' && !Array.isArray(raw[k])) {
+          base[k] = raw[k];
+        }
+      }
+      return base;
+    }
+
+    let state = normalizeState(JSON.parse(localStorage.getItem(STORE_KEY) || 'null'));
+    let ui = {
+      tab: 'recettes',
+      statusFilter: 'all',
+      modeFilter: 'all',
+      shopFilter: 'todo',
+      search: '',
+      teamMode: 5,
+      focusId: null
+    };
+
+    let syncStatus = 'syncing'; // 'live' | 'syncing' | 'offline'
+    let sse = null;
+    let pollTimer = null;
+    let chefTimers = {};
+    let pendingWrites = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+
+    function saveCache() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+    function saveQueue() {
+      try { localStorage.setItem(QUEUE_KEY, JSON.stringify(pendingWrites)); } catch (_) {}
+    }
+
+    function setSyncUI(mode, label) {
+      syncStatus = mode;
+      const pill = document.getElementById('syncPill');
+      const txt = document.getElementById('syncText');
+      if (!pill || !txt) return;
+      pill.className = 'sync-pill ' + mode;
+      txt.textContent = label || (mode === 'live' ? 'En direct' : mode === 'syncing' ? 'Synchro…' : 'Hors-ligne');
+    }
+
+    function showSyncInfo() {
+      if (syncStatus === 'live') {
+        showToast('Synchro temps réel active : toute coche apparaît sur tous les téléphones.');
+      } else if (syncStatus === 'offline') {
+        showToast('Hors-ligne : vos coches sont gardées et partiront dès le retour du réseau.');
+        connectRealtime();
+      } else {
+        showToast('Connexion à la base partagée en cours…');
+      }
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2300);
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    // === THEME ===
-    function toggleTheme() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
-      state.theme = isDark ? 'light' : 'dark';
-      saveState();
-    }
-    if (state.theme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      document.getElementById('themeBtn').textContent = '☀️';
+    async function patchRemote(subPath, payloadObj) {
+      const url = DB_URL + subPath + '.json';
+      if (!navigator.onLine) {
+        enqueuePatch(subPath, payloadObj);
+        setSyncUI('offline', 'Hors-ligne');
+        return;
+      }
+      setSyncUI('syncing', 'Synchro…');
+      try {
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payloadObj)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setSyncUI('live', 'En direct');
+      } catch (err) {
+        enqueuePatch(subPath, payloadObj);
+        setSyncUI('offline', 'Hors-ligne');
+      }
     }
 
-    // === TABS ===
+    async function putRemote(subPath, value) {
+      const url = DB_URL + subPath + '.json';
+      if (!navigator.onLine) {
+        enqueuePatch(subPath, value, 'PUT');
+        setSyncUI('offline', 'Hors-ligne');
+        return;
+      }
+      setSyncUI('syncing', 'Synchro…');
+      try {
+        const res = await fetch(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(value)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setSyncUI('live', 'En direct');
+      } catch (err) {
+        enqueuePatch(subPath, value, 'PUT');
+        setSyncUI('offline', 'Hors-ligne');
+      }
+    }
+
+    function enqueuePatch(subPath, payload, method) {
+      pendingWrites.push({ subPath, payload, method: method || 'PATCH' });
+      if (pendingWrites.length > 200) pendingWrites = pendingWrites.slice(-200);
+      saveQueue();
+    }
+
+    async function flushPendingWrites() {
+      if (!pendingWrites.length || !navigator.onLine) return;
+      const copy = pendingWrites.slice();
+      pendingWrites = [];
+      saveQueue();
+      for (const item of copy) {
+        try {
+          const res = await fetch(DB_URL + item.subPath + '.json', {
+            method: item.method || 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(item.payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } catch (_) {
+          pendingWrites.push(item);
+        }
+      }
+      saveQueue();
+    }
+
+    function applyRemoteEvent(pathStr, data, isPatch) {
+      const segs = (pathStr || '/').split('/').filter(Boolean);
+      if (segs.length === 0) {
+        if (isPatch && data && typeof data === 'object') {
+          for (const [k, v] of Object.entries(data)) {
+            if (state[k] !== undefined) state[k] = (v && typeof v === 'object') ? v : {};
+          }
+        } else {
+          state = normalizeState(data);
+        }
+      } else if (segs.length === 1) {
+        const bucket = segs[0];
+        if (state[bucket] === undefined) return;
+        if (isPatch && data && typeof data === 'object') {
+          for (const [k, v] of Object.entries(data)) {
+            if (v === null) delete state[bucket][k];
+            else state[bucket][k] = v;
+          }
+        } else {
+          state[bucket] = (data && typeof data === 'object') ? data : {};
+        }
+      } else if (segs.length === 2) {
+        const [bucket, key] = segs;
+        if (state[bucket] === undefined) return;
+        if (isPatch && data && typeof data === 'object') {
+          if (!state[bucket][key] || typeof state[bucket][key] !== 'object') state[bucket][key] = {};
+          for (const [k, v] of Object.entries(data)) {
+            if (v === null) delete state[bucket][key][k];
+            else state[bucket][key][k] = v;
+          }
+        } else {
+          if (data === null) delete state[bucket][key];
+          else state[bucket][key] = data;
+        }
+      } else if (segs.length === 3) {
+        const [bucket, k1, k2] = segs;
+        if (state[bucket] === undefined) return;
+        if (!state[bucket][k1] || typeof state[bucket][k1] !== 'object') state[bucket][k1] = {};
+        if (data === null) delete state[bucket][k1][k2];
+        else state[bucket][k1][k2] = data;
+      }
+      saveCache();
+      renderAll();
+    }
+
+    async function fetchFullStateOnce() {
+      try {
+        const res = await fetch(DB_URL + '.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        state = normalizeState(data);
+        saveCache();
+        setSyncUI('live', 'En direct');
+        renderAll();
+        await flushPendingWrites();
+      } catch (_) {
+        setSyncUI('offline', 'Hors-ligne');
+      }
+    }
+
+    function connectRealtime() {
+      if (sse) { try { sse.close(); } catch (_) {} sse = null; }
+      if (!navigator.onLine) {
+        setSyncUI('offline', 'Hors-ligne');
+        return;
+      }
+      if (typeof EventSource === 'undefined') {
+        fetchFullStateOnce();
+        if (!pollTimer) pollTimer = setInterval(fetchFullStateOnce, 5000);
+        return;
+      }
+      setSyncUI('syncing', 'Connexion…');
+      try {
+        sse = new EventSource(DB_URL + '.json');
+        sse.addEventListener('open', () => {
+          setSyncUI('live', 'En direct');
+          flushPendingWrites();
+        });
+        sse.addEventListener('put', (e) => {
+          try {
+            const msg = JSON.parse(e.data);
+            applyRemoteEvent(msg.path, msg.data, false);
+            setSyncUI('live', 'En direct');
+            flushPendingWrites();
+          } catch (_) {}
+        });
+        sse.addEventListener('patch', (e) => {
+          try {
+            const msg = JSON.parse(e.data);
+            applyRemoteEvent(msg.path, msg.data, true);
+            setSyncUI('live', 'En direct');
+          } catch (_) {}
+        });
+        sse.onerror = () => {
+          setSyncUI(navigator.onLine ? 'syncing' : 'offline', navigator.onLine ? 'Reconnexion…' : 'Hors-ligne');
+        };
+      } catch (_) {
+        fetchFullStateOnce();
+      }
+    }
+
+    window.addEventListener('online', () => {
+      connectRealtime();
+      flushPendingWrites();
+    });
+    window.addEventListener('offline', () => setSyncUI('offline', 'Hors-ligne'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        fetchFullStateOnce();
+        if (!sse || sse.readyState === 2) connectRealtime();
+      }
+    });
+
+    // =========================================================================
+    // NAVIGATION & FILTERS
+    // =========================================================================
     function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      ui.tab = tabName;
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
       document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tabName));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-    function jumpToEscale(escale) {
-      document.getElementById('filterEscale').value = escale;
-      document.getElementById('filterPoste').value = 'all';
-      document.getElementById('filterMode').value = 'all';
-      document.getElementById('recipeSearch').value = '';
+    function onGlobalSearch(val) {
+      ui.search = (val || '').trim();
+      document.getElementById('searchClearBtn').classList.toggle('show', ui.search.length > 0);
+      if (ui.search.length > 0 && ui.tab !== 'recettes') {
+        switchTab('recettes');
+      }
       renderRecipes();
-      switchTab('recettes');
     }
-    function jumpToRecipe(id) {
-      document.getElementById('filterEscale').value = 'all';
-      document.getElementById('filterPoste').value = 'all';
-      document.getElementById('filterMode').value = 'all';
-      document.getElementById('recipeSearch').value = '';
+
+    function clearSearch() {
+      const inp = document.getElementById('globalSearch');
+      inp.value = '';
+      onGlobalSearch('');
+      inp.focus();
+    }
+
+    function setStatusFilter(val) {
+      ui.statusFilter = val;
+      document.getElementById('stAll').classList.toggle('active', val === 'all');
+      document.getElementById('stTodo').classList.toggle('active', val === 'todo');
+      document.getElementById('stDone').classList.toggle('active', val === 'done');
       renderRecipes();
-      switchTab('recettes');
-      setTimeout(() => {
-        const el = document.getElementById('rec-' + id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 120);
     }
 
-    // === RENDER ESCALES SUMMARY ===
-    function renderEscales() {
-      const grouped = {};
-      RECIPES.forEach(r => {
-        if (!grouped[r.escale]) grouped[r.escale] = { flag: r.flag, list: [] };
-        grouped[r.escale].list.push(r);
-      });
-      const wrap = document.getElementById('escalesSummary');
-      wrap.innerHTML = Object.entries(grouped).map(([name, g]) => `
-        <div class="escale-card">
-          <h3><span>${g.flag} ${name}</span><span class="badge b-neutral">${g.list.length} recette${g.list.length>1?'s':''}</span></h3>
-          <ul class="escale-list">
-            ${g.list.map(r => `
-              <li onclick="jumpToRecipe('${r.id}')">
-                <span><strong>${r.title}</strong></span>
-                <span class="badge b-p${r.poste}">P${r.poste}</span>
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-      `).join('');
+    function setModeFilter(val) {
+      ui.modeFilter = val;
+      document.getElementById('mdAll').classList.toggle('active', val === 'all');
+      document.getElementById('mdJ1').classList.toggle('active', val === 'j1');
+      document.getElementById('mdFroid').classList.toggle('active', val === 'froid');
+      document.getElementById('mdFour').classList.toggle('active', val === 'four');
+      document.getElementById('mdPoele').classList.toggle('active', val === 'poele');
+      renderRecipes();
     }
 
-    // === RENDER ROADMAP ===
-    function renderRoadmapList(elId, items) {
-      const el = document.getElementById(elId);
-      el.innerHTML = items.map(it => {
-        const checked = !!state.roadmap[it.id];
-        return `
-          <label class="rm-item ${checked ? 'checked' : ''}">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRoadmap('${it.id}', this.checked)" />
-            <span class="rm-time">${it.time}</span>
-            <span>${it.text}</span>
-          </label>
-        `;
-      }).join('');
-    }
-    function toggleRoadmap(id, val) {
-      state.roadmap[id] = val;
-      saveState();
-      renderRoadmapList('roadmapJ1', ROADMAP_J1);
-      renderRoadmapList('roadmapJ0', ROADMAP_J0);
+    function setShopFilter(val) {
+      ui.shopFilter = val;
+      document.getElementById('sfTodo').classList.toggle('active', val === 'todo');
+      document.getElementById('sfAll').classList.toggle('active', val === 'all');
+      document.getElementById('sfDone').classList.toggle('active', val === 'done');
+      renderShopping();
     }
 
-    // === RENDER STATIONS ===
-    function setTeamMode(n) {
-      state.teamMode = n;
-      saveState();
-      document.getElementById('mode5Btn').classList.toggle('active', n === 5);
-      document.getElementById('mode4Btn').classList.toggle('active', n === 4);
-      document.getElementById('mode4Notice').style.display = n === 4 ? 'flex' : 'none';
+    function setTeamMode(mode) {
+      ui.teamMode = mode;
+      document.getElementById('mode5Btn').classList.toggle('active', mode === 5);
+      document.getElementById('mode4Btn').classList.toggle('active', mode === 4);
+      document.getElementById('mode4Notice').style.display = mode === 4 ? 'block' : 'none';
       renderStations();
     }
-    function renderStations() {
-      const grid = document.getElementById('stationsGrid');
-      const isMode4 = state.teamMode === 4;
-      grid.innerHTML = STATIONS.map(st => {
-        const chefName = state.chefs[st.num] || '';
-        const dimmed = isMode4 && st.num === 5;
-        return `
-          <div class="station-card" data-p="${st.num}" style="${dimmed ? 'opacity:0.72;border-style:dashed;' : ''}">
-            <div class="station-top">
-              <div>
-                <span class="badge ${st.badgeClass}">POSTE ${st.num}${dimmed ? ' · PARTAGÉ EN MODE 4' : ''}</span>
-                <h3>${st.name}</h3>
-                <div style="font-size:0.82rem;color:var(--muted);">📍 ${st.zone}</div>
-              </div>
-            </div>
-            <input class="chef-input" type="text" placeholder="👤 Prénom du/de la chef assigné(e)…" value="${chefName.replace(/"/g,'&quot;')}" oninput="setChef(${st.num}, this.value)" />
-            <div style="font-size:0.8rem;color:var(--muted);">🛠️ <strong>Matériel :</strong> ${st.gear}</div>
-            <ul class="station-tasks">
-              ${st.tasks.map((tk, idx) => {
-                const key = `p${st.num}_${idx}`;
-                const done = !!state.stationTasks[key];
-                return `
-                  <li class="${done ? 'done' : ''}">
-                    <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleStationTask('${key}', this.checked)" />
-                    <span><strong>${tk.t}</strong> — ${tk.d}</span>
-                  </li>
-                `;
-              }).join('')}
-            </ul>
-            ${isMode4 ? `<div class="tip-box"><strong>Mode 4 pers. :</strong> ${st.mode4Extra}</div>` : ''}
-            <div class="station-recipes">
-              ${st.recipes.map(rid => {
-                const r = RECIPES.find(x => x.id === rid);
-                return r ? `<button class="mini-chip" onclick="jumpToRecipe('${r.id}')">📖 ${r.title.split('(')[0].trim()}</button>` : '';
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-    function setChef(num, val) { state.chefs[num] = val; saveState(); }
-    function toggleStationTask(key, val) { state.stationTasks[key] = val; saveState(); renderStations(); }
 
-    // === RENDER SHOPPING ===
-    function renderShopping() {
-      const filter = document.getElementById('shopFilter').value;
-      let total = 0, checkedCount = 0;
-      SHOPPING.forEach(a => a.items.forEach(it => {
-        total++;
-        if (state.shop[it.id]) checkedCount++;
-      }));
-      document.getElementById('shopProgressText').textContent = `${checkedCount} / ${total} articles cochés`;
-      document.getElementById('shopProgressFill').style.width = `${Math.round((checkedCount / total) * 100)}%`;
-
-      const grid = document.getElementById('shopGrid');
-      grid.innerHTML = SHOPPING.map(aisle => {
-        const visible = aisle.items.filter(it => {
-          const isChecked = !!state.shop[it.id];
-          if (filter === 'todo') return !isChecked;
-          if (filter === 'done') return isChecked;
-          return true;
-        });
-        if (!visible.length) return '';
-        return `
-          <div class="aisle-card">
-            <h3><span>${aisle.aisle}</span><span class="badge b-neutral">${visible.length}</span></h3>
-            <ul class="shop-list">
-              ${visible.map(it => {
-                const chk = !!state.shop[it.id];
-                return `
-                  <li class="shop-item ${chk ? 'checked' : ''}">
-                    <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleShop('${it.id}', this.checked)" />
-                    <div>
-                      <span class="item-qty">${it.qty}</span> · <span class="item-name">${it.name}</span>
-                      <span class="item-for">→ ${it.usedFor}</span>
-                    </div>
-                  </li>
-                `;
-              }).join('')}
-            </ul>
-          </div>
-        `;
-      }).join('');
-    }
-    function toggleShop(id, val) { state.shop[id] = val; saveState(); renderShopping(); }
-    function resetShopping() {
-      if (!confirm('Tout décocher dans la liste de courses ?')) return;
-      state.shop = {};
-      saveState();
-      renderShopping();
-      showToast('Liste de courses réinitialisée');
-    }
-    function copyRemainingShopping() {
-      const lines = ['🛒 LISTE DE COURSES RÉVEILLON (13 pers.) — RESTE À ACHETER :'];
-      SHOPPING.forEach(a => {
-        const rem = a.items.filter(it => !state.shop[it.id]);
-        if (rem.length) {
-          lines.push('', a.aisle);
-          rem.forEach(it => lines.push(`☐ ${it.qty} — ${it.name}`));
-        }
-      });
-      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('Liste copiée pour WhatsApp !'));
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // === RENDER RECIPES ===
-    function renderRecipes() {
-      const q = document.getElementById('recipeSearch').value.trim().toLowerCase();
+    function cleanLabel(str) {
+      // Remove decorative leading emojis for crisp Marmiton-like labels
+      return String(str || '').replace(/^[🌀-🫿☀-➿️‍]+s*/gu, '').trim();
+    }
+
+    function getFilteredRecipes() {
+      const q = ui.search.toLowerCase();
       const esc = document.getElementById('filterEscale').value;
       const pos = document.getElementById('filterPoste').value;
-      const mod = document.getElementById('filterMode').value;
-
-      const filtered = RECIPES.filter(r => {
+      return RECIPES.filter(r => {
+        const done = !!state.recipesDone[r.id];
+        if (ui.statusFilter === 'todo' && done) return false;
+        if (ui.statusFilter === 'done' && !done) return false;
         if (esc !== 'all' && r.escale !== esc) return false;
         if (pos !== 'all' && String(r.poste) !== pos) return false;
-        if (mod === 'j1' && !r.j1) return false;
-        if (mod !== 'all' && mod !== 'j1' && r.mode !== mod) return false;
+        if (ui.modeFilter === 'j1' && !r.j1) return false;
+        if (ui.modeFilter !== 'all' && ui.modeFilter !== 'j1' && r.mode !== ui.modeFilter) return false;
         if (q) {
-          const hay = (r.title + ' ' + r.escale + ' ' + r.ingredients.join(' ') + ' ' + r.steps.join(' ')).toLowerCase();
+          const hay = (r.title + ' ' + r.escale + ' ' + r.creator + ' ' + r.ingredients.join(' ') + ' ' + r.steps.join(' ')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
+    }
 
-      const grid = document.getElementById('recipesGrid');
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">Aucune recette ne correspond à ces filtres.</div>';
-        return;
+    function getStepStats(recipe) {
+      const map = state.recipeSteps[recipe.id] || {};
+      let done = 0;
+      recipe.steps.forEach((_, idx) => { if (map['s' + idx]) done++; });
+      return { done, total: recipe.steps.length };
+    }
+
+    function getIngStats(recipe) {
+      const map = state.recipeIngs[recipe.id] || {};
+      let done = 0;
+      recipe.ingredients.forEach((_, idx) => { if (map['i' + idx]) done++; });
+      return { done, total: recipe.ingredients.length };
+    }
+
+    function getAllShopItemsCount() {
+      let total = 0;
+      let done = 0;
+      SHOPPING.forEach(group => {
+        group.items.forEach(it => {
+          total++;
+          if (state.shop[it.id]) done++;
+        });
+      });
+      Object.values(state.customShop || {}).forEach(it => {
+        if (!it || !it.id) return;
+        total++;
+        if (state.shop[it.id]) done++;
+      });
+      return { total, done };
+    }
+
+    // =========================================================================
+    // MUTATIONS (OPTIMISTIC LOCAL + ATOMIC FIREBASE SYNC)
+    // =========================================================================
+    function toggleRecipeDone(id, evt) {
+      if (evt) evt.stopPropagation();
+      const next = !state.recipesDone[id];
+      if (next) state.recipesDone[id] = true;
+      else delete state.recipesDone[id];
+      saveCache();
+      renderAll();
+      patchRemote('/recipesDone', { [id]: next ? true : null });
+      const rec = RECIPES.find(r => r.id === id);
+      if (rec) showToast(next ? 'Recette marquée terminée : ' + rec.title : 'Recette remise à faire');
+    }
+
+    function toggleRecipeIng(recipeId, idx) {
+      const key = 'i' + idx;
+      if (!state.recipeIngs[recipeId]) state.recipeIngs[recipeId] = {};
+      const next = !state.recipeIngs[recipeId][key];
+      if (next) state.recipeIngs[recipeId][key] = true;
+      else delete state.recipeIngs[recipeId][key];
+      saveCache();
+      renderFocusBody();
+      patchRemote('/recipeIngs/' + recipeId, { [key]: next ? true : null });
+    }
+
+    function clearRecipeIngs(recipeId) {
+      delete state.recipeIngs[recipeId];
+      saveCache();
+      renderFocusBody();
+      putRemote('/recipeIngs/' + recipeId, null);
+    }
+
+    function toggleRecipeStep(recipeId, idx) {
+      const key = 's' + idx;
+      if (!state.recipeSteps[recipeId]) state.recipeSteps[recipeId] = {};
+      const next = !state.recipeSteps[recipeId][key];
+      if (next) state.recipeSteps[recipeId][key] = true;
+      else delete state.recipeSteps[recipeId][key];
+      saveCache();
+      renderFocusBody();
+      renderRecipes();
+      patchRemote('/recipeSteps/' + recipeId, { [key]: next ? true : null });
+    }
+
+    function toggleShop(id) {
+      const next = !state.shop[id];
+      if (next) state.shop[id] = true;
+      else delete state.shop[id];
+      saveCache();
+      renderShopping();
+      renderDashboard();
+      patchRemote('/shop', { [id]: next ? true : null });
+    }
+
+    function addCustomShopItem(evt) {
+      evt.preventDefault();
+      const nameEl = document.getElementById('customName');
+      const qtyEl = document.getElementById('customQty');
+      const aisleEl = document.getElementById('customAisle');
+      const name = nameEl.value.trim();
+      if (!name) return;
+      const id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      const item = {
+        id,
+        name,
+        qty: qtyEl.value.trim() || '1',
+        aisle: aisleEl.value,
+        usedFor: 'Ajouté par l’équipe'
+      };
+      state.customShop[id] = item;
+      saveCache();
+      nameEl.value = '';
+      qtyEl.value = '';
+      renderShopping();
+      renderDashboard();
+      patchRemote('/customShop', { [id]: item });
+      showToast('Article ajouté pour toute l’équipe : ' + name);
+    }
+
+    function deleteCustomShopItem(id, evt) {
+      if (evt) evt.stopPropagation();
+      delete state.customShop[id];
+      delete state.shop[id];
+      saveCache();
+      renderShopping();
+      renderDashboard();
+      patchRemote('/customShop', { [id]: null });
+      patchRemote('/shop', { [id]: null });
+    }
+
+    function resetShopping() {
+      if (!confirm('Décocher TOUTE la liste de courses pour tous les téléphones ?')) return;
+      state.shop = {};
+      saveCache();
+      renderShopping();
+      renderDashboard();
+      putRemote('/shop', null);
+      showToast('Liste de courses réinitialisée pour tout le monde.');
+    }
+
+    function toggleStationTask(key) {
+      const next = !state.stationTasks[key];
+      if (next) state.stationTasks[key] = true;
+      else delete state.stationTasks[key];
+      saveCache();
+      renderStations();
+      renderDashboard();
+      patchRemote('/stationTasks', { [key]: next ? true : null });
+    }
+
+    function updateChefName(stationNum, val) {
+      const key = 'p' + stationNum;
+      const clean = (val || '').trim();
+      if (clean) state.chefs[key] = clean;
+      else delete state.chefs[key];
+      saveCache();
+      clearTimeout(chefTimers[key]);
+      chefTimers[key] = setTimeout(() => {
+        patchRemote('/chefs', { [key]: clean || null });
+      }, 450);
+    }
+
+    function toggleRoadmap(id) {
+      const next = !state.roadmap[id];
+      if (next) state.roadmap[id] = true;
+      else delete state.roadmap[id];
+      saveCache();
+      renderRoadmaps();
+      renderDashboard();
+      patchRemote('/roadmap', { [id]: next ? true : null });
+    }
+
+    // =========================================================================
+    // RECIPE FOCUS MODAL (MARMITON CUISINE MODE)
+    // =========================================================================
+    function openFocus(id, skipHash) {
+      const rec = RECIPES.find(r => r.id === id);
+      if (!rec) return;
+      ui.focusId = id;
+      document.body.classList.add('modal-open');
+      const modal = document.getElementById('focusModal');
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      if (!skipHash) {
+        try { history.replaceState(null, '', '#recette=' + id); } catch (_) {}
       }
-      grid.innerHTML = filtered.map(r => `
-        <article class="recipe-card" id="rec-${r.id}">
-          <div class="recipe-media" onclick="openLightbox('${r.img}', '${r.title.replace(/'/g,"\\'")}')">
-            <img src="${r.img}" alt="${r.title}" />
-            <span class="escale-pill">${r.flag} ${r.escale}</span>
-            <span class="yield-pill">${r.yield}</span>
+      renderFocusBody();
+    }
+
+    function closeFocus() {
+      ui.focusId = null;
+      document.body.classList.remove('modal-open');
+      document.getElementById('focusModal').classList.remove('open');
+      if (location.hash.startsWith('#recette=')) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+      }
+    }
+
+    function toggleFocusRecipeDone() {
+      if (!ui.focusId) return;
+      toggleRecipeDone(ui.focusId);
+    }
+
+    function finishAndNextFocus() {
+      if (!ui.focusId) return;
+      const curId = ui.focusId;
+      if (!state.recipesDone[curId]) {
+        state.recipesDone[curId] = true;
+        saveCache();
+        patchRemote('/recipesDone', { [curId]: true });
+      }
+      const idx = RECIPES.findIndex(r => r.id === curId);
+      // Find next unfinished recipe after current
+      let nextRec = null;
+      for (let i = 1; i < RECIPES.length; i++) {
+        const cand = RECIPES[(idx + i) % RECIPES.length];
+        if (!state.recipesDone[cand.id]) { nextRec = cand; break; }
+      }
+      renderAll();
+      if (nextRec) {
+        showToast('Recette terminée ! Passage à la suivante.');
+        openFocus(nextRec.id);
+      } else {
+        showToast('Bravo ! Toutes les 23 recettes sont terminées !');
+        closeFocus();
+      }
+    }
+
+    function stepFocusNav(delta) {
+      if (!ui.focusId) return;
+      const idx = RECIPES.findIndex(r => r.id === ui.focusId);
+      const next = RECIPES[(idx + delta + RECIPES.length) % RECIPES.length];
+      openFocus(next.id);
+    }
+
+    function renderFocusBody() {
+      if (!ui.focusId) return;
+      const r = RECIPES.find(x => x.id === ui.focusId);
+      if (!r) return;
+      const isDone = !!state.recipesDone[r.id];
+      const ingStats = getIngStats(r);
+      const stepStats = getStepStats(r);
+      const ingMap = state.recipeIngs[r.id] || {};
+      const stepMap = state.recipeSteps[r.id] || {};
+
+      // Header bar updates
+      document.getElementById('focusCrumb').textContent = r.escale + ' · Poste ' + r.poste;
+      const igBtn = document.getElementById('focusIgBtn');
+      if (r.igUrl) {
+        igBtn.href = r.igUrl;
+        igBtn.style.display = 'inline-flex';
+      } else {
+        igBtn.style.display = 'none';
+      }
+      const doneBtn = document.getElementById('focusDoneBtn');
+      doneBtn.className = isDone ? 'btn btn-green btn-sm' : 'btn btn-green-outline btn-sm';
+      doneBtn.textContent = isDone ? '✓ Recette terminée' : 'Marquer terminée';
+
+      // First unchecked step index for highlight
+      let nextStepIdx = r.steps.findIndex((_, idx) => !stepMap['s' + idx]);
+
+      const ingHtml = r.ingredients.map((ing, idx) => {
+        const ck = !!ingMap['i' + idx];
+        return `
+          <li class="ing-row ${ck ? 'checked' : ''}" onclick="toggleRecipeIng('${r.id}', ${idx})">
+            <input type="checkbox" ${ck ? 'checked' : ''} onclick="event.stopPropagation(); toggleRecipeIng('${r.id}', ${idx})" />
+            <span>${escHtml(ing)}</span>
+          </li>
+        `;
+      }).join('');
+
+      const stepsHtml = r.steps.map((st, idx) => {
+        const ck = !!stepMap['s' + idx];
+        const isNext = !isDone && idx === nextStepIdx;
+        return `
+          <li class="step-row ${ck ? 'done' : ''} ${isNext ? 'is-next' : ''}" onclick="toggleRecipeStep('${r.id}', ${idx})">
+            <span class="step-num">${ck ? '✓' : (idx + 1)}</span>
+            <div class="step-text">${escHtml(st)}</div>
+          </li>
+        `;
+      }).join('');
+
+      const chefName = state.chefs['p' + r.poste] ? ' (' + state.chefs['p' + r.poste] + ')' : '';
+
+      document.getElementById('focusBody').innerHTML = `
+        <div class="focus-hero">
+          <div class="focus-photo" onclick="openLightbox('${r.img}')">
+            <img src="${r.img}" alt="${escHtml(r.title)}" />
+            <span class="focus-photo-hint">Agrandir</span>
           </div>
-          <div class="recipe-body">
-            <h3>${r.title}</h3>
-            <div class="meta-row">
-              <span class="badge b-p${r.poste}">Poste ${r.poste}</span>
-              <span class="badge b-neutral">${r.appliance}</span>
-              <span class="badge b-neutral">⏱️ ${r.prep}</span>
-              ${r.j1 ? '<span class="badge b-gold">📅 Faisable le 30</span>' : ''}
+          <div>
+            <div class="focus-kicker">
+              <span>${escHtml(r.escale)}</span>
+              <span class="creator-sep">· ${escHtml(r.creator)}</span>
+              ${r.j1 ? '<span style="background:var(--amber-soft);color:#92400E;padding:2px 8px;border-radius:999px;font-size:0.74rem;">Faisable le 30 déc.</span>' : ''}
             </div>
-            <div class="ing-box">
-              <h4>Ingrédients (calibrés 13 pers.)</h4>
-              <ul>${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+            <h1 id="focusTitle">${escHtml(r.title)}</h1>
+            <div class="focus-stats">
+              <div class="fstat">
+                <span class="fstat-lbl">Temps</span>
+                <span class="fstat-val">${escHtml(r.prep)}</span>
+              </div>
+              <div class="fstat">
+                <span class="fstat-lbl">Quantité</span>
+                <span class="fstat-val">${escHtml(r.yield)}</span>
+              </div>
+              <div class="fstat">
+                <span class="fstat-lbl">Cuisson / Appareil</span>
+                <span class="fstat-val">${escHtml(cleanLabel(r.appliance))}</span>
+              </div>
+              <div class="fstat">
+                <span class="fstat-lbl">Poste assigné</span>
+                <span class="fstat-val">${escHtml(r.posteLabel + chefName)}</span>
+              </div>
             </div>
-            <div class="steps-box">
-              <h4>Préparation</h4>
-              <ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          </div>
+        </div>
+
+        <div class="focus-grid">
+          <div class="focus-panel">
+            <div class="panel-head">
+              <h2>Ingrédients</h2>
+              <span class="panel-counter">${ingStats.done} / ${ingStats.total}</span>
             </div>
-            <div class="tip-box"><strong>💡 Astuce Chef :</strong> ${r.tip}</div>
-            <div class="recipe-foot">
-              <span style="color:var(--muted);">${r.creator}</span>
-              ${r.igUrl ? `<a class="ig-link" href="${r.igUrl}" target="_blank" rel="noopener">Voir le Reel Instagram ↗</a>` : `<span class="badge b-gold">✨ Création maison</span>`}
+            <p class="panel-hint">Cochez les ingrédients sortis sur le plan de travail.</p>
+            <ul class="ing-check-list">${ingHtml}</ul>
+            ${ingStats.done > 0 ? `<div style="margin-top:10px;text-align:right;"><button class="btn btn-sm" onclick="clearRecipeIngs('${r.id}')">Décocher les ingrédients</button></div>` : ''}
+          </div>
+
+          <div class="focus-panel">
+            <div class="panel-head">
+              <h2>Préparation</h2>
+              <span class="panel-counter">${stepStats.done} / ${stepStats.total} étapes</span>
+            </div>
+            <p class="panel-hint">Cliquez sur chaque étape terminée pour suivre la suite en un coup d’œil.</p>
+            <ol class="steps-focus-list">${stepsHtml}</ol>
+            <div class="chef-tip">
+              <strong>Astuce chef :</strong> ${escHtml(r.tip)}
+            </div>
+          </div>
+        </div>
+
+        <div class="focus-footer">
+          <button class="btn" onclick="stepFocusNav(-1)">← Recette précédente</button>
+          <button class="btn btn-coral" onclick="finishAndNextFocus()">${isDone ? 'Recette suivante →' : '✓ Terminer & passer à la suivante →'}</button>
+          <button class="btn" onclick="stepFocusNav(1)">Suivante →</button>
+        </div>
+      `;
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('lightbox');
+        if (lb.classList.contains('open')) lb.classList.remove('open');
+        else if (ui.focusId) closeFocus();
+      }
+    });
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderDashboard() {
+      const recDone = RECIPES.filter(r => state.recipesDone[r.id]).length;
+      const recTotal = RECIPES.length;
+      const shopCounts = getAllShopItemsCount();
+
+      let stTotal = 0, stDone = 0;
+      STATIONS.forEach(s => s.tasks.forEach((_, idx) => {
+        stTotal++;
+        if (state.stationTasks['t' + s.num + '_' + idx]) stDone++;
+      }));
+      let rmTotal = ROADMAP_J1.length + ROADMAP_J0.length;
+      let rmDone = [...ROADMAP_J1, ...ROADMAP_J0].filter(x => state.roadmap[x.id]).length;
+
+      const taskDone = stDone + rmDone;
+      const taskTotal = stTotal + rmTotal;
+
+      // Top bar badges
+      const navRec = document.getElementById('navRecCount');
+      navRec.textContent = recDone + '/' + recTotal;
+      navRec.classList.toggle('done-all', recDone === recTotal);
+
+      const navShop = document.getElementById('navShopCount');
+      const shopLeft = shopCounts.total - shopCounts.done;
+      navShop.textContent = shopLeft === 0 ? '✓ Complet' : shopLeft + ' rest.';
+      navShop.classList.toggle('done-all', shopLeft === 0);
+
+      const navPoste = document.getElementById('navPosteCount');
+      navPoste.textContent = stDone + '/' + stTotal;
+      navPoste.classList.toggle('done-all', stDone === stTotal);
+
+      const navPlan = document.getElementById('navPlanCount');
+      navPlan.textContent = rmDone + '/' + rmTotal;
+      navPlan.classList.toggle('done-all', rmDone === rmTotal);
+
+      // Meters
+      document.getElementById('mRecText').textContent = recDone + ' / ' + recTotal;
+      document.getElementById('mRecText').classList.toggle('complete', recDone === recTotal);
+      document.getElementById('mRecFill').style.width = Math.round((recDone / recTotal) * 100) + '%';
+
+      document.getElementById('mShopText').textContent = shopCounts.done + ' / ' + shopCounts.total;
+      document.getElementById('mShopText').classList.toggle('complete', shopCounts.done === shopCounts.total);
+      const sFill = document.getElementById('mShopFill');
+      sFill.style.width = (shopCounts.total ? Math.round((shopCounts.done / shopCounts.total) * 100) : 0) + '%';
+      sFill.classList.toggle('green', shopCounts.done === shopCounts.total);
+
+      document.getElementById('mTaskText').textContent = taskDone + ' / ' + taskTotal;
+      document.getElementById('mTaskText').classList.toggle('complete', taskDone === taskTotal);
+      document.getElementById('mTaskFill').style.width = Math.round((taskDone / taskTotal) * 100) + '%';
+
+      // Filter pill live counts
+      document.getElementById('stAll').textContent = 'Toutes (' + recTotal + ')';
+      document.getElementById('stTodo').textContent = 'À faire (' + (recTotal - recDone) + ')';
+      document.getElementById('stDone').textContent = 'Terminées (' + recDone + ')';
+
+      document.getElementById('sfTodo').textContent = 'À acheter (' + shopLeft + ')';
+      document.getElementById('sfAll').textContent = 'Tout voir (' + shopCounts.total + ')';
+      document.getElementById('sfDone').textContent = 'Dans le panier (' + shopCounts.done + ')';
+    }
+
+    function renderRecipeCardHtml(r) {
+      const done = !!state.recipesDone[r.id];
+      const st = getStepStats(r);
+      const inProgress = !done && st.done > 0;
+      const appShort = cleanLabel(r.appliance);
+      return `
+        <article class="recipe-card ${done ? 'is-done' : ''}" onclick="openFocus('${r.id}')">
+          <div class="card-thumb">
+            <img src="${r.img}" alt="${escHtml(r.title)}" />
+            <span class="thumb-escale">${escHtml(r.escale)}</span>
+            ${r.j1 ? '<span class="thumb-j1">Faisable le 30</span>' : ''}
+            <button class="card-done-btn ${done ? 'done' : ''}" onclick="toggleRecipeDone('${r.id}', event)" title="${done ? 'Remettre à faire' : 'Marquer comme terminée'}">
+              ${done ? '✓ Terminée' : '○ À faire'}
+            </button>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${escHtml(r.title)}</h3>
+            <div class="card-meta">
+              <span class="meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${escHtml(r.prep)}
+              </span>
+              <span class="meta-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                ${escHtml(r.yield)}
+              </span>
+            </div>
+            ${inProgress ? `<div class="card-step-progress">En cours · ${st.done}/${st.total} étapes</div>` : ''}
+            <div class="card-footer">
+              <span class="poste-tag">Poste ${r.poste} · ${escHtml(appShort.split('(')[0].trim())}</span>
+              <span class="open-link">Cuisiner →</span>
             </div>
           </div>
         </article>
-      `).join('');
+      `;
     }
 
-    function openLightbox(src, alt) {
-      const lb = document.getElementById('lightbox');
-      const img = document.getElementById('lightboxImg');
-      img.src = src;
-      img.alt = alt;
-      lb.classList.add('open');
+    function renderRecipes() {
+      const list = getFilteredRecipes();
+      const grid = document.getElementById('recipesGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state"><strong>Aucune recette ne correspond à ce filtre.</strong><br/>Essayez de réinitialiser la recherche ou les filtres ci-dessus.</div>';
+        return;
+      }
+      if (ui.statusFilter === 'all') {
+        const todo = list.filter(r => !state.recipesDone[r.id]);
+        const done = list.filter(r => state.recipesDone[r.id]);
+        let html = todo.map(renderRecipeCardHtml).join('');
+        if (done.length) {
+          html += `<div class="done-divider">Terminées (${done.length})</div>`;
+          html += done.map(renderRecipeCardHtml).join('');
+        }
+        grid.innerHTML = html;
+      } else {
+        grid.innerHTML = list.map(renderRecipeCardHtml).join('');
+      }
     }
 
-    // === INIT ===
-    renderEscales();
-    renderRoadmapList('roadmapJ1', ROADMAP_J1);
-    renderRoadmapList('roadmapJ0', ROADMAP_J0);
-    setTeamMode(state.teamMode);
-    renderShopping();
-    renderRecipes();
+    function renderPrintRecipesBook() {
+      const el = document.getElementById('printRecipesBook');
+      el.innerHTML = '<div class="print-recipes-grid">' + RECIPES.map(r => `
+        <div class="print-recipe-card">
+          <div class="print-recipe-media"><img src="${r.img}" alt="${escHtml(r.title)}" /></div>
+          <div class="print-recipe-body">
+            <h4>${escHtml(r.title)}</h4>
+            <div class="print-recipe-meta">${escHtml(r.escale)} · Poste ${r.poste} · ${escHtml(r.yield)} · ${escHtml(r.prep)} · ${escHtml(cleanLabel(r.appliance))}</div>
+            <strong>Ingrédients :</strong>
+            <ul>${r.ingredients.map(i => '<li>' + escHtml(i) + '</li>').join('')}</ul>
+            <strong>Préparation :</strong>
+            <ol>${r.steps.map(s => '<li>' + escHtml(s) + '</li>').join('')}</ol>
+            <div class="print-tip"><strong>Astuce :</strong> ${escHtml(r.tip)} (${escHtml(r.creator)})</div>
+          </div>
+        </div>
+      `).join('') + '</div>';
+    }
+
+    function renderShopping() {
+      // Build merged aisles including custom shared items
+      const groups = SHOPPING.map(g => ({
+        aisle: g.aisle,
+        items: g.items.map(it => ({ ...it, isCustom: false }))
+      }));
+      const extraByAisle = {};
+      Object.values(state.customShop || {}).forEach(it => {
+        if (!it || !it.id) return;
+        const target = groups.find(g => g.aisle === it.aisle);
+        if (target) {
+          target.items.push({ ...it, isCustom: true });
+        } else {
+          if (!extraByAisle[it.aisle || 'Ajouts équipe']) extraByAisle[it.aisle || 'Ajouts équipe'] = [];
+          extraByAisle[it.aisle || 'Ajouts équipe'].push({ ...it, isCustom: true });
+        }
+      });
+      for (const [aisleName, items] of Object.entries(extraByAisle)) {
+        groups.unshift({ aisle: aisleName, items });
+      }
+
+      const grid = document.getElementById('shopGrid');
+      const cardsHtml = groups.map(group => {
+        const unchecked = group.items.filter(it => !state.shop[it.id]);
+        const checked = group.items.filter(it => !!state.shop[it.id]);
+        let visible = [];
+        if (ui.shopFilter === 'todo') visible = unchecked;
+        else if (ui.shopFilter === 'done') visible = checked;
+        else visible = [...unchecked, ...checked];
+
+        if (!visible.length) return '';
+        const rem = unchecked.length;
+        return `
+          <div class="aisle-card">
+            <div class="aisle-head">
+              <h3>${escHtml(cleanLabel(group.aisle))}</h3>
+              <span class="aisle-badge ${rem === 0 ? 'done' : ''}">${rem === 0 ? '✓ Complet' : rem + ' restant' + (rem > 1 ? 's' : '')}</span>
+            </div>
+            <ul class="shop-list">
+              ${visible.map(it => {
+                const ck = !!state.shop[it.id];
+                return `
+                  <li class="shop-item ${ck ? 'checked' : ''}" onclick="toggleShop('${it.id}')">
+                    <input type="checkbox" ${ck ? 'checked' : ''} onclick="event.stopPropagation(); toggleShop('${it.id}')" />
+                    <div class="shop-item-body">
+                      <span class="item-qty">${escHtml(it.qty)}</span> · <span class="item-name">${escHtml(it.name)}</span>
+                      ${it.usedFor ? '<span class="item-for">' + escHtml(it.usedFor) + '</span>' : ''}
+                    </div>
+                    ${it.isCustom ? `<button class="custom-del" onclick="deleteCustomShopItem('${it.id}', event)" title="Supprimer">&times;</button>` : ''}
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+
+      grid.innerHTML = cardsHtml || '<div class="empty-state"><strong>Tout est dans le panier !</strong><br/>Passez sur « Tout voir » ou « Dans le panier » pour consulter les articles cochés.</div>';
+    }
+
+    function copyRemainingShopping() {
+      const lines = ['COURSES RÉVEILLON 31 DÉC. (RESTANT À ACHETER) :'];
+      SHOPPING.forEach(group => {
+        const todo = group.items.filter(it => !state.shop[it.id]);
+        if (todo.length) {
+          lines.push('', '— ' + cleanLabel(group.aisle).toUpperCase());
+          todo.forEach(it => lines.push('☐ ' + it.qty + ' · ' + it.name));
+        }
+      });
+      const customTodo = Object.values(state.customShop || {}).filter(it => it && it.id && !state.shop[it.id]);
+      if (customTodo.length) {
+        lines.push('', '— AJOUTS ÉQUIPE');
+        customTodo.forEach(it => lines.push('☐ ' + it.qty + ' · ' + it.name));
+      }
+      if (lines.length === 1) {
+        showToast('Tout est déjà coché !');
+        return;
+      }
+      navigator.clipboard.writeText(lines.join('\n'))
+        .then(() => showToast('Liste des articles restants copiée pour WhatsApp !'))
+        .catch(() => showToast('Copie impossible sur ce navigateur.'));
+    }
+
+    function renderStations() {
+      const grid = document.getElementById('stationsGrid');
+      const active = document.activeElement;
+      const focusedStation = (active && active.classList && active.classList.contains('chef-input')) ? active.dataset.station : null;
+      const selStart = focusedStation ? active.selectionStart : null;
+      const selEnd = focusedStation ? active.selectionEnd : null;
+      grid.innerHTML = STATIONS.map(s => {
+        const absorbed = ui.teamMode === 4 && s.num === 5;
+        const doneCount = s.tasks.filter((_, idx) => !!state.stationTasks['t' + s.num + '_' + idx]).length;
+        const chefVal = state.chefs['p' + s.num] || '';
+        return `
+          <div class="station-card p${s.num} ${absorbed ? 'absorbed' : ''}">
+            <div class="station-top">
+              <div>
+                <div class="station-num">Poste ${s.num}${absorbed ? ' · Absorbé à 4 pers.' : ''}</div>
+                <h3>${escHtml(s.name)}</h3>
+                <div class="station-zone">${escHtml(s.zone)}</div>
+              </div>
+              <span class="aisle-badge ${doneCount === s.tasks.length ? 'done' : ''}">${doneCount}/${s.tasks.length}</span>
+            </div>
+
+            <input class="chef-input" data-station="${s.num}" type="text" placeholder="Prénom du/de la chef assigné(e)…" value="${escHtml(chefVal)}" oninput="updateChefName(${s.num}, this.value)" />
+
+            <div class="station-gear"><strong>Matériel :</strong> ${escHtml(s.gear)}</div>
+
+            <ul class="task-list">
+              ${s.tasks.map((tk, idx) => {
+                const key = 't' + s.num + '_' + idx;
+                const ck = !!state.stationTasks[key];
+                return `
+                  <li class="task-row ${ck ? 'done' : ''}" onclick="toggleStationTask('${key}')">
+                    <input type="checkbox" ${ck ? 'checked' : ''} onclick="event.stopPropagation(); toggleStationTask('${key}')" />
+                    <span><span class="task-time">${escHtml(tk.t)}</span> — ${escHtml(tk.d)}</span>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+
+            ${ui.teamMode === 4 ? `<div style="font-size:0.8rem;background:var(--amber-soft);color:#78350F;padding:8px 10px;border-radius:8px;"><strong>Mode 4 pers. :</strong> ${escHtml(s.mode4Extra)}</div>` : ''}
+
+            <div class="station-recipes">
+              ${s.recipes.map(rid => {
+                const rec = RECIPES.find(r => r.id === rid);
+                if (!rec) return '';
+                const rDone = !!state.recipesDone[rid];
+                return `<button class="rec-chip ${rDone ? 'done' : ''}" onclick="openFocus('${rid}')">${rDone ? '✓' : '○'} ${escHtml(rec.title.split('(')[0].trim())}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (focusedStation) {
+        const el = grid.querySelector('.chef-input[data-station="' + focusedStation + '"]');
+        if (el) {
+          el.focus();
+          if (selStart !== null && selEnd !== null) {
+            try { el.setSelectionRange(selStart, selEnd); } catch (_) {}
+          }
+        }
+      }
+    }
+
+    function renderRoadmaps() {
+      const renderList = (arr, targetId) => {
+        document.getElementById(targetId).innerHTML = arr.map(item => {
+          const ck = !!state.roadmap[item.id];
+          return `
+            <div class="rm-row ${ck ? 'done' : ''}" onclick="toggleRoadmap('${item.id}')">
+              <input type="checkbox" ${ck ? 'checked' : ''} onclick="event.stopPropagation(); toggleRoadmap('${item.id}')" />
+              <span class="rm-time">${escHtml(item.time)}</span>
+              <span>${escHtml(item.text)}</span>
+            </div>
+          `;
+        }).join('');
+      };
+      renderList(ROADMAP_J1, 'roadmapJ1');
+      renderList(ROADMAP_J0, 'roadmapJ0');
+    }
+
+    function renderEscales() {
+      const escales = [...new Set(RECIPES.map(r => r.escale))];
+      document.getElementById('escalesSummary').innerHTML = escales.map(name => {
+        const items = RECIPES.filter(r => r.escale === name);
+        const done = items.filter(r => !!state.recipesDone[r.id]).length;
+        return `
+          <div class="escale-card">
+            <div class="escale-card-head">
+              <h4>${escHtml(name)}</h4>
+              <span class="aisle-badge ${done === items.length ? 'done' : ''}">${done}/${items.length}</span>
+            </div>
+            <div class="escale-list">
+              ${items.map(r => {
+                const isD = !!state.recipesDone[r.id];
+                return `
+                  <div class="escale-item ${isD ? 'done' : ''}" onclick="openFocus('${r.id}')">
+                    <span>${isD ? '✓ ' : ''}${escHtml(r.title)}</span>
+                    <span class="poste-tag">P${r.poste}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderRecipes();
+      renderShopping();
+      renderStations();
+      renderRoadmaps();
+      renderEscales();
+      if (ui.focusId) renderFocusBody();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    setModeFilter('all');
+    renderPrintRecipesBook();
+    renderAll();
+    connectRealtime();
+
+    // Support direct recipe link via URL hash (#recette=sapins_brie)
+    if (location.hash.startsWith('#recette=')) {
+      const targetId = location.hash.slice('#recette='.length);
+      if (RECIPES.some(r => r.id === targetId)) openFocus(targetId, true);
+    }
+    window.addEventListener('hashchange', () => {
+      if (location.hash.startsWith('#recette=')) {
+        const targetId = location.hash.slice('#recette='.length);
+        if (RECIPES.some(r => r.id === targetId)) openFocus(targetId, true);
+      } else if (ui.focusId) {
+        closeFocus();
+      }
+    });
   </script>
 </body>
 </html>

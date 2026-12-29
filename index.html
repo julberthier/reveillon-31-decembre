@@ -343,11 +343,61 @@
       border-top: 1px solid var(--border-soft);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
       font-size: 0.8rem;
       color: var(--text-2);
     }
     .dash-meta strong { color: var(--text); }
+    .my-poste-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 6px 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .my-poste-picker.active {
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      color: var(--coral-dark);
+    }
+    .my-poste-picker select {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding-right: 4px;
+    }
+    .my-poste-picker select:focus { outline: none; }
+    .my-poste-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--coral-soft);
+      border: 1px solid var(--coral-border);
+      border-radius: var(--radius);
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: #7C2D12;
+    }
+    .my-poste-banner.show { display: flex; }
+    .stations-grid.single-focus {
+      grid-template-columns: minmax(0, 760px);
+      justify-content: center;
+    }
+    .station-hidden-by-poste { display: none !important; }
+    .rm-row.my-poste-hit { border-left: 4px solid var(--coral); }
 
     /* Sections */
     .section { display: none; }
@@ -1442,7 +1492,10 @@
       body { background: #fff !important; font-size: 9pt; }
       .site-header, .filter-bar, .shop-controls, .add-item-bar, .mode-bar,
       .focus-overlay, .lightbox, .qr-modal, .toast-msg, .card-done-btn, .custom-del,
+      .my-poste-picker, .my-poste-banner, .pin-poste-btn,
       #tab-recettes .recipes-grid { display: none !important; }
+      .station-hidden-by-poste { display: flex !important; }
+      .stations-grid.single-focus { grid-template-columns: 1fr 1fr !important; }
       .page-wrap { max-width: none; padding: 0; }
       .section { display: block !important; opacity: 1 !important; page-break-before: always; }
       #tab-recettes { page-break-before: auto; }
@@ -1585,9 +1638,22 @@
         </div>
       </div>
       <div class="dash-meta">
-        <span><strong>13 pers.</strong> (20h00 → 00h00+)</span>
-        <span><strong>Cuisine :</strong> 15h00 → 19h25 · <strong>Pause douche :</strong> 19h25–19h55</span>
-        <span><strong>Volume :</strong> 23 recettes (~455 bouchées + 64 crackers + 4 dips) + 20 mini burgers, 12 mozza sticks, 10 bagels surgelés (à décongeler), fromage, foie gras &amp; desserts</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 16px;">
+          <span><strong>13 pers.</strong> (20h00 → 00h00+)</span>
+          <span><strong>Cuisine :</strong> 15h00 → 19h25 · <strong>Pause douche :</strong> 19h25–19h55</span>
+          <span><strong>23 recettes</strong> (~455 bouchées + 64 crackers + 4 dips) + 20 burgers, 12 mozza sticks, 10 bagels décongelés</span>
+        </div>
+        <label class="my-poste-picker" id="myPostePicker" title="Mémorisé uniquement sur ce téléphone">
+          <span>Mon poste :</span>
+          <select id="myPosteSelect" onchange="setMyPoste(this.value)">
+            <option value="">Tous les postes</option>
+            <option value="1">Poste 1 · Dips &amp; Levant</option>
+            <option value="2">Poste 2 · Froid &amp; Mer</option>
+            <option value="3">Poste 3 · Four &amp; Brochettes</option>
+            <option value="4">Poste 4 · Poêles &amp; Naans</option>
+            <option value="5">Poste 5 · Crostinis &amp; Buffet</option>
+          </select>
+        </label>
       </div>
     </section>
 
@@ -1635,6 +1701,7 @@
         </select>
       </div>
 
+      <div class="my-poste-banner" id="myPosteBannerRec"></div>
       <div class="recipes-grid" id="recipesGrid"></div>
 
       <!-- Print-only complete 23-recipe book for clean A4 PDF export -->
@@ -1698,6 +1765,7 @@
         <strong>Mode 4 personnes :</strong> le Poste 5 est absorbé en fin de session (17h35–19h20). Le <strong>Poste 1</strong> termine tôt ses dips et reprend les 3 plateaux de Toasts/Crostinis, et le <strong>Poste 2</strong> monte les brochettes/sapins express et dresse le buffet. Tout reste fini à 19h25.
       </div>
 
+      <div class="my-poste-banner" id="myPosteBannerStations"></div>
       <div class="stations-grid" id="stationsGrid"></div>
     </section>
 
@@ -2747,6 +2815,7 @@
     const DB_URL = 'https://reveillon-cuisine-31-default-rtdb.europe-west1.firebasedatabase.app/v1';
     const STORE_KEY = 'reveillon31_v2_cache';
     const QUEUE_KEY = 'reveillon31_v2_pending';
+    const MY_POSTE_KEY = 'reveillon31_my_poste';
 
     function makeEmptyState() {
       return {
@@ -2780,8 +2849,29 @@
       shopFilter: 'todo',
       search: '',
       teamMode: 5,
-      focusId: null
+      focusId: null,
+      myPoste: localStorage.getItem(MY_POSTE_KEY) || ''
     };
+
+    function setMyPoste(val) {
+      const clean = ['1', '2', '3', '4', '5'].includes(String(val)) ? String(val) : '';
+      ui.myPoste = clean;
+      try {
+        if (clean) localStorage.setItem(MY_POSTE_KEY, clean);
+        else localStorage.removeItem(MY_POSTE_KEY);
+      } catch (_) {}
+      const sel = document.getElementById('myPosteSelect');
+      if (sel) sel.value = clean;
+      const fp = document.getElementById('filterPoste');
+      if (fp) fp.value = clean || 'all';
+      renderAll();
+      if (clean) {
+        const st = STATIONS.find(s => String(s.num) === clean);
+        showToast('Poste ' + clean + ' mémorisé sur ce téléphone (' + (st ? st.name : '') + ')');
+      } else {
+        showToast('Vue complète : tous les postes affichés.');
+      }
+    }
 
     let syncStatus = 'syncing'; // 'live' | 'syncing' | 'offline'
     let sse = null;
@@ -3092,7 +3182,11 @@
         if (ui.statusFilter === 'todo' && done) return false;
         if (ui.statusFilter === 'done' && !done) return false;
         if (esc !== 'all' && r.escale !== esc) return false;
-        if (pos !== 'all' && String(r.poste) !== pos) return false;
+        if (pos !== 'all') {
+          const stObj = STATIONS.find(s => String(s.num) === pos);
+          const inStation = String(r.poste) === pos || (stObj && stObj.recipes.includes(r.id));
+          if (!inStation) return false;
+        }
         if (ui.modeFilter === 'j1' && !r.j1) return false;
         if (ui.modeFilter !== 'all' && ui.modeFilter !== 'j1' && r.mode !== ui.modeFilter) return false;
         if (q) {
@@ -3572,6 +3666,37 @@
     }
 
     function renderRecipes() {
+      // Update My Poste picker & banner
+      const picker = document.getElementById('myPostePicker');
+      const sel = document.getElementById('myPosteSelect');
+      if (picker) picker.classList.toggle('active', !!ui.myPoste);
+      if (sel && sel.value !== ui.myPoste) sel.value = ui.myPoste;
+
+      const recBanner = document.getElementById('myPosteBannerRec');
+      const curFilterPoste = document.getElementById('filterPoste').value;
+      if (recBanner) {
+        if (ui.myPoste && curFilterPoste === ui.myPoste) {
+          const st = STATIONS.find(s => String(s.num) === ui.myPoste);
+          recBanner.classList.add('show');
+          recBanner.innerHTML = `
+            <span><strong>Mode Mon poste : Poste ${ui.myPoste}</strong> (${st ? escHtml(st.name) : ''}) — seules vos recettes s’affichent sur ce téléphone.</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" onclick="document.getElementById('filterPoste').value='all'; renderRecipes();">Voir les 23 recettes</button>
+              <button class="btn btn-sm" onclick="setMyPoste('')">Quitter mon poste</button>
+            </div>
+          `;
+        } else if (ui.myPoste && curFilterPoste !== ui.myPoste) {
+          recBanner.classList.add('show');
+          recBanner.innerHTML = `
+            <span>Vous parcourez toutes les recettes (votre poste mémorisé : <strong>Poste ${ui.myPoste}</strong>).</span>
+            <button class="btn btn-coral btn-sm" onclick="document.getElementById('filterPoste').value='${ui.myPoste}'; renderRecipes();">Revenir à mes recettes (Poste ${ui.myPoste})</button>
+          `;
+        } else {
+          recBanner.classList.remove('show');
+          recBanner.innerHTML = '';
+        }
+      }
+
       const list = getFilteredRecipes();
       const grid = document.getElementById('recipesGrid');
       if (!list.length) {
@@ -3695,23 +3820,45 @@
 
     function renderStations() {
       const grid = document.getElementById('stationsGrid');
+      const stBanner = document.getElementById('myPosteBannerStations');
+      if (stBanner) {
+        if (ui.myPoste) {
+          const st = STATIONS.find(s => String(s.num) === ui.myPoste);
+          stBanner.classList.add('show');
+          stBanner.innerHTML = `
+            <span><strong>Poste ${ui.myPoste} mémorisé sur ce téléphone</strong> — ${st ? escHtml(st.name) : ''} (les autres postes sont masqués).</span>
+            <button class="btn btn-sm" onclick="setMyPoste('')">Voir les 5 postes</button>
+          `;
+        } else {
+          stBanner.classList.remove('show');
+          stBanner.innerHTML = '';
+        }
+      }
+      grid.classList.toggle('single-focus', !!ui.myPoste);
       const active = document.activeElement;
       const focusedStation = (active && active.classList && active.classList.contains('chef-input')) ? active.dataset.station : null;
       const selStart = focusedStation ? active.selectionStart : null;
       const selEnd = focusedStation ? active.selectionEnd : null;
       grid.innerHTML = STATIONS.map(s => {
         const absorbed = ui.teamMode === 4 && s.num === 5;
+        const hiddenByPoste = ui.myPoste && String(s.num) !== ui.myPoste;
+        const isMine = ui.myPoste === String(s.num);
         const doneCount = s.tasks.filter((_, idx) => !!state.stationTasks['t' + s.num + '_' + idx]).length;
         const chefVal = state.chefs['p' + s.num] || '';
         return `
-          <div class="station-card p${s.num} ${absorbed ? 'absorbed' : ''}">
+          <div class="station-card p${s.num} ${absorbed ? 'absorbed' : ''} ${hiddenByPoste ? 'station-hidden-by-poste' : ''}">
             <div class="station-top">
               <div>
                 <div class="station-num">Poste ${s.num}${absorbed ? ' · Absorbé à 4 pers.' : ''}</div>
                 <h3>${escHtml(s.name)}</h3>
                 <div class="station-zone">${escHtml(s.zone)}</div>
               </div>
-              <span class="aisle-badge ${doneCount === s.tasks.length ? 'done' : ''}">${doneCount}/${s.tasks.length}</span>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                <span class="aisle-badge ${doneCount === s.tasks.length ? 'done' : ''}">${doneCount}/${s.tasks.length}</span>
+                <button class="btn btn-sm pin-poste-btn ${isMine ? 'btn-coral' : ''}" onclick="setMyPoste('${isMine ? '' : s.num}')" title="Mémoriser ce poste uniquement sur ce téléphone">
+                  ${isMine ? '✓ Mon poste' : 'C’est mon poste'}
+                </button>
+              </div>
             </div>
 
             <input class="chef-input" data-station="${s.num}" type="text" placeholder="Prénom du/de la chef assigné(e)…" value="${escHtml(chefVal)}" oninput="updateChefName(${s.num}, this.value)" />
@@ -3756,11 +3903,13 @@
     }
 
     function renderRoadmaps() {
+      const myRe = ui.myPoste ? new RegExp('\\b(P' + ui.myPoste + '|Poste\\s*' + ui.myPoste + ')\\b', 'i') : null;
       const renderList = (arr, targetId) => {
         document.getElementById(targetId).innerHTML = arr.map(item => {
           const ck = !!state.roadmap[item.id];
+          const isHit = myRe && myRe.test(item.text);
           return `
-            <div class="rm-row ${ck ? 'done' : ''}" onclick="toggleRoadmap('${item.id}')">
+            <div class="rm-row ${ck ? 'done' : ''} ${isHit ? 'my-poste-hit' : ''}" onclick="toggleRoadmap('${item.id}')">
               <input type="checkbox" ${ck ? 'checked' : ''} onclick="event.stopPropagation(); toggleRoadmap('${item.id}')" />
               <span class="rm-time">${escHtml(item.time)}</span>
               <span>${escHtml(item.text)}</span>
@@ -3812,6 +3961,10 @@
     // =========================================================================
     // INIT
     // =========================================================================
+    if (ui.myPoste) {
+      document.getElementById('myPosteSelect').value = ui.myPoste;
+      document.getElementById('filterPoste').value = ui.myPoste;
+    }
     setModeFilter('all');
     renderPrintRecipesBook();
     renderAll();

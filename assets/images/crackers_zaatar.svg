@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <defs>
+    <linearGradient id="bgZ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17211a"/>
+      <stop offset="100%" stop-color="#273526"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf7c"/>
+      <stop offset="100%" stop-color="#c9933b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bgZ)"/>
+  <rect x="40" y="36" width="720" height="468" rx="28" fill="#111813" stroke="#9ec972" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="400" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="bold" fill="#e7f2c2">CRACKERS TORTILLAS AU ZAATAR</text>
+  <text x="400" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#b7cbb0">Triangles croustillants huile d'olive &amp; zaatar · 180°C · 8–10 min · Préparable le 30 déc.</text>
+
+  <!-- Crispy tortilla triangles pile + dip bowl -->
+  <g transform="translate(80,155)">
+    <!-- Cracker 1 (back) -->
+    <polygon points="80,220 235,235 155,70" fill="url(#chip)" stroke="#9e6d24" stroke-width="3" transform="rotate(-14 155 160)"/>
+    <!-- Cracker 2 (mid) -->
+    <polygon points="105,235 265,220 175,68" fill="url(#chip)" stroke="#9e6d24" stroke-width="3" transform="rotate(10 185 160)"/>
+    <!-- Cracker 3 (front) -->
+    <polygon points="65,245 240,245 152,88" fill="url(#chip)" stroke="#b37f2c" stroke-width="3"/>
+    <!-- Zaatar herb & sesame speckles -->
+    <g fill="#455f24">
+      <circle cx="152" cy="135" r="4"/>
+      <circle cx="132" cy="170" r="4.5"/>
+      <circle cx="170" cy="168" r="4"/>
+      <circle cx="115" cy="205" r="5"/>
+      <circle cx="152" cy="212" r="4.5"/>
+      <circle cx="192" cy="208" r="4"/>
+      <circle cx="144" cy="190" r="3.5"/>
+      <circle cx="166" cy="226" r="3.5"/>
+      <circle cx="130" cy="228" r="4"/>
+    </g>
+    <g fill="#fff5d6">
+      <ellipse cx="146" cy="152" rx="3" ry="1.5" transform="rotate(30 146 152)"/>
+      <ellipse cx="164" cy="188" rx="3" ry="1.5" transform="rotate(-25 164 188)"/>
+      <ellipse cx="126" cy="192" rx="3" ry="1.5" transform="rotate(15 126 192)"/>
+      <ellipse cx="182" cy="222" rx="3" ry="1.5" transform="rotate(40 182 222)"/>
+      <ellipse cx="142" cy="224" rx="3" ry="1.5" transform="rotate(-10 142 224)"/>
+    </g>
+    <!-- Small Labneh dip bowl -->
+    <ellipse cx="272" cy="245" rx="64" ry="38" fill="#2c332d" stroke="#d4af37" stroke-width="2"/>
+    <ellipse cx="272" cy="240" rx="54" ry="30" fill="#fbf9f2"/>
+    <path d="M242,240 Q272,226 302,242" stroke="#c8ab38" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="268" cy="238" r="3" fill="#4f6b28"/>
+    <circle cx="278" cy="243" r="2.5" fill="#4f6b28"/>
+    <circle cx="260" cy="244" r="2.5" fill="#b3392e"/>
+  </g>
+
+  <!-- Right steps -->
+  <g transform="translate(455,160)" font-family="system-ui, sans-serif">
+    <rect width="265" height="70" rx="14" fill="#1b261d" stroke="#9ec972" stroke-opacity="0.35"/>
+    <text x="18" y="28" font-size="14" font-weight="700" fill="#d9f0a3">1. Badigeonner au zaatar</text>
+    <text x="18" y="49" font-size="12.5" fill="#cfdec8">Huile d'olive + zaatar généreux sur 8 tortillas</text>
+
+    <rect y="88" width="265" height="70" rx="14" fill="#1b261d" stroke="#9ec972" stroke-opacity="0.35"/>
+    <text x="18" y="116" font-size="14" font-weight="700" fill="#f7d788">2. Couper en 8 triangles</text>
+    <text x="18" y="137" font-size="12.5" fill="#cfdec8">À la roulette à pizza (64 crackers au total)</text>
+
+    <rect y="176" width="265" height="70" rx="14" fill="#1b261d" stroke="#9ec972" stroke-opacity="0.35"/>
+    <text x="18" y="204" font-size="14" font-weight="700" fill="#a8e6a3">3. Sécher au four 8–10 min</text>
+    <text x="18" y="225" font-size="12.5" fill="#cfdec8">180°C · Refroidir à plat → boîte hermétique</text>
+  </g>
+</svg>

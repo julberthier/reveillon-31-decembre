@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réveillon 31 Décembre · Tour du Monde Apéro Dînatoire (13 pers.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f4efe6;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7dfd3;
+      --gold: #b8860b;
+      --gold-soft: #fef5dc;
+      --accent: #1e293b;
+      --p1: #0f766e; --p1-bg: #ccfbf1;
+      --p2: #1d4ed8; --p2-bg: #dbeafe;
+      --p3: #c2410c; --p3-bg: #ffedd5;
+      --p4: #be123c; --p4-bg: #ffe4e6;
+      --p5: #6d28d9; --p5-bg: #ede9fe;
+      --shadow: 0 8px 26px rgba(28, 25, 23, 0.06);
+      --radius: 16px;
+    }
+    [data-theme="dark"] {
+      --bg: #111318;
+      --surface: #191d26;
+      --surface-alt: #222836;
+      --text: #f3f0ea;
+      --muted: #a6adbb;
+      --border: #2c3445;
+      --gold: #e5b94c;
+      --gold-soft: #2e2614;
+      --accent: #f3f0ea;
+      --p1: #2dd4bf; --p1-bg: rgba(45,212,191,0.14);
+      --p2: #60a5fa; --p2-bg: rgba(96,165,250,0.14);
+      --p3: #fb923c; --p3-bg: rgba(251,146,60,0.14);
+      --p4: #fb7185; --p4-bg: rgba(251,113,133,0.14);
+      --p5: #a78bfa; --p5-bg: rgba(167,139,250,0.14);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #c79526, #8f6310);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, #c79526, #9c6e12);
+      color: #fff;
+      border: none;
+    }
+    .btn-gold:hover { filter: brightness(1.07); }
+
+    /* Hero */
+    .hero {
+      max-width: 1280px;
+      margin: 22px auto 12px;
+      padding: 0 18px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #171c28 0%, #262133 55%, #2f2319 100%);
+      color: #fbf7f0;
+      border-radius: 24px;
+      padding: 30px 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 42px rgba(17, 19, 24, 0.22);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 18%, rgba(229,185,76,0.24), transparent 48%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      line-height: 1.15;
+      color: #fff7e6;
+    }
+    .hero p {
+      margin: 0;
+      color: #d7d2c9;
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kpi .num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #f6d379;
+      line-height: 1.2;
+    }
+    .kpi .lbl {
+      font-size: 0.78rem;
+      color: #d8d3ca;
+      margin-top: 2px;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto 60px;
+      padding: 10px 18px;
+    }
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.65rem;
+    }
+    .sec-head .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 4px 0 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .alert-bar {
+      background: var(--gold-soft);
+      border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.89rem;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-p1 { color: var(--p1); background: var(--p1-bg); }
+    .b-p2 { color: var(--p2); background: var(--p2-bg); }
+    .b-p3 { color: var(--p3); background: var(--p3-bg); }
+    .b-p4 { color: var(--p4); background: var(--p4-bg); }
+    .b-p5 { color: var(--p5); background: var(--p5-bg); }
+    .b-neutral { color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); }
+    .b-gold { color: #855c06; background: #fef0c7; }
+    [data-theme="dark"] .b-gold { color: #f6d379; background: rgba(229,185,76,0.18); }
+
+    /* Mindmap */
+    .mindmap-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .mindmap-svg {
+      width: 100%;
+      min-width: 960px;
+      height: auto;
+      display: block;
+    }
+    .mm-node { cursor: pointer; transition: opacity 0.15s; }
+    .mm-node:hover { opacity: 0.85; }
+
+    /* Already Planned & Escales summary */
+    .escales-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .escale-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .escale-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .escale-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+    .escale-list li {
+      font-size: 0.87rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+    .escale-list li:hover { outline: 1px solid var(--gold); }
+
+    /* Roadmap & Appliance Matrix */
+    .timeline-table-wrap { overflow-x: auto; }
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.85rem;
+    }
+    table.matrix th, table.matrix td {
+      border: 1px solid var(--border);
+      padding: 10px 11px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.matrix th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.matrix td.time-col {
+      font-weight: 800;
+      white-space: nowrap;
+      width: 105px;
+      color: var(--gold);
+      background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface));
+    }
+    .slot {
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    .slot:last-child { margin-bottom: 0; }
+    .slot-oven { background: rgba(194,65,12,0.12); border-left: 3px solid var(--p3); }
+    .slot-af { background: rgba(109,40,217,0.12); border-left: 3px solid var(--p5); }
+    .slot-pan { background: rgba(190,18,60,0.11); border-left: 3px solid var(--p4); }
+    .slot-cold { background: rgba(15,118,110,0.11); border-left: 3px solid var(--p1); }
+
+    .roadmap-list { display: flex; flex-direction: column; gap: 10px; }
+    .rm-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .rm-item.checked { opacity: 0.55; text-decoration: line-through; }
+    .rm-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rm-time { font-weight: 800; color: var(--gold); min-width: 96px; font-size: 0.86rem; }
+
+    /* Stations (5 Postes) */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .mode-switch button.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .station-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .station-card[data-p="1"] { border-top-color: var(--p1); }
+    .station-card[data-p="2"] { border-top-color: var(--p2); }
+    .station-card[data-p="3"] { border-top-color: var(--p3); }
+    .station-card[data-p="4"] { border-top-color: var(--p4); }
+    .station-card[data-p="5"] { border-top-color: var(--p5); }
+    .station-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .station-card h3 { margin: 4px 0 2px; font-size: 1.2rem; }
+    .chef-input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .station-tasks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+    .station-tasks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.86rem;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+    }
+    .station-tasks li.done { opacity: 0.52; text-decoration: line-through; }
+    .station-tasks input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0; }
+    .station-recipes { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; border-top: 1px solid var(--border); }
+    .mini-chip {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mini-chip:hover { border-color: var(--gold); }
+
+    /* Shopping List */
+    .shop-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f766e, #c79526);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .aisle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .aisle-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .shop-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    .shop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      transition: 0.15s;
+    }
+    .shop-item:hover { background: var(--surface-alt); }
+    .shop-item.checked { opacity: 0.48; }
+    .shop-item.checked .item-name { text-decoration: line-through; }
+    .shop-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: #0f766e; cursor: pointer; flex-shrink: 0; }
+    .item-qty { font-weight: 800; color: var(--gold); }
+    .item-for { display: block; font-size: 0.75rem; color: var(--muted); }
+
+    /* Recipes */
+    .recipe-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .filter-select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+      gap: 18px;
+    }
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .recipe-media {
+      position: relative;
+      height: 225px;
+      background: #171923;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .recipe-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .recipe-media img[src$=".svg"] {
+      object-fit: contain;
+      background: #141824;
+      padding: 4px;
+    }
+    .recipe-media:hover img { transform: scale(1.03); }
+    .recipe-media .escale-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17,19,24,0.82);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+    .recipe-media .yield-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(199,149,38,0.94);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .recipe-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .recipe-body h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ing-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+    }
+    .ing-box h4, .steps-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .ing-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+    .steps-box ol { margin: 0; padding-left: 18px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 5px; }
+    .tip-box {
+      margin-top: auto;
+      background: var(--gold-soft);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      border-left: 3px solid var(--gold);
+    }
+    .recipe-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .ig-link {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .ig-link:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,12,18,0.88);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      background: #111;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #171c28;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 300;
+    }
+    .toast-msg.show { opacity: 1; transform: none; }
+
+    /* Print / Dynamic PDF Mode */
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      * { animation: none !important; transition: none !important; }
+      body { background: #fff !important; color: #111 !important; font-size: 9.8pt; }
+      .topbar, .actions, .recipe-filters, .shop-toolbar, .mode-switch, .no-print, .lightbox, .toast-msg { display: none !important; }
+      .sec-head { margin: 4px 0 10px; padding-bottom: 6px; break-after: avoid; page-break-after: avoid; }
+      .sec-head h2 { font-size: 1.35rem; }
+      .section { display: block !important; opacity: 1 !important; transform: none !important; page-break-before: always; }
+      .section:first-of-type { page-break-before: avoid; }
+      .hero { margin: 0 0 10px; padding: 0; }
+      .hero-card { box-shadow: none; padding: 14px 18px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+      .kpi { padding: 8px 10px; }
+      .kpi .num { font-size: 1.05rem; }
+      .kpi .lbl { font-size: 0.68rem; }
+      main { padding: 0; margin: 0; max-width: none; }
+      .card, .mindmap-wrap { box-shadow: none !important; }
+      .escale-card, .station-card, .aisle-card, .recipe-card, .rm-item {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .mindmap-wrap { break-inside: avoid; page-break-inside: avoid; padding: 10px; }
+      .mindmap-svg { min-width: 0; width: 100%; }
+      .escales-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .recipes-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .recipe-media { height: 132px; }
+      .recipe-body { padding: 9px 11px 10px; gap: 5px; }
+      .recipe-body h3 { font-size: 0.98rem; }
+      .ing-box { padding: 7px 9px; font-size: 0.74rem; }
+      .steps-box ol { font-size: 0.75rem; gap: 3px; }
+      .tip-box { padding: 6px 9px; font-size: 0.73rem; }
+      .stations-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .station-card { padding: 11px 12px; gap: 6px; }
+      .station-card h3 { font-size: 1.02rem; }
+      .station-tasks { gap: 4px; }
+      .station-tasks li { padding: 4px 7px; font-size: 0.74rem; line-height: 1.28; }
+      .mini-chip { font-size: 0.68rem; padding: 2px 7px; }
+      .shop-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .aisle-card { padding: 10px 11px; }
+      .aisle-card h3 { margin-bottom: 7px; font-size: 0.95rem; padding-bottom: 5px; }
+      .shop-list { gap: 3px; }
+      .shop-item { padding: 3px 5px; font-size: 0.75rem; line-height: 1.25; }
+      .item-for { font-size: 0.68rem; }
+      table.matrix { min-width: 0; font-size: 8.1pt; }
+      .slot, .badge, .tip-box, .escale-pill, .yield-pill, .alert-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🥂 Réveillon 31 Décembre</span>
+        <span class="brand-badge">TOUR DU MONDE · 13 PERS.</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Sections du guide">
+        <button class="tab-btn active" data-tab="mindmap">🗺️ Mindmap &amp; Menu</button>
+        <button class="tab-btn" data-tab="roadmap">⏱️ Roadmap &amp; Four</button>
+        <button class="tab-btn" data-tab="postes">👨‍🍳 5 Postes Équipe</button>
+        <button class="tab-btn" data-tab="courses">🛒 Courses</button>
+        <button class="tab-btn" data-tab="recettes">📖 23 Recettes</button>
+      </nav>
+      <div class="actions">
+        <button class="btn btn-gold" onclick="window.print()" title="Exporter toutes les sections en PDF complet">🖨️ PDF Complet</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()" title="Mode Clair / Nuit">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1>Guide Collaboratif du Réveillon · Cuisine du Monde</h1>
+          <p>Apéro dînatoire géant pour <strong>13 bons mangeurs</strong> (4+2+2+2+3), de <strong>20h00 à 00h00+</strong> (desserts gérés à part). Orchestré pour cuisiner à <strong>4–5 personnes sur 5 postes parallèles</strong> de <strong>15h00 à 19h25</strong> afin de vous laisser <strong>30–35 min de pause douche &amp; tenue avant 20h00</strong> (1 four, 1 Airfryer double bac, mixeurs &amp; poêles — 0 micro-ondes).</p>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="num">13 pers.</div><div class="lbl">Bons mangeurs · 20h→00h+</div></div>
+        <div class="kpi"><div class="num">7 escales</div><div class="lbl">Levant, France, USA, Italie, Inde, Asie, Nordique</div></div>
+        <div class="kpi"><div class="num">23 recettes</div><div class="lbl">+ 4 prévus (~455 bouchées + 4 dips)</div></div>
+        <div class="kpi"><div class="num">Fin 19h25</div><div class="lbl">30–35 min douche avant 20h !</div></div>
+        <div class="kpi"><div class="num">0 conflit</div><div class="lbl">1 Four (180°→200°→65°) + Airfryer</div></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ===================== SECTION 1: MINDMAP & MENU ===================== -->
+    <section id="tab-mindmap" class="section active">
+      <div class="sec-head">
+        <div>
+          <h2>🗺️ Mindmap du Menu « Tour du Monde »</h2>
+          <p class="sub">Cliquez sur n'importe quelle escale ou recette pour accéder directement à sa fiche détaillée.</p>
+        </div>
+      </div>
+
+      <div class="mindmap-wrap">
+        <svg class="mindmap-svg" viewBox="0 0 1160 660" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="centerGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e2433"/>
+              <stop offset="100%" stop-color="#352a1e"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Connector Lines (Left branches) -->
+          <g stroke-width="2.5" fill="none" opacity="0.72">
+            <!-- Levant -->
+            <path d="M475,330 C395,330 390,97 310,97" stroke="#0f766e"/>
+            <!-- France & Montagne -->
+            <path d="M475,330 C395,330 390,308 310,308" stroke="#1d4ed8"/>
+            <!-- USA & Street Food -->
+            <path d="M475,330 C395,330 390,534 310,534" stroke="#c2410c"/>
+            <!-- Right branches -->
+            <!-- Italie -->
+            <path d="M685,330 C765,330 770,110 850,110" stroke="#15803d"/>
+            <!-- Inde -->
+            <path d="M685,330 C765,330 770,275 850,275" stroke="#b45309"/>
+            <!-- Asie -->
+            <path d="M685,330 C765,330 770,415 850,415" stroke="#be123c"/>
+            <!-- Nordique -->
+            <path d="M685,330 C765,330 770,555 850,555" stroke="#0369a1"/>
+          </g>
+
+          <!-- Center Node -->
+          <g>
+            <rect x="470" y="255" width="220" height="150" rx="24" fill="url(#centerGrad)" stroke="#d4af37" stroke-width="3"/>
+            <text x="580" y="302" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="700" fill="#fce4a6">RÉVEILLON 31</text>
+            <text x="580" y="328" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#fff">TOUR DU MONDE</text>
+            <text x="580" y="352" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#d8d2c7">13 bons mangeurs · 20h→00h+</text>
+            <text x="580" y="376" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#f6d379">~455 bouchées + 4 dips</text>
+          </g>
+
+          <!-- LEFT 1: LEVANT & TURQUIE -->
+          <g class="mm-node" onclick="jumpToEscale('Levant & Turquie')">
+            <rect x="18" y="10" width="295" height="174" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <rect x="18" y="10" width="295" height="30" rx="16" fill="#0f766e"/>
+            <text x="34" y="30" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇱🇧🇹🇷 LEVANT &amp; TURQUIE (6)</text>
+            <text x="34" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Houmous libanais crémeux (froid)</text>
+            <text x="34" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Sauce Toum émulsion ail (J-1)</text>
+            <text x="34" y="100" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Crackers tortillas au zaatar (64 pcs)</text>
+            <text x="34" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Manouchés double durum ×3 (24 parts)</text>
+            <text x="34" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Lahmacun Rolls oignon (16 max · 1 pâte)</text>
+            <text x="34" y="160" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#134e4a">• Muffins Zaatar &amp; Chèvre (6 · moule 6)</text>
+          </g>
+
+          <!-- LEFT 2: FRANCE & MONTAGNE -->
+          <g class="mm-node" onclick="jumpToEscale('France & Montagne')">
+            <rect x="18" y="194" width="295" height="232" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="18" y="194" width="295" height="30" rx="16" fill="#1d4ed8"/>
+            <text x="34" y="214" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇫🇷🏔️ FRANCE &amp; MONTAGNE (8)</text>
+            <text x="34" y="246" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Pain surprise triangles 4 parfums (48)</text>
+            <text x="34" y="267" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Toasts jambon-beurre revisités (26)</text>
+            <text x="34" y="288" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Crostinis brie fouetté, bacon &amp; miel (24)</text>
+            <text x="34" y="309" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Tartelettes sarrasin cancoillotte (12 / opt. 24)</text>
+            <text x="34" y="330" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Pommes d'amour tomates cerises (14–16)</text>
+            <text x="34" y="351" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Brochettes pain d'épices &amp; fromage (18)</text>
+            <text x="34" y="372" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Sapins brie, miel, noix &amp; bretzels (16)</text>
+            <text x="34" y="393" font-family="Plus Jakarta Sans, sans-serif" font-size="11.8" fill="#1e3a8a">• Chips galette de sarrasin (J-1, 2 bols)</text>
+          </g>
+
+          <!-- LEFT 3: USA & STREET FOOD -->
+          <g class="mm-node" onclick="jumpToEscale('USA & Street Food')">
+            <rect x="18" y="438" width="295" height="196" rx="16" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+            <rect x="18" y="438" width="295" height="34" rx="16" fill="#c2410c"/>
+            <text x="34" y="460" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇺🇸 USA &amp; STREET FOOD (2 + prévus)</text>
+            <text x="34" y="495" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#7c2d12">• Hot-dogs feuilletés cheddar (16 pcs · 1 pâte)</text>
+            <text x="34" y="519" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#7c2d12">• Mini Egg Rolls (1 paquet = 16–20 pcs)</text>
+            <line x1="34" y1="536" x2="294" y2="536" stroke="#fdba74" stroke-dasharray="4,4"/>
+            <text x="34" y="558" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#9a3412">Déjà prévus (Airfryer / Froid) :</text>
+            <text x="34" y="580" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#7c2d12">• 20 Mini Burgers · 12 Mozza Sticks</text>
+            <text x="34" y="602" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#7c2d12">• 10 Bagels surgelés (à décongeler) · Biscuits</text>
+          </g>
+
+          <!-- RIGHT 1: ITALIE & MÉDITERRANÉE -->
+          <g class="mm-node" onclick="jumpToEscale('Italie')">
+            <rect x="848" y="14" width="294" height="190" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+            <rect x="848" y="14" width="294" height="34" rx="16" fill="#15803d"/>
+            <text x="864" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇮🇹 ITALIE &amp; MÉD. (4)</text>
+            <text x="864" y="72" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Mini bûches roulées 4 parfums (48 pcs)</text>
+            <text x="864" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Crostinis figue &amp; prosciutto (26)</text>
+            <text x="864" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Tuiles/Sucettes parmesan &amp; bacon (24)</text>
+            <text x="864" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#14532d">• Duo tartinades (2 grands bols) :</text>
+            <text x="874" y="164" font-family="Plus Jakarta Sans, sans-serif" font-size="11.2" fill="#16a34a">↳ courgettes rôties-feta &amp; jambon-ricotta</text>
+          </g>
+
+          <!-- RIGHT 2: INDE -->
+          <g class="mm-node" onclick="jumpToEscale('Inde')">
+            <rect x="848" y="218" width="294" height="112" rx="16" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+            <rect x="848" y="218" width="294" height="34" rx="16" fill="#b45309"/>
+            <text x="864" y="240" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇮🇳 INDE (1)</text>
+            <text x="864" y="278" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#78350f">• Mini Cheese Naans express (24 pcs)</text>
+            <text x="874" y="300" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#b45309">↳ Vache qui Rit, beurre ail-persil · Poêle</text>
+          </g>
+
+          <!-- RIGHT 3: ASIE / BUFFET -->
+          <g class="mm-node" onclick="jumpToEscale('Asie')">
+            <rect x="848" y="360" width="294" height="112" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+            <rect x="848" y="360" width="294" height="34" rx="16" fill="#be123c"/>
+            <text x="864" y="382" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇯🇵 ASIE / BUFFET (1)</text>
+            <text x="864" y="420" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#881337">• Brochettes bœuf-fromage (16–18 pcs)</text>
+            <text x="874" y="442" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#be123c">↳ carpaccio bœuf, emmental fondant, yakitori</text>
+          </g>
+
+          <!-- RIGHT 4: NORDIQUE / MER -->
+          <g class="mm-node" onclick="jumpToEscale('Nordique & Mer')">
+            <rect x="848" y="502" width="294" height="118" rx="16" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+            <rect x="848" y="502" width="294" height="34" rx="16" fill="#0369a1"/>
+            <text x="864" y="524" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#fff">🇳🇴 NORDIQUE &amp; MER (1)</text>
+            <text x="864" y="562" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" fill="#0c4a6e">• Blinis sandwichs saumon-crevettes (28)</text>
+            <text x="874" y="584" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#0284c7">↳ pomme Granny, citron vert, aneth · Froid</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="alert-bar">
+        <span>💡</span>
+        <div>
+          <strong>Déjà prévu &amp; géré à part :</strong> <strong>20 mini burgers</strong> (Airfryer Bac A en 2 vagues), <strong>12 mozza sticks</strong> (Airfryer Bac B brûlants à 19h55), <strong>10 bagels surgelés</strong> (juste à sortir décongeler au frais le 31 matin, 0 prépa), <strong>biscuits apéro</strong>, <strong>plateau fromage, foie gras/saumon &amp; desserts</strong>. Avec les 23 recettes ci-dessous, on arrive à <strong>~455 bouchées garnies + 64 crackers + 4 grands dips/tartinades maison</strong> — et <strong>tout est bouclé à 19h25</strong> pour profiter d'une pause douche tranquille avant 20h00 !
+        </div>
+      </div>
+
+      <div class="escales-grid" id="escalesSummary"></div>
+    </section>
+
+    <!-- ===================== SECTION 2: ROADMAP & FOUR ===================== -->
+    <section id="tab-roadmap" class="section">
+      <div class="sec-head">
+        <div>
+          <h2>⏱️ Roadmap 30 &amp; 31 Décembre + Planning Appareils</h2>
+          <p class="sub">Zéro goulot d'étranglement : 1 Four (montée 180°C → 200°C) + Airfryer double bac + Plaques/Poêles + Froid. <strong>Micro-ondes exclu.</strong></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">📅 J-1 · Mercredi 30 Décembre (Ultra-léger : ~10–25 min en cuisine)</h3>
+        <div class="roadmap-list" id="roadmapJ1"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">🔥 Orchestration Synchronisée du 31 Décembre (15h00 → 19h25 · Pause douche 30–35 min → Service 20h00)</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-top:-6px;">Chaque appareil a son propre couloir. Le four enchaîne <strong>180°C → 200°C</strong> puis passe en <strong>maintien au chaud doux (65–70°C)</strong> à 19h15 : <strong>cuisine finie à 19h25</strong>, pause douche tranquille jusqu'à 19h55, et quasi zéro manip après 20h00 !</p>
+        <div class="timeline-table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Horaire</th>
+                <th>🔥 FOUR (1 seul)</th>
+                <th>⚡ AIRFRYER (2 bacs)</th>
+                <th>🍳 PLAQUES / POÊLES</th>
+                <th>❄️ FROID / ROBOTS / DRESSAGE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="time-col">15h00–15h25</td>
+                <td><em>Libre</em> — sortir 2 plaques + papier cuisson + moule de 6 (muffins) &amp; moule de 12 (tartelettes)</td>
+                <td><em>Libre</em> — prêt pour rôtir les courgettes !</td>
+                <td><em>Libre</em> — sortir 2 casseroles + 2 poêles</td>
+                <td><div class="slot slot-cold"><strong>Toute l'équipe :</strong> Briefing 5 postes, sortir beurre, brie &amp; fromage frais, laver/ciseler persil, ciboulette, aneth, menthe. Tremper 18 pics bois.</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">15h25–16h03</td>
+                <td><div class="slot slot-oven"><strong>180°C (15h25→15h45, si non faits le 30) :</strong> Chips sarrasin (10 min) + Crackers zaatar (9 min).<br><strong>180°C · 17 min (15h45→16h03) :</strong> 6 Muffins Zaatar &amp; Chèvre (moule de 6 dédié — 0 lavage !).</div></td>
+                <td><div class="slot slot-af"><strong>Bac A + Bac B (195°C · 15 min) :</strong> Rôtir les 2 courgettes en dés + 3 gousses d'ail → zéro place prise au four !</div></td>
+                <td><div class="slot slot-pan"><strong>Poste 4 :</strong> Bouillir 6 œufs (7 min → eau glacée) + dorer 200 g lardons (→ P3) &amp; 6 tranches bacon (→ P5).</div></td>
+                <td><div class="slot slot-cold"><strong>Poste 1 :</strong> Mixer Houmous + farce Lahmacun + Mousse JB + pâte Muffins Zaatar-Chèvre (→ P3). Dès 15h45 : mixer <strong>2 Tartinades</strong> (courgettes rôties-feta + jambon cru-ricotta) !</div><div class="slot slot-cold"><strong>Poste 2 :</strong> Monter Pain Surprise 4 parfums → filmer au frigo.</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">16h05–16h33</td>
+                <td><div class="slot slot-oven"><strong>180°C · 2 plaques :</strong> 24 Tuiles/Sucettes Parmesan &amp; Mini-Bacon (6–8 min chacune) → refroidir à plat.</div></td>
+                <td><em>Libre (nettoyer les bacs)</em></td>
+                <td><div class="slot slot-pan"><strong>Poste 4 :</strong> Écaler/mélanger farce Egg Rolls, puis casserole (16h15) → <strong>14–16 Pommes d'amour tomates cerises</strong> (caramel balsamique + sésame → temp. ambiante !).</div></td>
+                <td><div class="slot slot-cold"><strong>Poste 3 :</strong> Façonner 16 Hot-Dogs feuilletés (1 pâte) + 16 Lahmacun Rolls (1 pâte → frigo 20 min).</div><div class="slot slot-cold"><strong>Poste 5 :</strong> Trancher <strong>3 baguettes</strong> + fouetter Boursin/ricotta ET <strong>Brie fouetté + miel</strong> + hacher bacon/cranberries.</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">16h35–17h00</td>
+                <td><div class="slot slot-oven"><strong>180°C · 22 min (1 plaque) :</strong> 16 Hot-Dogs feuilletés → réserver sur plaque.</div></td>
+                <td><em>Libre</em></td>
+                <td><div class="slot slot-pan"><strong>Poste 4 :</strong> Façonner 24 Mini Cheese Naans (2 pâtes à pizza + Vache qui Rit) + beurre fondu ail-persil.</div></td>
+                <td><div class="slot slot-cold"><strong>Poste 2 :</strong> Rouler les <strong>4 bûches salées (12 tr.)</strong> : Mortadelle-Pistaches, Saumon-Citron vert, Noix &amp; Œufs de Lompe → filmer au frigo 30 min+.</div><div class="slot slot-cold"><strong>Poste 3 :</strong> Garnir moule de 12 Tartelettes (12 disques sarrasin, cancoillotte, lardons, noix) + rouler <strong>16–18 Brochettes Bœuf-Fromage</strong> (serré → frigo !).</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">17h03–17h18</td>
+                <td><div class="slot slot-oven"><strong>180°C · 12 min :</strong> 12 Tartelettes Montagne Sarrasin-Cancoillotte (moule de 12 dédié — option 2e tournée 12 min si vous en voulez 24 !).</div></td>
+                <td><em>Libre</em></td>
+                <td><em>Libre</em> (nettoyer les poêles)</td>
+                <td><div class="slot slot-cold"><strong>Poste 2 :</strong> Tailler farce Blinis (saumon, crevettes, pomme Granny, citron vert, fromage frais).</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">17h25–17h45</td>
+                <td><div class="slot slot-oven"><strong>⬆️ MONTER À 200°C · 2 fournées × 8 min :</strong> 3 baguettes tranchées (~78 toasts mutualisés : Jambon-Beurre + Figue-Prosciutto + Brie Fouetté !).</div></td>
+                <td><em>Libre</em></td>
+                <td><div class="slot slot-pan"><strong>Poste 4 :</strong> Dorer le paquet de pains au lait (8–10 pains coupés en 2 = 16–20 pcs) au beurre à la poêle.</div></td>
+                <td><div class="slot slot-cold"><strong>Poste 4 :</strong> Assembler les 3 Manouchés double durum (zaatar / mozza / mixte) sur papier cuisson.</div><div class="slot slot-cold"><strong>Poste 5 :</strong> Monter <strong>18 Brochettes Pain d'Épices &amp; Fromage</strong> + <strong>16 Sapins Brie-Miel-Noix-Raisins &amp; Bretzels</strong> (10 min total, 0 cuisson !) + installer la table buffet (10 bagels décongelés, 0 prépa !).</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">17h50–18h15</td>
+                <td><div class="slot slot-oven"><strong>200°C · 20 min (17h50→18h10) :</strong> 16 Lahmacun Rolls (1 seule plaque).</div></td>
+                <td><em>Libre</em></td>
+                <td><em>Préchauffer poêles pour Naans</em></td>
+                <td><div class="slot slot-cold"><strong>Poste 1 :</strong> Dresser les <strong>4 bols froids</strong> (Houmous + Sauce Toum + Tartinade courgettes-feta + Rillettes jambon-ricotta).</div><div class="slot slot-cold"><strong>Poste 2 :</strong> Trancher 48 triangles Pain Surprise + enrober/trancher <strong>48 mini-bûches 4 parfums</strong> + monter 28 demi-Blinis → plateaux prêts au frigo.</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">18h25–19h00</td>
+                <td><div class="slot slot-oven"><strong>200°C · 7 min (18h40→18h47) :</strong> 3 Manouchés double durum → couper en 24 parts !<br><em>(Four libre 18h10→18h40 = 30 min de marge !)</em></div></td>
+                <td><em>Libre</em></td>
+                <td><div class="slot slot-pan"><strong>Poste 4 (18h25→18h55) :</strong> Cuire les 24 Mini Cheese Naans à la poêle (3–4 min/face) + beurre ail-persil. Garnir les 16–20 Egg Rolls !</div></td>
+                <td><div class="slot slot-cold"><strong>Poste 5 (18h35→19h20) :</strong> Monter les <strong>3 plateaux toasts</strong> : 26 Jambon-Beurre + 26 Figue-Prosciutto + <strong>24 Brie Fouetté-Bacon-Cranberries</strong>. Disposer Chips, Crackers, Sucettes, Muffins &amp; Pommes d'amour !</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">19h00–19h25<br><small>✅ FIN CUISINE</small></td>
+                <td><div class="slot slot-oven"><strong>200°C · 6 min (19h02→19h08) :</strong> 16–18 Brochettes Bœuf-Fromage sur 1 plaque → laquer sauce yakitori + sésame !<br><strong>19h15 : Baisser à 65–70°C (maintien au chaud doux)</strong> sous alu léger : Brochettes, Tartelettes, Hot-Dogs, Lahmacun, Manouchés, Naans &amp; Muffins !</div></td>
+                <td><div class="slot slot-af"><strong>Pré-charger à froid (sans allumer) :</strong><br>Bac A = 10 Mini Burgers<br>Bac B = 12 Mozza Sticks</div></td>
+                <td><em>Plaques éteintes &amp; plan de travail rangé !</em></td>
+                <td><div class="slot slot-cold"><strong>19h25 PILE — TOUT EST PRÊT !</strong> Tout le froid et les 4 dips/tartinades sont prêts sur plateaux, tout le chaud est au chaud doux dans le four.</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">19h25–19h55<br><small>🚿 PAUSE 30 min</small></td>
+                <td><em>Maintien au chaud doux 65–70°C (pilote automatique)</em></td>
+                <td><em>Prêt à démarrer</em></td>
+                <td><em>Éteint</em></td>
+                <td><div class="slot slot-cold"><strong>🚿 PAUSE DOUCHE &amp; TENUE DE SOIRÉE (30–35 min) :</strong> Tout le monde se douche, s'habille et souffle avant les invités !</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">19h55–20h00<br><small>🥂 TOP DÉPART</small></td>
+                <td><div class="slot slot-oven"><strong>Sortir les plats déjà chauds !</strong> (Optionnel : 2 min à 180°C si vous les aimez brûlants).</div></td>
+                <td><div class="slot slot-af"><strong>1 seul clic START (5–6 min) :</strong><br>Bac A (170°C · 5 min) = 10 Mini Burgers<br>Bac B (200°C · 6 min) = 12 Mozza Sticks !</div></td>
+                <td><em>Éteint</em></td>
+                <td><div class="slot slot-cold"><strong>20h00 PILE — BUFFET COMPLET SERVI !</strong> Poser les plateaux froids + plats chauds + Mozza Sticks &amp; Burgers. Quasi plus rien à faire après 20h !</div></td>
+              </tr>
+              <tr>
+                <td class="time-col">20h45 (opt.)<br><small>🔥 MINI RELANCE</small></td>
+                <td><em>Éteint</em></td>
+                <td><div class="slot slot-af"><strong>1 seul clic (5 min) :</strong> Bac A = 10 derniers Mini Burgers (170°C) · Bac B = 2e tournée Hot-Dogs/Lahmacun (180°C · 4 min).</div></td>
+                <td><em>Éteint</em></td>
+                <td><div class="slot slot-cold">Zéro cuisine après 20h : vous profitez de votre réveillon jusqu'à minuit &amp; aux desserts !</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">✅ Check-list Chronologique du 31 Décembre (cochable en direct)</h3>
+        <div class="roadmap-list" id="roadmapJ0"></div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 3: 5 POSTES ÉQUIPE ===================== -->
+    <section id="tab-postes" class="section">
+      <div class="sec-head">
+        <div>
+          <h2>👨‍🍳 Organisation en 5 Postes Parallèles</h2>
+          <p class="sub">Écrivez le prénom de chaque personne sur son poste : chacun reste dans sa zone avec son matériel, zéro bouchon !</p>
+        </div>
+        <div class="mode-switch">
+          <button class="active" id="mode5Btn" onclick="setTeamMode(5)">Mode 5 personnes</button>
+          <button id="mode4Btn" onclick="setTeamMode(4)">Mode 4 personnes</button>
+        </div>
+      </div>
+
+      <div class="alert-bar" id="mode4Notice" style="display:none;">
+        <span>🔁</span>
+        <div>
+          <strong>Mode 4 personnes activé :</strong> le <strong>Poste 5 (Crostinis &amp; Dressage)</strong> est absorbé naturellement en fin de session (17h55–19h20) : <strong>Poste 1</strong> termine tôt ses dips/tartinades et prend le montage des <em>Toasts Jambon-Beurre + Crostinis Figue-Prosciutto + Brie Fouetté</em>, tandis que <strong>Poste 2</strong> dresse le buffet froid et sort les <em>10 bagels décongelés</em>. Tout reste bouclé à 19h25 !
+        </div>
+      </div>
+
+      <div class="stations-grid" id="stationsGrid"></div>
+    </section>
+
+    <!-- ===================== SECTION 4: LISTE DE COURSES ===================== -->
+    <section id="tab-courses" class="section">
+      <div class="sec-head">
+        <div>
+          <h2>🛒 Liste de Courses Consolidée (13 bons mangeurs)</h2>
+          <p class="sub">Toutes les quantités des 23 recettes sont additionnées avec marge confort. Vos coches sont mémorisées sur votre appareil.</p>
+        </div>
+      </div>
+
+      <div class="shop-toolbar">
+        <div class="progress-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
+            <span>Avancement des courses</span>
+            <span id="shopProgressText">0 / 0 articles</span>
+          </div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="shopProgressFill"></div></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select class="filter-select" id="shopFilter" onchange="renderShopping()">
+            <option value="all">Tout afficher</option>
+            <option value="todo">Reste à acheter</option>
+            <option value="done">Déjà dans le panier</option>
+          </select>
+          <button class="btn btn-gold" onclick="copyRemainingShopping()">📋 Copier les manquants</button>
+          <button class="btn" onclick="resetShopping()">↺ Tout décocher</button>
+        </div>
+      </div>
+
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <!-- ===================== SECTION 5: 23 RECETTES ILLUSTRÉES ===================== -->
+    <section id="tab-recettes" class="section">
+      <div class="sec-head">
+        <div>
+          <h2>📖 Livre de Recettes Illustré (23 Fiches · 13 pers.)</h2>
+          <p class="sub">Cliquez sur n'importe quelle photo pour l'agrandir. Les liens Instagram ouvrent directement la vidéo originale.</p>
+        </div>
+      </div>
+
+      <div class="recipe-filters">
+        <input type="search" id="recipeSearch" class="search-input" placeholder="Rechercher un ingrédient, une recette (ex: zaatar, cancoillotte, saumon…)" oninput="renderRecipes()" />
+        <select id="filterEscale" class="filter-select" onchange="renderRecipes()">
+          <option value="all">Toutes les escales (7)</option>
+          <option value="Levant & Turquie">🇱🇧🇹🇷 Levant &amp; Turquie</option>
+          <option value="France & Montagne">🇫🇷🏔️ France &amp; Montagne</option>
+          <option value="USA & Street Food">🇺🇸 USA &amp; Street Food</option>
+          <option value="Italie">🇮🇹 Italie</option>
+          <option value="Inde">🇮🇳 Inde</option>
+          <option value="Asie">🇯🇵 Asie</option>
+          <option value="Nordique & Mer">🇳🇴 Nordique &amp; Mer</option>
+        </select>
+        <select id="filterPoste" class="filter-select" onchange="renderRecipes()">
+          <option value="all">Tous les postes (1–5)</option>
+          <option value="1">Poste 1 · Levant &amp; Dips</option>
+          <option value="2">Poste 2 · Froid &amp; Pain Surprise</option>
+          <option value="3">Poste 3 · Feuilletés &amp; Four</option>
+          <option value="4">Poste 4 · Poêles, Naans &amp; Egg Rolls</option>
+          <option value="5">Poste 5 · Crostinis &amp; Dressage</option>
+        </select>
+        <select id="filterMode" class="filter-select" onchange="renderRecipes()">
+          <option value="all">Toutes cuissons</option>
+          <option value="froid">❄️ Sans cuisson</option>
+          <option value="four">🔥 Four</option>
+          <option value="poele">🍳 Poêle / Casserole</option>
+          <option value="j1">📅 Faisable le 30 déc.</option>
+        </select>
+      </div>
+
+      <div class="recipes-grid" id="recipesGrid"></div>
+    </section>
+
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Aperçu recette" />
+  </div>
+  <div class="toast-msg" id="toast"></div>
+
+  <script>
+    const RECIPES = [
+      // === LEVANT & TURQUIE ===
+      {
+        id: 'toum',
+        title: 'Sauce Toum libanaise (émulsion ail)',
+        escale: 'Levant & Turquie', flag: '🇱🇧',
+        poste: 1, posteLabel: 'Poste 1 · Levant & Dips',
+        mode: 'froid', j1: true,
+        appliance: '⚡ Mixeur plongeant (0 cuisson)',
+        yield: '1 grand bol (~300 ml)',
+        prep: '10 min',
+        img: 'assets/images/toum.jpg',
+        creator: '@alonimhotep',
+        igUrl: 'https://www.instagram.com/alonimhotep/reel/DDCsLGPqsC1/',
+        ingredients: [
+          '70 g d’ail pelé et dégermé (~1 grosse tête)',
+          '4 cl de jus de citron jaune frais (~1 citron)',
+          '20 cl d’huile neutre (tournesol)',
+          '1 bonne pincée de sel',
+          '1 c. à soupe d’eau fraîche'
+        ],
+        steps: [
+          'Prendre un récipient cylindrique étroit à bords hauts (juste la largeur du pied mixeur).',
+          'Placer dans cet ordre exact : l’ail dégermé, le sel, le jus de citron, l’huile neutre et l’eau fraîche.',
+          'Plonger le mixeur plongeant tout au fond, mixer sans bouger 10 secondes jusqu’à ce que l’émulsion blanche prenne.',
+          'Remonter très lentement puis faire des mouvements de haut en bas jusqu’à obtenir une crème nuageuse bien ferme. Réserver à 4°C.'
+        ],
+        tip: 'Encore meilleure faite le 30 décembre ! Incroyable avec les Manouchés, Lahmacun Rolls, crackers et même les mini burgers.'
+      },
+      {
+        id: 'houmous',
+        title: 'Houmous Libanais crémeux',
+        escale: 'Levant & Turquie', flag: '🇱🇧',
+        poste: 1, posteLabel: 'Poste 1 · Levant & Dips',
+        mode: 'froid', j1: true,
+        appliance: '⚡ Robot mixeur (0 cuisson)',
+        yield: '1 grand plat (13 pers.)',
+        prep: '10 min',
+        img: 'assets/images/houmous.jpg',
+        creator: '@lacuisine2myla',
+        igUrl: 'https://www.instagram.com/lacuisine2myla/p/DhTN3wKlla7/',
+        ingredients: [
+          '600 g de pois chiches cuits et égouttés (2 boîtes 400 g)',
+          '105 g de tahini (purée de sésame)',
+          'Jus d’1,5 citron jaune',
+          '1 à 2 gousses d’ail dégermées',
+          '3/4 c. à café de sel',
+          '70 à 90 ml d’eau glacée',
+          'Décor : huile d’olive, paprika doux, persil, quelques pois chiches entiers'
+        ],
+        steps: [
+          'Rincer et bien égoutter les pois chiches (garder une petite poignée entière pour le décor).',
+          'Hacher l’ail au robot mixeur, puis ajouter les pois chiches, le tahini, le jus de citron, le sel et 60 ml d’eau glacée.',
+          'Mixer longuement (1 à 2 min) en raclant les parois et en ajoutant le reste d’eau glacée petit à petit jusqu’à une texture ultra-lisse et soyeuse.',
+          'Dresser en assiette creuse, creuser un sillon, arroser d’huile d’olive et saupoudrer de paprika & persil.'
+        ],
+        tip: 'L’eau glacée est le secret de la blancheur et du côté aérien. Faisable le 30 soir ou le 31 à 16h.'
+      },
+      {
+        id: 'crackers_zaatar',
+        title: 'Crackers Tortillas au Zaatar',
+        escale: 'Levant & Turquie', flag: '🇱🇧',
+        poste: 3, posteLabel: 'Poste 3 · Feuilletés & Four',
+        mode: 'four', j1: true,
+        appliance: '🔥 Four 180°C (8–10 min)',
+        yield: '~64 crackers (8 tortillas)',
+        prep: '10 min · Cuisson 9 min',
+        img: 'assets/images/crackers_zaatar.svg',
+        creator: 'Création Julien',
+        igUrl: '',
+        ingredients: [
+          '8 grandes tortillas de blé',
+          '4 à 5 c. à soupe d’huile d’olive',
+          '4 c. à soupe généreuses de zaatar',
+          '1 pincée de fleur de sel'
+        ],
+        steps: [
+          'Préchauffer le four à 180°C (chaleur tournante).',
+          'Mélanger l’huile d’olive et le zaatar dans un bol, puis badigeonner au pinceau toute la surface des 8 tortillas.',
+          'Empiler les tortillas 2 par 2 et découper chaque pile en 8 triangles à la roulette à pizza (64 triangles).',
+          'Étaler à plat sans chevauchement sur 2 plaques avec papier cuisson, pincée de fleur de sel, et enfourner 8 à 10 min jusqu’à ce qu’ils soient dorés et secs.',
+          'Laisser refroidir complètement à l’air libre (ils durcissent en refroidissant !), puis stocker en boîte hermétique.'
+        ],
+        tip: 'Idéal à faire le 30 décembre juste après les chips de sarrasin : zéro place prise au four le 31 !'
+      },
+      {
+        id: 'manouches',
+        title: 'Manouchés rapides sur double durum (3 parfums)',
+        escale: 'Levant & Turquie', flag: '🇱🇧',
+        poste: 4, posteLabel: 'Poste 4 · Poêles, Naans & Egg Rolls',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 200°C (6–8 min) ou Poêle',
+        yield: '3 grands manouchés = 24 parts',
+        prep: '10 min · Cuisson 7 min',
+        img: 'assets/images/manouches_durum.jpg',
+        creator: 'Création Julien · réf. @lacuisine2myla',
+        igUrl: 'https://www.instagram.com/lacuisine2myla/p/DhTN3wKlla7/',
+        ingredients: [
+          '6 grands pains durum (2 durums superposés par manouché)',
+          'Manouché 1 (Zaatar) : 3 c. à soupe de zaatar + 3 c. à soupe d’huile d’olive',
+          'Manouché 2 (Fromage) : 150 g de mozzarella râpée + 1 filet d’huile d’olive',
+          'Manouché 3 (Mixte) : 1,5 c. à soupe zaatar + 1,5 c. à soupe huile d’olive + 100 g mozzarella râpée'
+        ],
+        steps: [
+          'Poser 3 feuilles de papier cuisson. Superposer 2 durums par manouché (glisser un très léger filet d’huile ou 1 pincée de mozzarella entre les 2 feuilles pour les souder à la cuisson).',
+          'Manouché 1 : mélanger zaatar + huile d’olive et tartiner jusqu’à 1 cm du bord.',
+          'Manouché 2 : répartir les 150 g de mozzarella râpée uniformément.',
+          'Manouché 3 : tartiner le mélange zaatar/huile puis couvrir de 100 g de mozzarella râpée.',
+          'À 18h40 : enfourner 6–8 min à 200°C jusqu’à bords croustillants et fromage gratiné (ou 4 min à la grande poêle couverte). Couper chaque manouché en 8 parts à la roulette à pizza et garder au chaud doux (65–70°C) !'
+        ],
+        tip: 'Astuce double durum : le dessous reste croustillant sans ramollir, parfait pour manger debout à la main !'
+      },
+      {
+        id: 'lahmacun',
+        title: 'Lahmacun Rolls feuilletés',
+        escale: 'Levant & Turquie', flag: '🇹🇷',
+        poste: 3, posteLabel: 'Poste 3 · Feuilletés & Four',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 200°C (20 min)',
+        yield: '16 roulés max (1 pâte)',
+        prep: '15 min · Cuisson 20 min',
+        img: 'assets/images/lahmacun_rolls.jpg',
+        creator: '@yaasmiinbeell',
+        igUrl: 'https://www.instagram.com/yaasmiinbeell/reel/DhDE-dXMe7V/',
+        ingredients: [
+          '1 pâte feuilletée rectangulaire fraîche',
+          '200 g de bœuf haché (ou bœuf/agneau)',
+          '1 oignon jaune (sans poivron ni tomate)',
+          '1 à 2 gousses d’ail + 1/4 botte de persil plat',
+          '1/2 c. à soupe de concentré de tomate (facultatif) + 1 c. à café de paprika fumé',
+          '1 filet d’huile d’olive, sel, poivre, paprika doux, ail & oignon en poudre'
+        ],
+        steps: [
+          'Poste 1 : mixer finement l’oignon, l’ail et le persil au robot, puis presser légèrement dans une passoire pour retirer l’excédent de jus d’oignon.',
+          'Mélanger avec les 200 g de viande hachée, le concentré (si utilisé), l’huile d’olive et les épices en pétrissant bien.',
+          'Poste 3 : dérouler la pâte feuilletée, étaler la farce en couche fine et uniforme sur toute la surface.',
+          'Rouler serré côté long en boudin, placer 15–20 min au frigo (découpe ultra nette), trancher en 16 rondelles et aplatir légèrement sur 1 seule plaque.',
+          'Enfourner 20 min à 200°C (17h50→18h10) jusqu’à belle dorure. Maintenir au chaud doux (65–70°C) à partir de 19h15 et servir avec persil frais & sauce Toum !'
+        ],
+        tip: 'Sans tomate ni poivron, la farce reste bien sèche : pâte feuilletée ultra croustillante garantie sur 1 seule plaque !'
+      },
+      {
+        id: 'muffins_zaatar',
+        title: 'Muffins au Zaatar & Fromage de Chèvre',
+        escale: 'Levant & Turquie', flag: '🇱🇧',
+        poste: 3, posteLabel: 'Poste 1 (pâte) + Poste 3 (Four)',
+        mode: 'four', j1: true,
+        appliance: '🔥 Four 180°C (15–18 min)',
+        yield: '6 muffins (moule de 6)',
+        prep: '6 min · Cuisson 17 min',
+        img: 'assets/images/muffins_zaatar.jpg',
+        creator: '@chefjjskitchen (twist chèvre)',
+        igUrl: 'https://www.instagram.com/chefjjskitchen/reel/C7JhFkZMy7K/',
+        ingredients: [
+          '85 g de farine de blé',
+          '1 œuf frais + 20 g de beurre demi-sel fondu',
+          '4 cl d’huile d’olive + 1 c. à soupe de fromage frais (ou yaourt)',
+          '1,5 c. à soupe généreuse de zaatar (+ 1 pincée pour le dessus)',
+          '60 g de fromage de chèvre (bûche ou chèvre frais en petits dés)',
+          '1 c. à soupe rase de sucre + 1/2 c. à café levure chimique + 1 pincée bicarbonate + sel'
+        ],
+        steps: [
+          'Poste 1 (15h35) : dans un saladier, fouetter l’œuf, le beurre fondu, l’huile d’olive, la cuillère de fromage frais et le sucre.',
+          'Incorporer la farine, la levure, le bicarbonate, le sel et le zaatar jusqu’à pâte homogène, puis ajouter délicatement les dés de chèvre.',
+          'Poste 3 : glisser 6 caissettes papier dans le moule de 6 dédié (zéro partage avec le moule de 12 !), remplir aux 2/3 et saupoudrer de zaatar.',
+          'Enfourner 15–18 min à 180°C (15h45→16h03) jusqu’à dorure. Couper en 2 au service si vous voulez 12 demi-muffins, et servir tièdes avec huile d’olive & dips !'
+        ],
+        tip: 'Moule de 6 dédié aux muffins et moule de 12 dédié aux tartelettes = zéro lavage intermédiaire !'
+      },
+
+      // === FRANCE & MONTAGNE ===
+      {
+        id: 'pain_surprise',
+        title: 'Pain Surprise revisité — Mini-Triangles (4 parfums)',
+        escale: 'France & Montagne', flag: '🇫🇷',
+        poste: 2, posteLabel: 'Poste 2 · Froid & Pain Surprise',
+        mode: 'froid', j1: false,
+        appliance: '❄️ Froid (0 cuisson)',
+        yield: '48 mini-triangles (12 / parfum)',
+        prep: '25 min',
+        img: 'assets/images/pain_surprise.svg',
+        creator: 'Création Julien',
+        igUrl: '',
+        ingredients: [
+          '24 grandes tranches de pain de mie sans croûte (6 par parfum)',
+          'Parfum 1 : 150 g mousse de canard + 4 c. à soupe de confit d’oignons',
+          'Parfum 2 : 120 g fromage frais + 1,5 c. à soupe zaatar + 60 g olives vertes en fines rondelles',
+          'Parfum 3 : 100 g fromage frais + 6 tranches d’emmental + ciboulette ciselée',
+          'Parfum 4 : 100 g fromage frais + 12 fines tranches de chorizo (~80 g)'
+        ],
+        steps: [
+          'Répartir les 24 tranches en 4 lots de 6 tranches (= 3 sandwichs doubles par parfum).',
+          'Lot 1 : tartiner mousse de canard sur 3 tranches, étaler le confit d’oignons sur les 3 autres, refermer.',
+          'Lot 2 : mélanger fromage frais + zaatar, tartiner, parsemer d’olives vertes en fines rondelles, refermer.',
+          'Lot 3 : tartiner fromage frais + ciboulette, poser les tranches d’emmental, refermer.',
+          'Lot 4 : tartiner fromage frais, poser 4 fines tranches de chorizo par sandwich, refermer.',
+          'Filmer chaque pile au contact, presser légèrement 30 min au frigo. À 18h00, couper chaque sandwich double en 4 mini-triangles en X au couteau-scie et filmer le plateau au frais jusqu’à 19h55 !'
+        ],
+        tip: 'Le repos de 30 min filmé au frais soude les couches : les 48 triangles se tiennent comme chez le traiteur !'
+      },
+      {
+        id: 'toasts_jb',
+        title: 'Toasts Jambon-Beurre revisités (mousse mixée)',
+        escale: 'France & Montagne', flag: '🇫🇷',
+        poste: 5, posteLabel: 'Poste 5 · Crostinis & Dressage',
+        mode: 'four', j1: false,
+        appliance: '⚡ Robot + 🔥 Four 200°C (8 min)',
+        yield: '~26 toasts',
+        prep: '12 min · Pain 8 min',
+        img: 'assets/images/toasts_jambon_beurre.svg',
+        creator: 'Création Julien',
+        igUrl: '',
+        ingredients: [
+          '1 grande baguette tradition (tranchée en ~26 rondelles) + filet d’huile d’olive',
+          '200 g de jambon blanc de qualité (4–5 tranches)',
+          '150 g de fromage frais nature',
+          '50 g de beurre demi-sel mou (pommade)',
+          '70 g de cornichons croquants (garder 6–7 cornichons en fines rondelles pour le décor)',
+          'Poivre noir du moulin + ciboulette fraîche ciselée'
+        ],
+        steps: [
+          'Poste 1 (15h45) : couper grossièrement le jambon et les cornichons (environ 45 g). Mixer au robot avec le beurre mou, le fromage frais et du poivre jusqu’à obtenir une mousse onctueuse.',
+          'Mettre la mousse en poche à douille (ou sac congélation coin coupé) et placer au frigo pour qu’elle raffermisse.',
+          'Poste 5 (17h25) : toaster les tranches de baguette 8 min à 200°C avec un filet d’huile d’olive (EN MÊME TEMPS que les 2 autres baguettes Crostinis !). Laisser refroidir.',
+          'À 18h40 : pocher une belle noisette de mousse sur chaque toast, poser 1 rondelle de cornichon croquant et un peu de ciboulette.'
+        ],
+        tip: 'Pocher sur du pain bien refroidi (vers 18h45) garde les toasts ultra craquants jusqu’à 20h00 et au-delà !'
+      },
+      {
+        id: 'tartelettes_montagne',
+        title: 'Tartelettes Montagne Sarrasin, Cancoillotte, Lardons & Noix',
+        escale: 'France & Montagne', flag: '🏔️',
+        poste: 3, posteLabel: 'Poste 3 · Feuilletés & Four',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 180°C (12 min) + Poêle',
+        yield: '12 tartelettes (moule de 12 · opt. 24)',
+        prep: '10 min · Cuisson 12 min',
+        img: 'assets/images/tartelettes_montagne.svg',
+        creator: 'Création Julien',
+        igUrl: '',
+        ingredients: [
+          '3 grandes galettes de sarrasin (4 disques Ø 9–10 cm par galette = 12 · doubler à 6 galettes pour 24)',
+          '1 pot de cancoillotte nature ou à l’ail (250 g — suffit même pour 24 !)',
+          '150–200 g de lardons fumés (1 barquette)',
+          '40 g de cerneaux de noix grossièrement concassés',
+          '15 g de beurre fondu (pour beurrer le moule)',
+          'Poivre noir + ciboulette fraîche ciselée'
+        ],
+        steps: [
+          'Poste 4 (15h30) : faire dorer les lardons fumés à sec à la poêle jusqu’à ce qu’ils soient bien croustillants, puis égoutter sur papier absorbant.',
+          'Poste 3 (16h40) : découper 12 disques de 9–10 cm dans 3 galettes de sarrasin (à l’emporte-pièce ou avec un grand verre).',
+          'Beurrer légèrement le moule de 12 dédié aux tartelettes, presser un disque de galette au fond de chaque empreinte.',
+          'Déposer 1 grosse cuillère à café de cancoillotte dans chaque coque, ajouter les lardons grillés, les éclats de noix et un tour de poivre.',
+          'Enfourner 12 min à 180°C (17h03→17h16) jusqu’à bords croustillants. Glisser au maintien au chaud doux (65–70°C) dès 19h15 + ciboulette !'
+        ],
+        tip: 'Ultra rapide : si vous décidez finalement d’en faire 24, relancez juste 12 coques 12 min dans le même moule à 17h16 (tous les ingrédients sont déjà prévus en quantité suffisante) !'
+      },
+      {
+        id: 'chips_sarrasin',
+        title: 'Chips express de galette de sarrasin',
+        escale: 'France & Montagne', flag: '🇫🇷',
+        poste: 3, posteLabel: 'Poste 3 · Feuilletés & Four',
+        mode: 'four', j1: true,
+        appliance: '🔥 Four 180°C (10 min)',
+        yield: '2 grands bols (6 galettes)',
+        prep: '5 min · Cuisson 10 min',
+        img: 'assets/images/chips_sarrasin.jpg',
+        creator: '@mesbrouillonsdecuisine',
+        igUrl: 'https://www.instagram.com/mesbrouillonsdecuisine/reel/DNI6xqps399/',
+        ingredients: [
+          '6 galettes de sarrasin (même paquet que les tartelettes)',
+          '60 à 80 g de beurre fondu',
+          'Piment d’Espelette (ou poivre)',
+          'Fleur de sel + origan séché'
+        ],
+        steps: [
+          'Préchauffer le four à 180°C.',
+          'Badigeonner légèrement chaque galette de beurre fondu au pinceau, saupoudrer de fleur de sel, piment d’Espelette et origan.',
+          'Couper aux ciseaux ou à la roulette en morceaux irréguliers façon chips et étaler sur 2 plaques avec papier cuisson.',
+          'Enfourner 10 min à 180°C. Laisser refroidir complètement à l’air libre : elles deviennent ultra croquantes en refroidissant !'
+        ],
+        tip: 'Se conservent 3 jours dans une boîte en fer (parfait le 30 déc.). Si elles manquent de croquant, 3 min à 180°C suffisent.'
+      },
+      {
+        id: 'pommes_amour_tomates',
+        title: 'Mini Pommes d’Amour à la Tomate Cerise (caramel & sésame)',
+        escale: 'France & Montagne', flag: '🇫🇷',
+        poste: 4, posteLabel: 'Poste 4 · Casserole (0 four)',
+        mode: 'poele', j1: false,
+        appliance: '🍳 Casserole (0 four)',
+        yield: '14–16 tomates cerises',
+        prep: '10 min · Caramel 4 min',
+        img: 'assets/images/pommes_amour_tomates.jpg',
+        creator: '@utiloexpress',
+        igUrl: 'https://www.instagram.com/utiloexpress/reel/DhIKlGrITys/',
+        ingredients: [
+          '14–16 tomates cerises bien fermes (~200–250 g), lavées et TRÈS bien séchées',
+          '70 g de sucre en poudre',
+          '2 c. à soupe de vinaigre balsamique + 2 c. à soupe d’eau',
+          '2 c. à soupe de graines de sésame doré (dans un petit bol)',
+          '16 cure-dents en bois + 1 feuille de papier cuisson'
+        ],
+        steps: [
+          'Laver et essuyer méticuleusement chaque tomate cerise (si humide, le caramel n’adhère pas !) puis piquer un cure-dent côté pédoncule.',
+          'Poste 4 (16h15) : dans une petite casserole, chauffer à feu moyen le sucre, le vinaigre balsamique et l’eau sans remuer jusqu’à obtenir un caramel ambré sirupeux (4–5 min).',
+          'Hors du feu (en penchant la casserole), tremper rapidement chaque tomate aux 3/4 dans le caramel chaud, puis tremper aussitôt la base dans le bol de graines de sésame.',
+          'Déposer à plat sur du papier cuisson et laisser figer 5 min à température ambiante (le caramel devient ultra croquant !). Ne JAMAIS mettre au frigo !'
+        ],
+        tip: 'Effet wahou garanti sur le buffet : coque croquante sucrée-salée + explosion de tomate juteuse ! À garder au sec à température ambiante jusqu’au service.'
+      },
+      {
+        id: 'crostinis_brie_fouette',
+        title: 'Crostinis au Brie Fouetté, Miel, Bacon & Cranberries',
+        escale: 'France & Montagne', flag: '🇫🇷',
+        poste: 5, posteLabel: 'Poste 5 · Crostinis & Dressage',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 200°C (8 min mutualisé)',
+        yield: '~24–26 crostinis',
+        prep: '12 min · Pain 8 min',
+        img: 'assets/images/crostinis_brie_fouette.jpg',
+        creator: '@phil_morin1',
+        igUrl: 'https://www.instagram.com/phil_morin1/reel/DhLuTQghpJB/',
+        ingredients: [
+          '1 grande baguette tradition (~24–26 tranches) + filet d’huile d’olive',
+          '220–250 g de brie bien crémeux (croûte retirée, sorti 1h avant)',
+          '2 c. à café de miel liquide (+ 1 filet au dressage)',
+          '6 tranches de bacon (~100 g) dorées croustillantes et finement hachées',
+          '60 g de cranberries (canneberges) séchées finement hachées',
+          '2 c. à soupe de ciboulette fraîche ciselée'
+        ],
+        steps: [
+          'Poste 4 (15h35) : faire dorer les 6 tranches de bacon à la poêle jusqu’à bien croustillantes, égoutter sur papier absorbant et passer au Poste 5.',
+          'Poste 5 (16h25) : retirer la croûte du brie à température ambiante et le fouetter 2 min (au batteur ou robot) avec les 2 c. à café de miel jusqu’à texture nuageuse. Hacher et mélanger bacon + cranberries + ciboulette.',
+          'À 17h25 : toaster les tranches de baguette 8 min à 200°C EN MÊME TEMPS que les 2 autres baguettes (Jambon-Beurre & Figue-Prosciutto). Laisser refroidir.',
+          'À 19h05 : tartiner généreusement de brie fouetté, déposer une cuillère du mélange bacon-cranberries-ciboulette et terminer par un fin filet de miel !'
+        ],
+        tip: 'Sortir le brie dès 15h00 : bien tempéré sans sa croûte, il monte en crème ultra aérienne en 2 minutes !'
+      },
+      {
+        id: 'brochettes_pain_epices',
+        title: 'Brochettes Pain d’Épices & Fromages (Fourme d’Ambert / Chèvre)',
+        escale: 'France & Montagne', flag: '🇫🇷',
+        poste: 5, posteLabel: 'Poste 5 · Express 0 cuisson',
+        mode: 'froid', j1: false,
+        appliance: '❄️ Froid (0 cuisson · 5 min)',
+        yield: '16–18 brochettes',
+        prep: '5 min chrono',
+        img: 'assets/images/brochettes_pain_epices.jpg',
+        creator: '@fourmeambert',
+        igUrl: 'https://www.instagram.com/fourmeambert/p/DCuQMYQKeww/',
+        ingredients: [
+          '1 petit paquet de pain d’épices tranché (~200 g, 6–8 tranches)',
+          '150–200 g de Fourme d’Ambert (ou bleu doux / reste de bûche de chèvre ou brie)',
+          '18 cure-dents en bois',
+          'Option festive (déjà en stock !) : 1 pointe de confiture de figues ou de confit d’oignons entre les étages'
+        ],
+        steps: [
+          'Couper les tranches de pain d’épices en petits carrés réguliers (~2 × 2 cm) — 3 carrés par brochette.',
+          'Couper la Fourme d’Ambert (ou le fromage de votre choix) en cubes de même taille (2 cubes par brochette).',
+          'Poste 5 (17h45) : monter en mini-tours sur chaque cure-dent (pain d’épices → fromage → pain d’épices → fromage → pain d’épices), avec une micro-pointe de confiture de figues si envie.',
+          'Disposer en quinconce sur une ardoise noire et réserver au frais jusqu’à 20h00 !'
+        ],
+        tip: '5 minutes chrono, 0 cuisson et effet traiteur garanti ! Vous pouvez aussi varier quelques brochettes avec du chèvre ou un morceau de poire.'
+      },
+      {
+        id: 'sapins_brie',
+        title: 'Sapins Apéro au Brie, Miel, Noix, Raisins Secs & Sticks Bretzels',
+        escale: 'France & Montagne', flag: '🎄',
+        poste: 5, posteLabel: 'Poste 5 · Express 0 cuisson',
+        mode: 'froid', j1: false,
+        appliance: '❄️ Froid (0 cuisson · 5 min)',
+        yield: '16 sapins (1 brie rond)',
+        prep: '5 min chrono',
+        img: 'assets/images/sapins_brie_bretzels.jpg',
+        creator: '@hs.recettes (twist brie & raisins secs)',
+        igUrl: 'https://www.instagram.com/hs.recettes/reel/DgfgzJEoVKw/',
+        ingredients: [
+          '1 brie rond bien froid (~250–300 g, gardé au frigo jusqu’à la découpe !)',
+          '8 longs sticks bretzels salés (cassés en 2 = 16 troncs de sapin)',
+          '3 c. à soupe de miel liquide',
+          '50 g de cerneaux de noix finement concassés',
+          '50 g de raisins secs finement hachés',
+          '1 pincée d’origan (ou thym) + 1 pointe de paprika fumé (placard)'
+        ],
+        steps: [
+          'Sortir le brie rond bien froid juste avant la découpe (les parts restent impeccables !) et le couper en 16 petits triangles réguliers (en 8 parts puis chaque part recoupée en 2, ou 2 disques × 8).',
+          'Dans une assiette plate, mélanger les noix finement concassées, les raisins secs hachés, l’origan et la pointe de paprika fumé.',
+          'Casser les 8 longs sticks bretzels en 2 (16 troncs) et enfoncer délicatement un demi-stick dans la croûte à la base de chaque triangle de brie.',
+          'Poste 5 (17h40) : napper ou tremper le dessus de chaque sapin dans le miel liquide, puis le poser dans l’assiette de noix & raisins secs pour bien enrober. Dresser sur un plat et réserver au frais jusqu’à 19h55 !'
+        ],
+        tip: 'Le secret pour des sapins nets : couper le brie très froid dès la sortie du frigo (contrairement au brie des crostinis qui sort à 15h00). Super festif et prêt en 5 min !'
+      },
+
+      // === USA & STREET FOOD ===
+      {
+        id: 'hotdogs_feuilletes',
+        title: 'Hot-Dogs feuilletés Saucisses-Cheddar',
+        escale: 'USA & Street Food', flag: '🇺🇸',
+        poste: 3, posteLabel: 'Poste 3 · Feuilletés & Four',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 180°C (20–25 min)',
+        yield: '16 bouchées (1 pâte)',
+        prep: '10 min · Cuisson 22 min',
+        img: 'assets/images/hotdogs_feuilletes.jpg',
+        creator: '@lacuisinedebaboo / @cestarpinbon',
+        igUrl: 'https://www.instagram.com/lacuisinedebaboo/reel/DfXU-OqtTsU/',
+        ingredients: [
+          '1 pâte feuilletée rectangulaire fraîche',
+          '8 saucisses type Knacki (1 paquet, coupées en 2 = 16 demi-saucisses)',
+          '4 tranches de cheddar fondu',
+          '2 c. à soupe de moutarde douce',
+          '1 jaune d’œuf (dorure)',
+          '1 c. à soupe de graines de sésame (+ ketchup en dip)'
+        ],
+        steps: [
+          'Dérouler la pâte feuilletée et la couper en 2 dans le sens de la longueur (2 longues bandes).',
+          'Étaler un trait de moutarde sur les 2 bords longs de chaque bande et disposer des lanières de cheddar par-dessus.',
+          'Aligner les 16 demi-saucisses le long des bords, couper la pâte entre chaque saucisse puis rabattre un côté puis l’autre façon « pain au chocolat ».',
+          'Déposer sur 1 plaque papier cuisson, badigeonner au jaune d’œuf et parsemer de sésame.',
+          'Enfourner 20–25 min à 180°C (16h35→17h00) jusqu’à beau feuilletage doré. Glisser au maintien au chaud doux (65–70°C) dès 19h15 (ou 3–4 min Airfryer à 20h45 si relance) !'
+        ],
+        tip: 'Succès garanti ! Servez-les en couronne autour d’un petit ramequin de ketchup ou moutarde.'
+      },
+      {
+        id: 'egg_rolls',
+        title: 'Mini Egg Rolls (pains au lait dorés)',
+        escale: 'USA & Street Food', flag: '🇰🇷',
+        poste: 4, posteLabel: 'Poste 4 · Poêles, Naans & Egg Rolls',
+        mode: 'poele', j1: false,
+        appliance: '🍳 Casserole + Poêle (0 four)',
+        yield: '16–20 mini egg rolls (1 paquet)',
+        prep: '15 min · Poêle 8 min',
+        img: 'assets/images/mini_egg_rolls.jpg',
+        creator: '@_helor_',
+        igUrl: 'https://www.instagram.com/_helor_/reel/DhLOiAFIfyQ/',
+        ingredients: [
+          '1 seul paquet de pains au lait (8 à 10 pains → coupés en 2 = 16 à 20 pièces max)',
+          '25 g de beurre (pour dorer à la poêle)',
+          '6 œufs frais',
+          '150 g de St Môret (ou fromage frais)',
+          '2 c. à soupe de moutarde à l’ancienne',
+          'Sel, poivre noir + 1/2 botte de ciboulette ciselée'
+        ],
+        steps: [
+          'À 15h30 : plonger les 6 œufs dans l’eau bouillante exactement 7 minutes, puis les passer aussitôt dans l’eau glacée pour stopper la cuisson. Écaler.',
+          'Couper les œufs en petits dés, mélanger délicatement avec le St Môret, la moutarde à l’ancienne, sel et poivre. Réserver au frais.',
+          'Couper chaque pain au lait en 2 (voire en 3 si grands pains) pour tirer le maximum du paquet, puis faire une entaille sur le dessus sans couper jusqu’au fond.',
+          'À 17h30 : faire dorer les faces des 16–20 mini pains dans une poêle avec le beurre jusqu’à légère croûte dorée.',
+          'À 18h50 : garnir généreusement chaque entaille de salade d’œufs crémeuse et parsemer de ciboulette fraîche. Réserver sur plateau jusqu’à 20h00.'
+        ],
+        tip: '100 % hors four ! Le pain doré au beurre + œuf fondant 7 min + moutarde à l’ancienne = bouchée street food ultra addictive.'
+      },
+
+      // === ITALIE ===
+      {
+        id: 'mortadelle',
+        title: 'Mini Bûches Salées Roulées — 4 Parfums (façon Sushis / Bûchettes)',
+        escale: 'Italie', flag: '🇮🇹',
+        poste: 2, posteLabel: 'Poste 2 · Froid & Pain Surprise',
+        mode: 'froid', j1: false,
+        appliance: '❄️ Froid (30 min frigo)',
+        yield: '48 mini-bûches (12 / parfum)',
+        prep: '20 min + 30 min frigo',
+        img: 'assets/images/buches_roulees_4_parfums.jpg',
+        creator: '@avecaudrey & @lau_diet',
+        igUrl: 'https://www.instagram.com/avecaudrey/reel/DhTHhEqOaxy/',
+        ingredients: [
+          '12 grandes tranches de pain de mie sans croûte (3 tranches par parfum)',
+          'Parfum 1 (Mortadelle-Pistaches) : 90 g fromage frais + 3 grandes tranches mortadelle (~100 g) + 50 g pistaches concassées',
+          'Parfum 2 (Saumon-Citron vert) : 100 g fromage frais + zeste/jus d’1 citron vert + 120 g saumon fumé + sésame doré & ciboulette',
+          'Parfum 3 (Fromage frais-Noix) : 120 g fromage frais + 60 g cerneaux de noix finement concassés (+ enrobage noix)',
+          'Parfum 4 (Beurre-Œufs de Lompe) : 50 g beurre demi-sel mou + 1 pot d’œufs de lompe rouges (100 g) + sésame noir (ou pavot)',
+          '+ 40 g fromage frais pour coller les bords et l’enrobage extérieur'
+        ],
+        steps: [
+          'Aplatir finement les 12 tranches de pain de mie au rouleau à pâtisserie (en 4 lots de 3 tranches).',
+          'Garnir chaque lot selon son parfum (Mortadelle+pistaches · Saumon+fromage frais citron vert · Fromage frais+noix · Beurre mou+œufs de lompe rouges).',
+          'Rouler bien serré chaque tranche sur elle-même (un soupçon de fromage frais sur le bord soude le rouleau !), emballer dans du film alimentaire et placer 30 min+ au frigo.',
+          'À 18h15 : déballer, badigeonner légèrement l’extérieur de fromage frais et rouler chaque parfum dans son enrobage (pistaches · sésame/ciboulette · noix · sésame noir/pavot).',
+          'Trancher chaque rouleau en 4 mini-bûches/sushis nets (48 pièces au total) et disposer en grand plateau façon sushis festifs !'
+        ],
+        tip: 'Présentation plateau de sushis ultra chic avec 4 couleurs différentes, 0 cuisson et zéro stress !'
+      },
+      {
+        id: 'crostinis_figue',
+        title: 'Crostinis Figue & Prosciutto',
+        escale: 'Italie', flag: '🇮🇹',
+        poste: 5, posteLabel: 'Poste 5 · Crostinis & Dressage',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 200°C (8 min mutualisé)',
+        yield: '~26 crostinis',
+        prep: '12 min · Pain 8 min',
+        img: 'assets/images/crostinis_figue.jpg',
+        creator: '@createaplatewithdina',
+        igUrl: 'https://www.instagram.com/createaplatewithdina/reel/DhRsAErzpE_/',
+        ingredients: [
+          '1 grande baguette tradition (~26 tranches) + filet d’huile d’olive',
+          '1 pot de Boursin Ail & Fines Herbes (150 g)',
+          '125 g de ricotta fraîche',
+          '120 g de confiture de figues (~1/2 pot)',
+          '150 g de jambon cru Prosciutto / Parme (8–10 tranches)',
+          'Quelques brins de romarin frais (décor)'
+        ],
+        steps: [
+          'Trancher la baguette en rondelles d’1 cm, arroser d’un filet d’huile d’olive et enfourner 8 min à 200°C à 17h25 (EN MÊME TEMPS que les 2 autres baguettes Jambon-Beurre & Brie !). Laisser refroidir.',
+          'Dans un bol, fouetter ensemble le Boursin Ail & Fines Herbes et la ricotta jusqu’à une crème bien lisse.',
+          'À 18h50 : tartiner généreusement chaque crostini de crème Boursin-ricotta.',
+          'Déposer 1/2 c. à café de confiture de figues, puis chiffoner 1/3 de tranche de prosciutto par-dessus. Décorer de quelques aiguilles de romarin.'
+        ],
+        tip: 'Le duo sucré-salé Boursin-ricotta + figue + jambon cru disparaît toujours dans les 10 premières minutes !'
+      },
+      {
+        id: 'sucettes_parmesan',
+        title: 'Tuiles / Sucettes croustillantes au Parmesan & Mini-Bacon',
+        escale: 'Italie', flag: '🇮🇹',
+        poste: 3, posteLabel: 'Poste 3 · Feuilletés & Four',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 180°C (6–8 min)',
+        yield: '24 tuiles / sucettes',
+        prep: '10 min · Cuisson 8 min',
+        img: 'assets/images/sucettes_parmesan.jpg',
+        creator: '@lesrecettesdebouille',
+        igUrl: 'https://www.instagram.com/lesrecettesdebouille/reel/DNYNxRaIreR/',
+        ingredients: [
+          '250 g de parmesan râpé (ou Grana Padano)',
+          '100 g de bacon coupé en tout petits dés',
+          '24 pics à brochette courts en bois (ou sans pics pour version tuiles)',
+          'Facultatif : quelques pignons de pin'
+        ],
+        steps: [
+          'Sur 2 plaques recouvertes de papier cuisson, former 12 petits disques bien espacés d’1 grosse c. à café de parmesan râpé (24 au total).',
+          'Poser l’extrémité d’un pic en bois au centre de chaque disque (ou laisser nature en tuiles) et recouvrir d’une pincée de parmesan pour bien sceller.',
+          'Parsemer généreusement chaque disque de mini morceaux de bacon.',
+          'Enfourner 6 à 8 min à 180°C (16h05→16h25) jusqu’à ce que le parmesan fonde et dore légèrement sur les bords.',
+          'NE PAS TOUCHER chaud : laisser refroidir 5 min à plat sur la plaque pour qu’elles durcissent et deviennent ultra croustillantes !'
+        ],
+        tip: 'Version 100 % parmesan & mini-bacon ultra addictive ! Se présentent en bouquet dans un verre ou empilées en tuiles.'
+      },
+      {
+        id: 'tartinades_duo',
+        title: 'Duo de Tartinades : Courgettes Rôties-Feta & Rillettes Jambon Cru-Ricotta',
+        escale: 'Italie', flag: '🇮🇹',
+        poste: 1, posteLabel: 'Poste 1 · Dips & Tartinades',
+        mode: 'froid', j1: true,
+        appliance: '⚡ Airfryer 195°C (15 min) + Robot',
+        yield: '2 grands bols (13 pers.)',
+        prep: '20 min (Airfryer 15 min)',
+        img: 'assets/images/tartinades_duo.jpg',
+        creator: '@liogourmand',
+        igUrl: 'https://www.instagram.com/liogourmand/reel/DZaVUbyMHPO/',
+        ingredients: [
+          '🥒 TARTINADE COURGETTES RÔTIES : 2 courgettes moyennes (~600 g en dés), 200 g de feta, 10 feuilles de menthe fraîche, 3 gousses d’ail, 1 c. à s. huile d’olive, jus d’1/2 citron, poivre & 30 g de pistaches',
+          '🥩 RILLETTES JAMBON CRU : 160 g de jambon cru type Bayonne/Parme, 250 g de ricotta fraîche, 3 à 4 tomates séchées à l’huile + 1 c. à s. de leur huile, poivre noir'
+        ],
+        steps: [
+          'Poste 1 (15h25) : couper les 2 courgettes en dés, mélanger avec 1 c. à s. d’huile d’olive et les 3 gousses d’ail en chemise. Rôtir 14–15 min à 195°C dans les 2 bacs de l’Airfryer (zéro place prise au four !).',
+          'À 15h45 : presser la pulpe d’ail rôti et mixer les courgettes rôties avec la feta, la menthe fraîche, le jus d’1/2 citron et du poivre jusqu’à crème onctueuse. Parsemer de pistaches concassées et de menthe.',
+          'Rincer le bol du robot, puis mixer 30 sec le jambon cru grossièrement coupé avec les 250 g de ricotta, les 3–4 tomates séchées, 1 c. à s. de leur huile et du poivre noir.',
+          'Réserver les 2 bols filmés au frais, dresser à 18h00 avec un peu de ciboulette & pistaches. Parfait avec les chips sarrasin, crackers zaatar et toasts !'
+        ],
+        tip: 'Astuce Airfryer : rôtir les courgettes à 15h25 dans l’Airfryer libre n’occupe pas le four 1 seule seconde ! Faisables aussi dès le 30 déc.'
+      },
+
+      // === INDE ===
+      {
+        id: 'cheese_naans',
+        title: 'Mini Cheese Naans express ail & persil',
+        escale: 'Inde', flag: '🇮🇳',
+        poste: 4, posteLabel: 'Poste 4 · Poêles, Naans & Egg Rolls',
+        mode: 'poele', j1: false,
+        appliance: '🍳 Poêle chaude (0 four)',
+        yield: '24 mini cheese naans',
+        prep: '15 min · Poêle 20 min',
+        img: 'assets/images/mini_cheese_naans.jpg',
+        creator: '@cook_eat_share_it',
+        igUrl: 'https://www.instagram.com/cook_eat_share_it/reel/DDcjV_LtyOQ/',
+        ingredients: [
+          '2 pâtes à pizza rectangulaires fraîches',
+          '12 portions de Vache qui Rit (coupées en 2 = 24 demi-portions)',
+          '40 g de beurre fondu',
+          '2 gousses d’ail hachées très finement',
+          '2 c. à soupe de persil plat frais ciselé'
+        ],
+        steps: [
+          'Découper chaque pâte à pizza en 12 carrés égaux (24 carrés au total).',
+          'Déposer 1/2 portion de Vache qui Rit au centre de chaque carré, replier les coins vers le centre pour bien souder en boule puis aplatir légèrement avec la paume.',
+          'Mélanger le beurre fondu, l’ail finement haché et le persil ciselé dans un bol.',
+          'Entre 18h25 et 18h55 : cuire les mini naans par fournées de 6–8 dans 2 grandes poêles chaudes à sec (feu moyen-doux, couvert si possible) 3–4 min de chaque côté jusqu’à ce qu’ils gonflent et dorent.',
+          'Dès la sortie de la poêle, badigeonner généreusement au pinceau de beurre ail-persil, couvrir légèrement d’alu et glisser au maintien au chaud doux (65–70°C) jusqu’à 20h00 !'
+        ],
+        tip: 'Cuisson 100 % poêle = libère le four et le maintien au chaud doux sous alu garde les naans ultra moelleux et le fromage fondant !'
+      },
+
+      // === ASIE / BUFFET ===
+      {
+        id: 'brochettes_boeuf_fromage',
+        title: 'Brochettes Bœuf-Fromage Yakitori (façon buffet asiatique)',
+        escale: 'Asie', flag: '🇯🇵',
+        poste: 3, posteLabel: 'Poste 3 · Four, Brochettes & Airfryer',
+        mode: 'four', j1: false,
+        appliance: '🔥 Four 200°C (6 min) ou Poêle vive (3 min)',
+        yield: '16–18 brochettes',
+        prep: '12 min · Cuisson 6 min',
+        img: 'assets/images/brochettes_boeuf_fromage.svg',
+        creator: 'Création Julien',
+        igUrl: '',
+        ingredients: [
+          '240–260 g de carpaccio de bœuf en très fines tranches (2 barquettes, ~16–18 tranches)',
+          '250 g d’emmental ou gouda jeune en bloc (coupé en 16–18 bâtonnets ~1,5 × 1,5 × 6 cm)',
+          '18 pics à brochette courts en bois (trempés 10 min dans l’eau)',
+          '8 à 10 cl de sauce yakitori ou sauce soja sucrée',
+          '1 c. à soupe d’huile neutre + 1 c. à soupe de graines de sésame + ciboulette ciselée'
+        ],
+        steps: [
+          'À 15h15 : faire tremper 18 pics en bois dans l’eau (empêche qu’ils ne noircissent au four).',
+          'À 16h45 : tailler le bloc d’emmental/gouda en 16 à 18 bâtonnets réguliers et enfiler chaque bâtonnet sur un pic en bois.',
+          'Enrouler bien serré 1 fine tranche de carpaccio de bœuf autour de chaque bâtonnet de fromage (bien couvrir le fromage), puis placer 20 min+ au frigo.',
+          'À 19h02 : disposer les 16–18 brochettes sur 1 plaque huilée/papier cuisson, badigeonner légèrement d’huile et enfourner 5–6 min à 200°C (ou saisir 3 min sur les 4 faces à la poêle très chaude).',
+          'Dès la sortie, badigeonner généreusement de sauce yakitori / soja sucrée, parsemer de sésame & ciboulette et garder au maintien au chaud doux (65–70°C) sous alu léger jusqu’à 20h00 !'
+        ],
+        tip: 'Le passage au froid avant cuisson + cuisson courte à feu vif garantit le cœur hyper fondant sans que le fromage ne s’échappe !'
+      },
+
+      // === NORDIQUE & MER ===
+      {
+        id: 'blinis_saumon',
+        title: 'Blinis Sandwichs Saumon fumé, Crevettes & Pomme',
+        escale: 'Nordique & Mer', flag: '🇳🇴',
+        poste: 2, posteLabel: 'Poste 2 · Froid & Pain Surprise',
+        mode: 'froid', j1: false,
+        appliance: '❄️ Froid (0 cuisson)',
+        yield: '28 demi-blinis (14 sandwichs)',
+        prep: '15 min',
+        img: 'assets/images/blinis_saumon.jpg',
+        creator: '@audreychezelle',
+        igUrl: 'https://www.instagram.com/audreychezelle/reel/DhDvxtbt3aF/',
+        ingredients: [
+          '28 petits blinis (2 paquets de 16 — 2 blinis par sandwich = 14 sandwichs)',
+          '200 g de saumon fumé en petits dés',
+          '180 g de crevettes roses cuites décortiquées en petits dés',
+          '1 pomme Granny Smith coupée en très petits dés (brunoise)',
+          'Zeste + jus d’1 citron vert',
+          '200 g de fromage frais nature',
+          '1/2 botte d’aneth frais ciselé + quelques pluches pour le décor',
+          'Poivre noir du moulin'
+        ],
+        steps: [
+          'Tailler le saumon fumé, les crevettes et la pomme Granny Smith en petits dés bien réguliers.',
+          'Mélanger aussitôt avec le jus & le zeste de citron vert (empêche la pomme de noircir !), le fromage frais, l’aneth ciselé et du poivre.',
+          'À 18h15 : garnir généreusement 14 blinis avec cette farce, refermer avec les 14 autres blinis façon gros macaron et lisser les bords au couteau.',
+          'Couper chaque blini sandwich en deux demi-lunes bien nettes, piquer un brin d’aneth frais sur le dessus et réserver au frais.'
+        ],
+        tip: 'Note ultra fraîche et acidulée qui équilibre à merveille les feuilletés et les fromages fondus !'
+      }
+    ];
+
+    const ROADMAP_J1 = [
+      { id: 'j1-1', time: '30 déc. · Matin/AM', text: 'Faire les courses complètes (sauf les 3 baguettes tradition, achetées le 31 matin).' },
+      { id: 'j1-3', time: '30 déc. · 19h00', text: 'Sauce Toum (10 min) : mixer ail + sel + citron + huile + eau au mixeur plongeant → bocal à 4°C.' },
+      { id: 'j1-4', time: '30 déc. · 19h15', text: 'Optionnel malin : Chips sarrasin + Crackers zaatar au Four 180°C (20 min → boîte en fer) — et si motivé, les 2 Tartinades (courgettes rôties Airfryer + jambon-ricotta) se gardent parfaitement 24h au frais !' }
+    ];
+
+    const ROADMAP_J0 = [
+      { id: 'j0-1', time: '31 déc. · Matin', text: 'Acheter les 3 grandes baguettes tradition bien fraîches + sortir les 10 bagels surgelés au réfrigérateur (décongélation tranquille, rien à préparer).' },
+      { id: 'j0-2', time: '15h00', text: 'Briefing équipe (4–5 pers.), attribution des 5 postes, sortir beurre, brie & fromage frais, laver/ciseler les herbes, tremper 18 pics bois.' },
+      { id: 'j0-3', time: '15h25', text: 'Airfryer 195°C (15 min) → rôtir 2 courgettes + ail (P1) · Four 180°C → Chips/Crackers (si non faits le 30) puis 15h45 : 6 Muffins Zaatar-Chèvre (17 min, moule de 6 dédié) · Poêles : 6 œufs 7 min + lardons + 6 tr. bacon (P4).' },
+      { id: 'j0-4', time: '16h05', text: 'Four 180°C → 24 Tuiles/Sucettes Parmesan & Bacon (6–8 min) · Façonnage 16 Hot-Dogs + 16 Lahmacun Rolls (P3) · Casserole 16h15 → 14–16 Pommes d’amour tomates cerises (P4) · 3 baguettes + Brie fouetté (P5).' },
+      { id: 'j0-5', time: '16h35', text: 'Four 180°C → 16 Hot-Dogs feuilletés (1 pâte, 22 min) · Rouler 4 Bûches Salées / 4 parfums (P2) + 16–18 Brochettes Bœuf-Fromage (P3) · Façonner Mini Naans (P4).' },
+      { id: 'j0-6', time: '17h03', text: 'Four 180°C → 12 Tartelettes Sarrasin-Cancoillotte-Lardons-Noix (12 min, moule de 12 dédié — option 2e tournée 12 min pour 24 !).' },
+      { id: 'j0-7', time: '17h25', text: 'Four 200°C → 3 Baguettes tranchées (2 fournées × 8 min) · Dorer 16–20 mini pains Egg Rolls (P4) · 18 Brochettes Pain d’Épices-Fromage + 16 Sapins Brie-Miel-Noix-Raisins & Bretzels + table buffet (P5).' },
+      { id: 'j0-8', time: '17h50', text: 'Four 200°C → 16 Lahmacun Rolls (20 min, 1 plaque) · Trancher Pain Surprise + 48 Bûches roulées 4 parfums + monter Blinis (P2) · Dresser les 4 bols Dips/Tartinades (P1).' },
+      { id: 'j0-9', time: '18h25', text: 'Poêle → 24 Mini Cheese Naans + garnir 16–20 Egg Rolls (P4) · Montage 3 plateaux Toasts/Crostinis (P5) · 18h40 : Four 200°C → 3 Manouchés (7 min).' },
+      { id: 'j0-10', time: '19h02', text: 'Four 200°C → 16–18 Brochettes Bœuf-Fromage (6 min) + laquage yakitori · 19h15 : passer le Four en maintien au chaud doux (65–70°C) sous alu léger + pré-charger l’Airfryer à froid !' },
+      { id: 'j0-11', time: '19h25–19h55 🚿', text: 'CUISINE TERMINÉE ! 30–35 min de pause douche, habillage et mise en place détente avant les invités.' },
+      { id: 'j0-12', time: '19h55 → 20h00 🥂', text: '1 seul clic START Airfryer (Bac A : 10 Burgers 5 min · Bac B : 12 Mozza Sticks 6 min), sortir les plateaux déjà prêts → BUFFET COMPLET SERVI À 20H00 PILE ! (Optionnel 20h45 : 1 clic Airfryer pour les 10 derniers burgers).' }
+    ];
+
+    const STATIONS = [
+      {
+        num: 1, name: 'Chef Levant, Dips & Tartinades', badgeClass: 'b-p1',
+        zone: 'Zone Robots / Mixeurs (+ Airfryer à 15h25)',
+        gear: 'Robot lame, mixeur plongeant, passoire fine, 1 grand saladier, 5 bols',
+        recipes: ['toum', 'houmous', 'tartinades_duo', 'muffins_zaatar', 'lahmacun', 'toasts_jb'],
+        tasks: [
+          { t: '15h25', d: 'Couper 2 courgettes en dés + 3 gousses d’ail → lancer 15 min à 195°C dans les 2 bacs de l’Airfryer. En parallèle : mixer Houmous + farce Lahmacun (1 oignon, ail, persil + 200 g bœuf → Poste 3).' },
+          { t: '15h35', d: 'Mélanger la pâte des 6 Muffins Zaatar & Chèvre (4 min dans un saladier) → donner au Poste 3 pour le moule de 6 à 15h45.' },
+          { t: '15h45', d: 'Mixer les 2 Tartinades : (1) Courgettes rôties Airfryer + feta + menthe + citron + pistaches, puis (2) 160 g jambon cru + 250 g ricotta + tomates séchées → au frais.' },
+          { t: '16h00', d: 'Mixer Mousse Jambon-Beurre-Cornichons (poche à douille → frigo pour P5) + (si non fait le 30) Sauce Toum au mixeur plongeant.' },
+          { t: '18h00', d: 'Dresser les 4 bols froids (Houmous + Toum + Tartinade courgettes-feta + Rillettes jambon-ricotta) avec huile d’olive, pistaches & herbes → au frais. Fini à 18h20 !' }
+        ],
+        mode4Extra: 'En mode 4 personnes : dès 18h35, enchaîner sur le montage des 3 plateaux de Toasts/Crostinis (fini avant 19h20) !'
+      },
+      {
+        num: 2, name: 'Chef Froid, Pain Surprise & Mer', badgeClass: 'b-p2',
+        zone: 'Grand plan de travail froid (côté frigo)',
+        gear: 'Planche large, couteau-scie, rouleau à pâtisserie, film alimentaire',
+        recipes: ['pain_surprise', 'mortadelle', 'blinis_saumon'],
+        tasks: [
+          { t: '15h25', d: 'Monter les 4 piles du Pain Surprise (Canard/Oignons, Zaatar/Olives, Emmental, Chorizo) → filmer serré au frigo.' },
+          { t: '16h35', d: 'Aplatir 12 tranches de pain de mie et rouler les 4 Bûches Salées (Mortadelle-Pistaches, Saumon-Citron vert, Noix, Beurre-Œufs de Lompe) → filmer serré au frigo 30 min+.' },
+          { t: '17h05', d: 'Tailler en petits dés saumon fumé, crevettes, pomme Granny + citron vert, fromage frais & aneth.' },
+          { t: '18h00', d: 'Trancher les 48 mini-triangles Pain Surprise au couteau-scie → dresser sur grand plateau filmé au frais.' },
+          { t: '18h15', d: 'Enrober & trancher les 48 mini-bûches 4 parfums (pistaches, sésame/ciboulette, noix, sésame noir) + garnir/couper les 28 demi-Blinis → plateaux prêts au frigo dès 18h55 !' }
+        ],
+        mode4Extra: 'En mode 4 personnes : installer la table buffet et dresser les 10 bagels décongelés vers 17h45.'
+      },
+      {
+        num: 3, name: 'Maître du Four, Brochettes & Airfryer', badgeClass: 'b-p3',
+        zone: 'Zone Four + Airfryer double bac',
+        gear: '2 plaques four, papier cuisson, moule de 6 (muffins + 6 caissettes) & moule de 12 (tartelettes), pinceau, 45 pics bois, alu',
+        recipes: ['chips_sarrasin', 'crackers_zaatar', 'muffins_zaatar', 'sucettes_parmesan', 'hotdogs_feuilletes', 'tartelettes_montagne', 'lahmacun', 'brochettes_boeuf_fromage'],
+        tasks: [
+          { t: '15h25', d: 'Four 180°C : cuire Chips sarrasin & Crackers zaatar (si non faits le 30), puis à 15h45 enfourner les 6 Muffins Zaatar-Chèvre (17 min, moule de 6 dédié — 0 lavage !).' },
+          { t: '16h05', d: 'Dresser & cuire les 24 Tuiles/Sucettes Parmesan & Mini-Bacon (6–8 min à 180°C). En parallèle : façonner 16 Hot-Dogs feuilletés (1 pâte) + rouler 16 Lahmacun Rolls (1 pâte → frigo 20 min).' },
+          { t: '16h35', d: 'Enfourner 16 Hot-Dogs (180°C, 22 min, 1 plaque). Pendant ce temps : garnir les 12 Tartelettes dans le moule de 12 dédié (sarrasin, cancoillotte, lardons, noix) + rouler 16–18 Brochettes Bœuf-Fromage → frigo.' },
+          { t: '17h03', d: 'Enfourner les 12 Tartelettes Montagne (180°C, 12 min — option 2e tournée 12 min à 17h16 si vous en voulez 24 !) → puis monter le Four à 200°C !' },
+          { t: '17h25', d: 'Passer les 3 baguettes tranchées du Poste 5 (200°C, 2 fournées × 8 min).' },
+          { t: '17h50', d: 'Enchaîner : 16 Lahmacun Rolls (200°C, 20 min, 1 plaque) → 18h40 Manouchés (7 min) → 19h02 Brochettes Bœuf-Fromage (6 min + laquage yakitori).' },
+          { t: '19h15', d: 'Passer le Four à 65–70°C (maintien au chaud doux sous alu léger) + pré-charger l’Airfryer à froid (10 Burgers Bac A · 12 Mozza Sticks Bac B). Pause douche 19h25→19h55, puis 1 clic START à 19h55 !' }
+        ],
+        mode4Extra: 'Rôle clé inchangé en mode 4 personnes (coup de main du Poste 1 dès 16h35 pour rouler les 16–18 brochettes bœuf-fromage !).'
+      },
+      {
+        num: 4, name: 'Chef Poêles, Naans, Egg Rolls & Pommes d’Amour', badgeClass: 'b-p4',
+        zone: 'Plaques de cuisson (2 casseroles + 2 grandes poêles)',
+        gear: '2 casseroles, 2 grandes poêles, spatule, roulette à pizza, pinceau, 16 cure-dents',
+        recipes: ['egg_rolls', 'pommes_amour_tomates', 'cheese_naans', 'manouches', 'tartelettes_montagne'],
+        tasks: [
+          { t: '15h30', d: 'Cuire 6 œufs 7 min chrono → eau glacée. En parallèle à la poêle : dorer 200 g lardons fumés (→ Poste 3) ET 6 tranches de bacon bien croustillantes (→ Poste 5 pour Crostinis Brie).' },
+          { t: '16h00', d: 'Écaler/hacher les 6 œufs et mélanger avec 150 g St Môret + moutarde à l’ancienne + ciboulette → au frais.' },
+          { t: '16h15', d: 'Casserole : caramel balsamique (4 min) → enrober 14–16 tomates cerises bien sèches + trempette sésame (Pommes d’amour) → laisser figer à temp. ambiante !' },
+          { t: '16h40', d: 'Façonner 24 Mini Cheese Naans (2 pâtes à pizza + Vache qui Rit) + préparer bol de beurre fondu ail-persil.' },
+          { t: '17h30', d: 'Dorer le paquet de pains au lait (16–20 mini pains) au beurre à la poêle + assembler les 3 Manouchés double durum sur papier cuisson (pour four 18h40).' },
+          { t: '18h25', d: 'Cuire les 24 Mini Cheese Naans à la poêle chaude (3–4 min/face) + beurre ail-persil → maintien chaud doux. Garnir les 16–20 Mini Egg Rolls + ciboulette → fini à 19h05 !' }
+        ],
+        mode4Extra: 'Rôle inchangé en mode 4 personnes : 100 % autonome sur les plaques sans jamais bloquer le four !'
+      },
+      {
+        num: 5, name: 'Chef Crostinis & Mise en Scène Buffet', badgeClass: 'b-p5',
+        zone: 'Îlot / Table de dressage & Buffet',
+        gear: 'Couteau à pain, batteur/mixeur, poche à douille, plateaux, petits drapeaux/étiquettes',
+        recipes: ['toasts_jb', 'crostinis_figue', 'crostinis_brie_fouette', 'brochettes_pain_epices', 'sapins_brie'],
+        tasks: [
+          { t: '16h00', d: 'Trancher les 3 baguettes tradition (~78 tranches), disposer sur plaques avec filet d’huile d’olive → prêtes pour le four à 17h25.' },
+          { t: '16h20', d: 'Fouetter Boursin + 125 g ricotta (Figue-Prosciutto) ET fouetter 220–250 g brie sans croûte + 2 c. à c. miel (Crostinis Brie). Hacher bacon doré (P4) + cranberries + ciboulette.' },
+          { t: '17h35', d: 'Monter les 18 Brochettes Pain d’Épices & Fromage (5 min) + les 16 Sapins Brie froid, Miel, Noix, Raisins secs & Bretzels (5 min, 0 cuisson !), installer la table buffet et vérifier les 10 bagels décongelés.' },
+          { t: '18h35', d: 'Pocher Mousse Jambon-Beurre (26 toasts + cornichon) + monter 26 Crostinis Figue-Prosciutto (Boursin-ricotta + figue + prosciutto + romarin).' },
+          { t: '19h00', d: 'Monter 24 Crostinis Brie Fouetté (brie-miel + bacon/cranberries + filet miel) + disposer Chips, Crackers, Sucettes, Muffins & Pommes d’amour tomates. Fini à 19h20 !' },
+          { t: '19h55', d: 'Après la douche : sortir les plateaux froids & chauds sur le buffet à 20h00 pile (et 1 seul clic Airfryer optionnel à 20h45) !' }
+        ],
+        mode4Extra: 'Absorbé à 4 personnes : Poste 1 reprend les 3 plateaux de Toasts/Crostinis à 18h35, Poste 2 installe le buffet et dispose les bagels décongelés !'
+      }
+    ];
+
+    const SHOPPING = [
+      {
+        aisle: '🧀 Crèmerie, Fromages & Œufs',
+        items: [
+          { id: 'c1', qty: '1,3 à 1,4 kg (4×300g + 1×150g)', name: 'Fromage frais nature (St Môret / Philadelphia)', usedFor: 'Pain surprise, Toasts JB, Egg Rolls, Bûches 4 parfums, Blinis' },
+          { id: 'c3', qty: '1 pot (250 g)', name: 'Cancoillotte (nature ou ail)', usedFor: 'Tartelettes Montagne' },
+          { id: 'c4', qty: '250 g', name: 'Mozzarella râpée', usedFor: 'Manouchés double durum (fromage + mixte)' },
+          { id: 'c5', qty: '250 g', name: 'Parmesan râpé (ou Grana Padano)', usedFor: 'Sucettes au parmesan' },
+          { id: 'c6', qty: '1 pot (150 g)', name: 'Boursin Ail & Fines Herbes', usedFor: 'Crostinis Figue & Prosciutto' },
+          { id: 'c7', qty: '2 pots (500 g · 375 g utilisés)', name: 'Ricotta fraîche', usedFor: 'Crostinis Figue (125 g) + Rillettes Jambon cru (250 g)' },
+          { id: 'c14', qty: '500–550 g (2 bries ronds de 250 g)', name: 'Brie crémeux (1 pour fouetter + 1 bien froid pour les sapins)', usedFor: 'Crostinis Brie fouetté (250 g) + 16 Sapins Brie, Miel, Noix, Raisins & Bretzels (250–300 g)' },
+          { id: 'c15', qty: '1 petite bûche (~100–120 g)', name: 'Fromage de chèvre (bûche ou chèvre frais)', usedFor: '6 Muffins Zaatar & Chèvre (+ option Brochettes pain d’épices)' },
+          { id: 'c18', qty: '150–200 g', name: 'Fourme d’Ambert (ou bleu doux)', usedFor: '18 Brochettes Pain d’Épices & Fromage' },
+          { id: 'c16', qty: '200 g (1 bloc)', name: 'Feta AOP', usedFor: 'Tartinade courgettes rôties, feta & pistaches' },
+          { id: 'c8', qty: '250 g (en bloc)', name: 'Emmental ou Gouda jeune en bloc', usedFor: 'Brochettes bœuf-fromage (16–18 bâtonnets fondants)' },
+          { id: 'c9', qty: '1 paquet (≥ 6 tranches)', name: 'Emmental en tranches', usedFor: 'Pain surprise' },
+          { id: 'c10', qty: '1 paquet (≥ 4 tranches)', name: 'Cheddar en tranches', usedFor: '16 Hot-dogs feuilletés' },
+          { id: 'c11', qty: '1 boîte (12 ou 16)', name: 'Vache qui Rit', usedFor: 'Mini Cheese Naans express' },
+          { id: 'c12', qty: '350 g (1×250g + 1×125g)', name: 'Beurre demi-sel', usedFor: 'Toasts JB, Bûches Œufs de Lompe, Chips sarrasin, Egg Rolls, Naans, Muffins, Moules' },
+          { id: 'c13', qty: '10 à 12 œufs (1 boîte)', name: 'Œufs frais', usedFor: 'Egg Rolls (6) + Muffins Zaatar (1) + dorure Hot-Dogs (1)' }
+        ]
+      },
+      {
+        aisle: '🥐 Boulangerie, Pâtes & Pains',
+        items: [
+          { id: 'b1', qty: '2 rouleaux', name: 'Pâtes feuilletées rectangulaires fraîches', usedFor: '16 Lahmacun (1), 16 Hot-dogs (1)' },
+          { id: 'b2', qty: '2 rouleaux', name: 'Pâtes à pizza rectangulaires fraîches', usedFor: 'Mini Cheese Naans express' },
+          { id: 'b3', qty: '12 galettes (2×6)', name: 'Galettes de sarrasin (blé noir)', usedFor: '12 (ou 24) Tartelettes Montagne (3–6) + Chips sarrasin (6–9)' },
+          { id: 'b4', qty: '3 grands paquets (≥ 36 tr.)', name: 'Pain de mie grandes tranches sans croûte', usedFor: 'Pain surprise (24) + Bûches salées 4 parfums (12)' },
+          { id: 'b5', qty: '6 grands pains (1 paquet)', name: 'Pains durum (grands wraps libanais)', usedFor: 'Manouchés rapides double durum' },
+          { id: 'b6', qty: '8 grandes (1 paquet)', name: 'Tortillas de blé', usedFor: 'Crackers tortillas au zaatar' },
+          { id: 'b7', qty: '1 seul paquet (8–10 pains)', name: 'Pains au lait', usedFor: 'Mini Egg Rolls (16–20 pièces max)' },
+          { id: 'b8', qty: '2 paquets (28–32 pcs)', name: 'Petits blinis', usedFor: 'Blinis sandwichs saumon-crevettes' },
+          { id: 'b10', qty: '1 petit paquet (~200 g)', name: 'Pain d’épices en tranches', usedFor: '18 Brochettes Pain d’Épices & Fromage' },
+          { id: 'b9', qty: '3 grandes (⚠️ le 31 matin !)', name: 'Baguettes tradition fraîches', usedFor: 'Toasts Jambon-Beurre + Figue-Prosciutto + Brie Fouetté' }
+        ]
+      },
+      {
+        aisle: '🥩 Boucherie & Charcuterie',
+        items: [
+          { id: 'v1', qty: '200 g', name: 'Bœuf haché (ou bœuf/agneau)', usedFor: '16 Lahmacun Rolls (1 pâte)' },
+          { id: 'v2', qty: '8 saucisses (1 paquet)', name: 'Saucisses type Knacki', usedFor: '16 Hot-dogs feuilletés (1 pâte)' },
+          { id: 'v3', qty: '200 g (4–5 tranches)', name: 'Jambon blanc de qualité', usedFor: 'Toasts Jambon-Beurre revisités' },
+          { id: 'v4', qty: '1 barquette (150–180 g)', name: 'Mousse de canard', usedFor: 'Pain surprise' },
+          { id: 'v5', qty: '1 paquet (~80–100 g)', name: 'Chorizo en fines tranches', usedFor: 'Pain surprise' },
+          { id: 'v6', qty: '100–120 g (3–4 grandes tr.)', name: 'Mortadelle', usedFor: 'Mini bûches salées 4 parfums (Parfum 1)' },
+          { id: 'v7', qty: '320 g (2 paquets)', name: 'Jambon cru (Prosciutto/Parme + Bayonne)', usedFor: 'Crostinis Figue-Prosciutto (150 g) + Rillettes Jambon-Ricotta (160 g)' },
+          { id: 'v8', qty: '240–260 g (2 barquettes)', name: 'Carpaccio de bœuf (très fines tranches)', usedFor: 'Brochettes bœuf-fromage yakitori (16–18 tranches)' },
+          { id: 'v9', qty: '200 g', name: 'Lardons fumés', usedFor: 'Tartelettes Montagne Cancoillotte (12 ou 24)' },
+          { id: 'v10', qty: '200 g (2 paquets)', name: 'Bacon en tranches', usedFor: 'Crostinis Brie fouetté (100 g) + 24 Tuiles/Sucettes Parmesan (100 g)' }
+        ]
+      },
+      {
+        aisle: '🐟 Poissonnerie & Mer',
+        items: [
+          { id: 'p1', qty: '320–350 g (2 paquets)', name: 'Saumon fumé', usedFor: 'Blinis sandwichs (200 g) + Bûches roulées Saumon-Citron vert (120 g)' },
+          { id: 'p2', qty: '180–200 g', name: 'Crevettes roses cuites décortiquées', usedFor: 'Blinis sandwichs' },
+          { id: 'p3', qty: '1 pot (100 g)', name: 'Œufs de lompe rouges', usedFor: 'Mini bûches salées 4 parfums (Parfum 4)' }
+        ]
+      },
+      {
+        aisle: '🥬 Fruits, Légumes & Herbes Fraîches',
+        items: [
+          { id: 'f1', qty: '2 à 3 têtes', name: 'Ail frais', usedFor: 'Toum (70 g), Houmous, Lahmacun, Naans, Courgettes rôties' },
+          { id: 'f2', qty: '4 citrons', name: 'Citrons jaunes', usedFor: 'Toum + Houmous + Tartinade courgettes' },
+          { id: 'f3', qty: '2 citrons', name: 'Citrons verts (bio/non traités)', usedFor: 'Blinis saumon-crevettes + Bûches Saumon-Citron vert' },
+          { id: 'f4', qty: '1 oignon jaune', name: 'Oignon jaune', usedFor: '16 Lahmacun Rolls (sans poivron ni tomate)' },
+          { id: 'f10', qty: '2 moyennes (~600 g)', name: 'Courgettes fraîches', usedFor: 'Tartinade courgettes rôties, feta & pistaches' },
+          { id: 'f11', qty: '1 petite barquette (250 g)', name: 'Tomates cerises bien fermes (14–16 belles pcs)', usedFor: 'Mini Pommes d’amour tomates cerises' },
+          { id: 'f5', qty: '1 pomme', name: 'Pomme Granny Smith', usedFor: 'Blinis saumon-crevettes' },
+          { id: 'f7', qty: '1 grosse botte', name: 'Persil plat frais', usedFor: 'Houmous, Lahmacun, Naans' },
+          { id: 'f8', qty: '2 bonnes bottes', name: 'Ciboulette fraîche', usedFor: 'Pain surprise, Toasts JB, Crostinis Brie, Tartelettes, Egg Rolls' },
+          { id: 'f12', qty: '1 petit bouquet', name: 'Menthe fraîche', usedFor: 'Tartinade courgettes rôties-feta' },
+          { id: 'f9', qty: '1 botte', name: 'Aneth frais (+ 1 brin romarin)', usedFor: 'Blinis + décor Crostinis' }
+        ]
+      },
+      {
+        aisle: '🌍 Épicerie, Condiments & Fruits Secs',
+        items: [
+          { id: 'e1', qty: '1 grand pot (~100–120 g)', name: 'Zaatar (mélange libanais)', usedFor: 'Crackers, Manouchés, Muffins Zaatar, Pain surprise' },
+          { id: 'e2', qty: '2 boîtes (400 g)', name: 'Pois chiches cuits en conserve', usedFor: 'Houmous libanais' },
+          { id: 'e3', qty: '1 pot (≥ 150 g)', name: 'Tahini (purée de sésame)', usedFor: 'Houmous libanais' },
+          { id: 'e4', qty: '1 petit bocal (~110 g)', name: 'Confit d’oignons', usedFor: 'Pain surprise (Parfum 1)' },
+          { id: 'e5', qty: '1 pot', name: 'Confiture de figues', usedFor: 'Crostinis Figue & Prosciutto' },
+          { id: 'e18', qty: '1 petit flacon', name: 'Miel liquide', usedFor: 'Crostinis Brie fouetté + 16 Sapins Brie, Miel, Noix, Raisins & Bretzels' },
+          { id: 'e19', qty: '1 petit sachet (~80–100 g)', name: 'Cranberries (canneberges) séchées', usedFor: 'Crostinis Brie fouetté' },
+          { id: 'e22', qty: '1 petit sachet (~80–100 g)', name: 'Raisins secs (blonds ou bruns)', usedFor: '16 Sapins Apéro au Brie, Miel, Noix & Bretzels (50 g)' },
+          { id: 'e23', qty: '1 paquet (≥ 8 grands sticks)', name: 'Sticks bretzels salés longs (bâtonnets)', usedFor: 'Troncs des 16 Sapins Apéro au Brie (cassés en 2)' },
+          { id: 'e20', qty: '1 petit bocal', name: 'Tomates séchées à l’huile', usedFor: 'Rillettes Jambon cru-Ricotta (3–4 pétales + huile)' },
+          { id: 'e6', qty: '1 bouteille (~150–250 ml)', name: 'Sauce yakitori (ou sauce soja sucrée)', usedFor: 'Laquage Brochettes bœuf-fromage' },
+          { id: 'e7', qty: '1 bocal', name: 'Cornichons croquants', usedFor: 'Toasts Jambon-Beurre revisités' },
+          { id: 'e8', qty: '1 petit bocal (~100 g)', name: 'Olives vertes dénoyautées', usedFor: 'Pain surprise (Parfum 2)' },
+          { id: 'e10', qty: '1 petit tube (facultatif)', name: 'Concentré de tomate (+ paprika fumé au placard)', usedFor: 'Lahmacun Rolls' },
+          { id: 'e11', qty: '1 pot de chaque', name: 'Moutarde douce + Moutarde à l’ancienne', usedFor: 'Hot-dogs feuilletés + Mini Egg Rolls' },
+          { id: 'e12', qty: '90 g', name: 'Pistaches décortiquées non salées', usedFor: 'Bûches Mortadelle (50 g) + Tartinade courgettes (30 g)' },
+          { id: 'e13', qty: '150–170 g', name: 'Cerneaux de noix', usedFor: 'Tartelettes Montagne (40 g) + Bûches Fromage frais-Noix (60 g) + 16 Sapins Brie (50 g)' },
+          { id: 'e15', qty: '1 flacon de chaque', name: 'Graines de sésame (doré + noir)', usedFor: 'Hot-dogs, Brochettes, Pommes d’amour & enrobage Bûches roulées' },
+          { id: 'e21', qty: '85 g + 1 sachet + 1 pincée', name: 'Farine de blé + Levure chimique + Bicarbonate', usedFor: '6 Muffins Zaatar & Chèvre (vérifier placard)' },
+          { id: 'e17', qty: 'Vérifier placard', name: 'Huile d’olive, huile tournesol (≥ 25 cl), vinaigre balsamique, sucre blanc (~150 g), piment d’Espelette, paprika, origan, ail/oignon poudre, fleur de sel, ketchup', usedFor: 'Toum, Pommes d’amour, Muffins, cuissons & assaisonnements' }
+        ]
+      },
+      {
+        aisle: '📦 Consommables & Déjà Prévu',
+        items: [
+          { id: 'm1', qty: '2 rouleaux', name: 'Papier cuisson (sulfurisé)', usedFor: 'Toutes les fournées sans accroche' },
+          { id: 'm2', qty: '1 rouleau', name: 'Film alimentaire', usedFor: 'Pain surprise, Bûches salées 4 parfums' },
+          { id: 'm3', qty: '≥ 45 pics + 1 boîte cure-dents', name: 'Pics à brochette courts en bois + Cure-dents', usedFor: 'Tuiles parmesan (24), Brochettes bœuf-fromage (18), Pommes d’amour (16) & Pain d’épices (18)' },
+          { id: 'm6', qty: '6 caissettes papier', name: 'Caissettes papier à muffins', usedFor: '6 Muffins Zaatar-Chèvre (moule de 6 dédié !)' },
+          { id: 'm4', qty: '1 ou 2', name: 'Poche à douille (ou sac congélation)', usedFor: 'Mousse Jambon-Beurre' },
+          { id: 'm5', qty: 'Déjà prévu ✓', name: '20 Mini Burgers + 12 Mozza Sticks + 10 Bagels surgelés (à décongeler) + Biscuits apéro + Desserts', usedFor: 'Base USA / Finger Food & fin de soirée' }
+        ]
+      }
+    ];
+
+    // === STATE & STORAGE ===
+    const STORE_KEY = 'reveillon31_state_v1';
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (!state.shop) state.shop = {};
+    if (!state.roadmap) state.roadmap = {};
+    if (!state.stationTasks) state.stationTasks = {};
+    if (!state.chefs) state.chefs = {};
+    if (!state.teamMode) state.teamMode = 5;
+
+    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    // === THEME ===
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+      state.theme = isDark ? 'light' : 'dark';
+      saveState();
+    }
+    if (state.theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('themeBtn').textContent = '☀️';
+    }
+
+    // === TABS ===
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tabName));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function jumpToEscale(escale) {
+      document.getElementById('filterEscale').value = escale;
+      document.getElementById('filterPoste').value = 'all';
+      document.getElementById('filterMode').value = 'all';
+      document.getElementById('recipeSearch').value = '';
+      renderRecipes();
+      switchTab('recettes');
+    }
+    function jumpToRecipe(id) {
+      document.getElementById('filterEscale').value = 'all';
+      document.getElementById('filterPoste').value = 'all';
+      document.getElementById('filterMode').value = 'all';
+      document.getElementById('recipeSearch').value = '';
+      renderRecipes();
+      switchTab('recettes');
+      setTimeout(() => {
+        const el = document.getElementById('rec-' + id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
+
+    // === RENDER ESCALES SUMMARY ===
+    function renderEscales() {
+      const grouped = {};
+      RECIPES.forEach(r => {
+        if (!grouped[r.escale]) grouped[r.escale] = { flag: r.flag, list: [] };
+        grouped[r.escale].list.push(r);
+      });
+      const wrap = document.getElementById('escalesSummary');
+      wrap.innerHTML = Object.entries(grouped).map(([name, g]) => `
+        <div class="escale-card">
+          <h3><span>${g.flag} ${name}</span><span class="badge b-neutral">${g.list.length} recette${g.list.length>1?'s':''}</span></h3>
+          <ul class="escale-list">
+            ${g.list.map(r => `
+              <li onclick="jumpToRecipe('${r.id}')">
+                <span><strong>${r.title}</strong></span>
+                <span class="badge b-p${r.poste}">P${r.poste}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // === RENDER ROADMAP ===
+    function renderRoadmapList(elId, items) {
+      const el = document.getElementById(elId);
+      el.innerHTML = items.map(it => {
+        const checked = !!state.roadmap[it.id];
+        return `
+          <label class="rm-item ${checked ? 'checked' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRoadmap('${it.id}', this.checked)" />
+            <span class="rm-time">${it.time}</span>
+            <span>${it.text}</span>
+          </label>
+        `;
+      }).join('');
+    }
+    function toggleRoadmap(id, val) {
+      state.roadmap[id] = val;
+      saveState();
+      renderRoadmapList('roadmapJ1', ROADMAP_J1);
+      renderRoadmapList('roadmapJ0', ROADMAP_J0);
+    }
+
+    // === RENDER STATIONS ===
+    function setTeamMode(n) {
+      state.teamMode = n;
+      saveState();
+      document.getElementById('mode5Btn').classList.toggle('active', n === 5);
+      document.getElementById('mode4Btn').classList.toggle('active', n === 4);
+      document.getElementById('mode4Notice').style.display = n === 4 ? 'flex' : 'none';
+      renderStations();
+    }
+    function renderStations() {
+      const grid = document.getElementById('stationsGrid');
+      const isMode4 = state.teamMode === 4;
+      grid.innerHTML = STATIONS.map(st => {
+        const chefName = state.chefs[st.num] || '';
+        const dimmed = isMode4 && st.num === 5;
+        return `
+          <div class="station-card" data-p="${st.num}" style="${dimmed ? 'opacity:0.72;border-style:dashed;' : ''}">
+            <div class="station-top">
+              <div>
+                <span class="badge ${st.badgeClass}">POSTE ${st.num}${dimmed ? ' · PARTAGÉ EN MODE 4' : ''}</span>
+                <h3>${st.name}</h3>
+                <div style="font-size:0.82rem;color:var(--muted);">📍 ${st.zone}</div>
+              </div>
+            </div>
+            <input class="chef-input" type="text" placeholder="👤 Prénom du/de la chef assigné(e)…" value="${chefName.replace(/"/g,'&quot;')}" oninput="setChef(${st.num}, this.value)" />
+            <div style="font-size:0.8rem;color:var(--muted);">🛠️ <strong>Matériel :</strong> ${st.gear}</div>
+            <ul class="station-tasks">
+              ${st.tasks.map((tk, idx) => {
+                const key = `p${st.num}_${idx}`;
+                const done = !!state.stationTasks[key];
+                return `
+                  <li class="${done ? 'done' : ''}">
+                    <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleStationTask('${key}', this.checked)" />
+                    <span><strong>${tk.t}</strong> — ${tk.d}</span>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+            ${isMode4 ? `<div class="tip-box"><strong>Mode 4 pers. :</strong> ${st.mode4Extra}</div>` : ''}
+            <div class="station-recipes">
+              ${st.recipes.map(rid => {
+                const r = RECIPES.find(x => x.id === rid);
+                return r ? `<button class="mini-chip" onclick="jumpToRecipe('${r.id}')">📖 ${r.title.split('(')[0].trim()}</button>` : '';
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    function setChef(num, val) { state.chefs[num] = val; saveState(); }
+    function toggleStationTask(key, val) { state.stationTasks[key] = val; saveState(); renderStations(); }
+
+    // === RENDER SHOPPING ===
+    function renderShopping() {
+      const filter = document.getElementById('shopFilter').value;
+      let total = 0, checkedCount = 0;
+      SHOPPING.forEach(a => a.items.forEach(it => {
+        total++;
+        if (state.shop[it.id]) checkedCount++;
+      }));
+      document.getElementById('shopProgressText').textContent = `${checkedCount} / ${total} articles cochés`;
+      document.getElementById('shopProgressFill').style.width = `${Math.round((checkedCount / total) * 100)}%`;
+
+      const grid = document.getElementById('shopGrid');
+      grid.innerHTML = SHOPPING.map(aisle => {
+        const visible = aisle.items.filter(it => {
+          const isChecked = !!state.shop[it.id];
+          if (filter === 'todo') return !isChecked;
+          if (filter === 'done') return isChecked;
+          return true;
+        });
+        if (!visible.length) return '';
+        return `
+          <div class="aisle-card">
+            <h3><span>${aisle.aisle}</span><span class="badge b-neutral">${visible.length}</span></h3>
+            <ul class="shop-list">
+              ${visible.map(it => {
+                const chk = !!state.shop[it.id];
+                return `
+                  <li class="shop-item ${chk ? 'checked' : ''}">
+                    <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleShop('${it.id}', this.checked)" />
+                    <div>
+                      <span class="item-qty">${it.qty}</span> · <span class="item-name">${it.name}</span>
+                      <span class="item-for">→ ${it.usedFor}</span>
+                    </div>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+    }
+    function toggleShop(id, val) { state.shop[id] = val; saveState(); renderShopping(); }
+    function resetShopping() {
+      if (!confirm('Tout décocher dans la liste de courses ?')) return;
+      state.shop = {};
+      saveState();
+      renderShopping();
+      showToast('Liste de courses réinitialisée');
+    }
+    function copyRemainingShopping() {
+      const lines = ['🛒 LISTE DE COURSES RÉVEILLON (13 pers.) — RESTE À ACHETER :'];
+      SHOPPING.forEach(a => {
+        const rem = a.items.filter(it => !state.shop[it.id]);
+        if (rem.length) {
+          lines.push('', a.aisle);
+          rem.forEach(it => lines.push(`☐ ${it.qty} — ${it.name}`));
+        }
+      });
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('Liste copiée pour WhatsApp !'));
+    }
+
+    // === RENDER RECIPES ===
+    function renderRecipes() {
+      const q = document.getElementById('recipeSearch').value.trim().toLowerCase();
+      const esc = document.getElementById('filterEscale').value;
+      const pos = document.getElementById('filterPoste').value;
+      const mod = document.getElementById('filterMode').value;
+
+      const filtered = RECIPES.filter(r => {
+        if (esc !== 'all' && r.escale !== esc) return false;
+        if (pos !== 'all' && String(r.poste) !== pos) return false;
+        if (mod === 'j1' && !r.j1) return false;
+        if (mod !== 'all' && mod !== 'j1' && r.mode !== mod) return false;
+        if (q) {
+          const hay = (r.title + ' ' + r.escale + ' ' + r.ingredients.join(' ') + ' ' + r.steps.join(' ')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('recipesGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">Aucune recette ne correspond à ces filtres.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(r => `
+        <article class="recipe-card" id="rec-${r.id}">
+          <div class="recipe-media" onclick="openLightbox('${r.img}', '${r.title.replace(/'/g,"\\'")}')">
+            <img src="${r.img}" alt="${r.title}" />
+            <span class="escale-pill">${r.flag} ${r.escale}</span>
+            <span class="yield-pill">${r.yield}</span>
+          </div>
+          <div class="recipe-body">
+            <h3>${r.title}</h3>
+            <div class="meta-row">
+              <span class="badge b-p${r.poste}">Poste ${r.poste}</span>
+              <span class="badge b-neutral">${r.appliance}</span>
+              <span class="badge b-neutral">⏱️ ${r.prep}</span>
+              ${r.j1 ? '<span class="badge b-gold">📅 Faisable le 30</span>' : ''}
+            </div>
+            <div class="ing-box">
+              <h4>Ingrédients (calibrés 13 pers.)</h4>
+              <ul>${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+            </div>
+            <div class="steps-box">
+              <h4>Préparation</h4>
+              <ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            </div>
+            <div class="tip-box"><strong>💡 Astuce Chef :</strong> ${r.tip}</div>
+            <div class="recipe-foot">
+              <span style="color:var(--muted);">${r.creator}</span>
+              ${r.igUrl ? `<a class="ig-link" href="${r.igUrl}" target="_blank" rel="noopener">Voir le Reel Instagram ↗</a>` : `<span class="badge b-gold">✨ Création maison</span>`}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = alt;
+      lb.classList.add('open');
+    }
+
+    // === INIT ===
+    renderEscales();
+    renderRoadmapList('roadmapJ1', ROADMAP_J1);
+    renderRoadmapList('roadmapJ0', ROADMAP_J0);
+    setTeamMode(state.teamMode);
+    renderShopping();
+    renderRecipes();
+  </script>
+</body>
+</html>

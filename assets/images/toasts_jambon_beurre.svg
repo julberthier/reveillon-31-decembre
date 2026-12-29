@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <defs>
+    <linearGradient id="bgJ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d1822"/>
+      <stop offset="100%" stop-color="#2e2330"/>
+    </linearGradient>
+    <linearGradient id="toast" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7b66b"/>
+      <stop offset="100%" stop-color="#b87e34"/>
+    </linearGradient>
+    <linearGradient id="mousse" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8d2cc"/>
+      <stop offset="100%" stop-color="#e4a9a0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#bgJ)"/>
+  <rect x="40" y="36" width="720" height="468" rx="28" fill="#141118" stroke="#f0b6a8" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="400" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="bold" fill="#fde3d9">TOASTS JAMBON-BEURRE REVISITÉS</text>
+  <text x="400" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#c7b9cc">Mousse mixée jambon · beurre · fromage frais · cornichons sur baguette dorée au four</text>
+
+  <!-- Gourmet toast illustration -->
+  <g transform="translate(80,175)">
+    <!-- Plate -->
+    <ellipse cx="175" cy="215" rx="150" ry="34" fill="#231f2b" stroke="#524663" stroke-width="2"/>
+    <!-- Toasted baguette slice -->
+    <ellipse cx="175" cy="182" rx="122" ry="52" fill="url(#toast)" stroke="#8c581f" stroke-width="4"/>
+    <ellipse cx="175" cy="175" rx="108" ry="42" fill="#f7e2b2"/>
+    <!-- Whipped pink ham-butter-cornichon mousse quenelle/swirl -->
+    <path d="M88,168 C82,126 125,95 175,98 C225,95 268,126 262,168 C255,198 220,208 175,208 C130,208 95,198 88,168 Z" fill="url(#mousse)" stroke="#f9e1dd" stroke-width="2"/>
+    <path d="M115,134 Q175,112 232,138" stroke="#fff2ef" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <!-- Finely diced green cornichon flecks inside mousse -->
+    <circle cx="132" cy="162" r="4" fill="#4f8a36"/>
+    <circle cx="165" cy="148" r="3.5" fill="#4f8a36"/>
+    <circle cx="204" cy="168" r="4" fill="#4f8a36"/>
+    <circle cx="148" cy="182" r="3" fill="#4f8a36"/>
+    <circle cx="222" cy="148" r="3" fill="#4f8a36"/>
+    <!-- Crisp diagonal cornichon slice on top -->
+    <ellipse cx="175" cy="116" rx="44" ry="16" transform="rotate(-14 175 116)" fill="#5c9b3e" stroke="#2f5e1c" stroke-width="3"/>
+    <ellipse cx="175" cy="116" rx="34" ry="10" transform="rotate(-14 175 116)" fill="#8cc665"/>
+    <circle cx="164" cy="117" r="2.5" fill="#e8f5c8"/>
+    <circle cx="178" cy="114" r="2.5" fill="#e8f5c8"/>
+    <circle cx="190" cy="111" r="2.5" fill="#e8f5c8"/>
+    <!-- Chives -->
+    <line x1="125" y1="148" x2="140" y2="140" stroke="#76d165" stroke-width="3" stroke-linecap="round"/>
+    <line x1="210" y1="138" x2="224" y2="132" stroke="#76d165" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right steps -->
+  <g transform="translate(450,155)" font-family="system-ui, sans-serif">
+    <rect width="270" height="72" rx="14" fill="#231c29" stroke="#f0b6a8" stroke-opacity="0.3"/>
+    <text x="18" y="28" font-size="14" font-weight="700" fill="#ffd2c9">1. Mixer la mousse (3 min)</text>
+    <text x="18" y="48" font-size="12.5" fill="#ddd2e2">Jambon blanc + fromage frais + beurre</text>
+    <text x="18" y="64" font-size="12.5" fill="#ddd2e2">pommade + cornichons + poivre noir</text>
+
+    <rect y="92" width="270" height="72" rx="14" fill="#231c29" stroke="#f0b6a8" stroke-opacity="0.3"/>
+    <text x="18" y="120" font-size="14" font-weight="700" fill="#f8d48b">2. Toaster les baguettes</text>
+    <text x="18" y="140" font-size="12.5" fill="#ddd2e2">En 1 fournée mutualisée avec les</text>
+    <text x="18" y="156" font-size="12.5" fill="#ddd2e2">crostinis figue-prosciutto (200°C · 8 min)</text>
+
+    <rect y="184" width="270" height="72" rx="14" fill="#231c29" stroke="#8cc665" stroke-opacity="0.4"/>
+    <text x="18" y="212" font-size="14" font-weight="700" fill="#a8e386">3. Tartiner / Pocher au service</text>
+    <text x="18" y="232" font-size="12.5" fill="#ddd2e2">Poche à douille ou cuillère + 1 rondelle</text>
+    <text x="18" y="248" font-size="12.5" fill="#ddd2e2">de cornichon croquant &amp; ciboulette</text>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b1926"/>
+      <stop offset="100%" stop-color="#2c2538"/>
+    </linearGradient>
+    <linearGradient id="bread" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf3e0"/>
+      <stop offset="100%" stop-color="#ead7b3"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="800" height="540" fill="url(#bg)"/>
+  <!-- Slate platter -->
+  <rect x="42" y="38" width="716" height="464" rx="28" fill="#13121c" stroke="#d4af37" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="400" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#f5deb3">PAIN SURPRISE · 4 MINI-TRIANGLES</text>
+  <text x="400" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#b7b2c9">Montage sans croûte en 4 parfums · ~48 triangles · 0 cuisson</text>
+
+  <!-- Quadrant 1: Mousse de canard + confit oignons -->
+  <g transform="translate(80,140)" filter="url(#shadow)">
+    <rect width="300" height="150" rx="18" fill="#211e2e" stroke="#d4af37" stroke-opacity="0.25"/>
+    <!-- Sandwich triangle icon -->
+    <polygon points="35,112 135,112 85,36" fill="url(#bread)" stroke="#caa972" stroke-width="2"/>
+    <polygon points="46,104 124,104 85,48" fill="#c99582"/>
+    <path d="M58,92 Q85,78 112,92" stroke="#6b2e1f" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="78" cy="86" r="3" fill="#f3c669"/>
+    <circle cx="94" cy="85" r="3" fill="#f3c669"/>
+    <text x="155" y="64" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f6d379">1. Canard &amp; Oignons</text>
+    <text x="155" y="88" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Mousse de canard</text>
+    <text x="155" y="108" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Confit d'oignons</text>
+    <text x="155" y="128" font-family="system-ui, sans-serif" font-size="12" fill="#9c96b3">12 triangles</text>
+  </g>
+
+  <!-- Quadrant 2: Fromage frais zaatar + olives vertes -->
+  <g transform="translate(420,140)" filter="url(#shadow)">
+    <rect width="300" height="150" rx="18" fill="#211e2e" stroke="#d4af37" stroke-opacity="0.25"/>
+    <polygon points="35,112 135,112 85,36" fill="url(#bread)" stroke="#caa972" stroke-width="2"/>
+    <polygon points="46,104 124,104 85,48" fill="#f5f7ef"/>
+    <path d="M55,95 Q85,84 115,95" stroke="#536b2f" stroke-width="6" fill="none" stroke-dasharray="6,4"/>
+    <circle cx="72" cy="86" r="8" fill="#88a63c" stroke="#4f6620" stroke-width="2"/>
+    <circle cx="72" cy="86" r="3" fill="#d9534f"/>
+    <circle cx="98" cy="88" r="8" fill="#88a63c" stroke="#4f6620" stroke-width="2"/>
+    <circle cx="98" cy="88" r="3" fill="#d9534f"/>
+    <text x="155" y="64" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#a8d870">2. Zaatar &amp; Olives</text>
+    <text x="155" y="88" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Fromage frais + zaatar</text>
+    <text x="155" y="108" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Olives vertes rondelles</text>
+    <text x="155" y="128" font-family="system-ui, sans-serif" font-size="12" fill="#9c96b3">12 triangles</text>
+  </g>
+
+  <!-- Quadrant 3: Fromage frais + emmental -->
+  <g transform="translate(80,315)" filter="url(#shadow)">
+    <rect width="300" height="150" rx="18" fill="#211e2e" stroke="#d4af37" stroke-opacity="0.25"/>
+    <polygon points="35,112 135,112 85,36" fill="url(#bread)" stroke="#caa972" stroke-width="2"/>
+    <polygon points="46,104 124,104 85,48" fill="#fffdf6"/>
+    <polygon points="52,100 118,100 85,55" fill="#f7d560"/>
+    <circle cx="76" cy="86" r="4" fill="#e5b832"/>
+    <circle cx="93" cy="91" r="5" fill="#e5b832"/>
+    <circle cx="85" cy="74" r="3" fill="#e5b832"/>
+    <text x="155" y="64" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f8d86b">3. Duo Fromager</text>
+    <text x="155" y="88" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Fromage frais ciboulette</text>
+    <text x="155" y="108" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Tranches d'emmental</text>
+    <text x="155" y="128" font-family="system-ui, sans-serif" font-size="12" fill="#9c96b3">12 triangles</text>
+  </g>
+
+  <!-- Quadrant 4: Fromage frais + chorizo -->
+  <g transform="translate(420,315)" filter="url(#shadow)">
+    <rect width="300" height="150" rx="18" fill="#211e2e" stroke="#d4af37" stroke-opacity="0.25"/>
+    <polygon points="35,112 135,112 85,36" fill="url(#bread)" stroke="#caa972" stroke-width="2"/>
+    <polygon points="46,104 124,104 85,48" fill="#fff9f4"/>
+    <circle cx="72" cy="88" r="11" fill="#c93b2b"/>
+    <circle cx="70" cy="85" r="2.2" fill="#f7dfd8"/>
+    <circle cx="76" cy="91" r="1.8" fill="#f7dfd8"/>
+    <circle cx="96" cy="86" r="11" fill="#d94635"/>
+    <circle cx="94" cy="84" r="2" fill="#f7dfd8"/>
+    <circle cx="100" cy="90" r="2" fill="#f7dfd8"/>
+    <text x="155" y="64" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#ff7b6b">4. Chorizo &amp; Frais</text>
+    <text x="155" y="88" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Fromage frais</text>
+    <text x="155" y="108" font-family="system-ui, sans-serif" font-size="13" fill="#e2dfec">• Fines tranches chorizo</text>
+    <text x="155" y="128" font-family="system-ui, sans-serif" font-size="12" fill="#9c96b3">12 triangles</text>
+  </g>
+</svg>

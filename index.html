@@ -399,6 +399,98 @@
     .station-hidden-by-poste { display: none !important; }
     .rm-row.my-poste-hit { border-left: 4px solid var(--coral); }
 
+    /* Brigade panel inside Station cards */
+    .brigade-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .brigade-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .brigade-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .brigade-member {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .brigade-member.is-chef {
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      color: var(--coral-dark);
+    }
+    .brigade-member.is-me {
+      box-shadow: 0 0 0 1.5px var(--coral);
+    }
+    .brigade-role {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.07);
+    }
+    .brigade-member.is-chef .brigade-role {
+      background: var(--coral);
+      color: #fff;
+    }
+    .brigade-empty {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .brigade-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brigade-lock-note {
+      font-size: 0.74rem;
+      color: #92400E;
+      font-weight: 600;
+    }
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .user-pill:hover { border-color: var(--coral); color: var(--coral-dark); }
+
     /* Sections */
     .section { display: none; }
     .section.active { display: block; }
@@ -1492,7 +1584,7 @@
       body { background: #fff !important; font-size: 9pt; }
       .site-header, .filter-bar, .shop-controls, .add-item-bar, .mode-bar,
       .focus-overlay, .lightbox, .qr-modal, .toast-msg, .card-done-btn, .custom-del,
-      .my-poste-picker, .my-poste-banner, .pin-poste-btn,
+      .my-poste-picker, .my-poste-banner, .pin-poste-btn, .user-pill, .brigade-actions,
       #tab-recettes .recipes-grid { display: none !important; }
       .station-hidden-by-poste { display: flex !important; }
       .stations-grid.single-focus { grid-template-columns: 1fr 1fr !important; }
@@ -1598,7 +1690,7 @@
           Recettes <span class="tab-count" id="navRecCount">0/23</span>
         </button>
         <button class="nav-tab" data-tab="courses" onclick="switchTab('courses')">
-          Liste de courses <span class="tab-count" id="navShopCount">0/76</span>
+          Liste de courses <span class="tab-count" id="navShopCount">0/79</span>
         </button>
         <button class="nav-tab" data-tab="postes" onclick="switchTab('postes')">
           Postes équipe <span class="tab-count" id="navPosteCount">0/29</span>
@@ -1625,7 +1717,7 @@
         <div class="meter-card" onclick="switchTab('courses')">
           <div class="meter-top">
             <span class="meter-label">Courses dans le panier</span>
-            <span class="meter-val" id="mShopText">0 / 76</span>
+            <span class="meter-val" id="mShopText">0 / 79</span>
           </div>
           <div class="bar-bg"><div class="bar-fill" id="mShopFill"></div></div>
         </div>
@@ -1643,17 +1735,22 @@
           <span><strong>Cuisine :</strong> 15h00 → 19h25 · <strong>Pause douche :</strong> 19h25–19h55</span>
           <span><strong>23 recettes</strong> (~455 bouchées + 64 crackers + 4 dips) + 20 burgers, 12 mozza sticks, 10 bagels décongelés</span>
         </div>
-        <label class="my-poste-picker" id="myPostePicker" title="Mémorisé uniquement sur ce téléphone">
-          <span>Mon poste :</span>
-          <select id="myPosteSelect" onchange="setMyPoste(this.value)">
-            <option value="">Tous les postes</option>
-            <option value="1">Poste 1 · Dips &amp; Levant</option>
-            <option value="2">Poste 2 · Froid &amp; Mer</option>
-            <option value="3">Poste 3 · Four &amp; Brochettes</option>
-            <option value="4">Poste 4 · Poêles &amp; Naans</option>
-            <option value="5">Poste 5 · Crostinis &amp; Buffet</option>
-          </select>
-        </label>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <button class="user-pill" id="myUserPill" onclick="editMyName()" title="Modifier votre prénom enregistré sur ce téléphone">
+            <span id="myUserLabel">Mon prénom…</span>
+          </button>
+          <label class="my-poste-picker" id="myPostePicker" title="Mémorisé uniquement sur ce téléphone">
+            <span>Mon poste :</span>
+            <select id="myPosteSelect" onchange="setMyPoste(this.value)">
+              <option value="">Tous les postes</option>
+              <option value="1">Poste 1 · Dips &amp; Levant</option>
+              <option value="2">Poste 2 · Froid &amp; Mer</option>
+              <option value="3">Poste 3 · Four &amp; Brochettes</option>
+              <option value="4">Poste 4 · Poêles &amp; Naans</option>
+              <option value="5">Poste 5 · Crostinis &amp; Buffet</option>
+            </select>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -1752,8 +1849,8 @@
     <section id="tab-postes" class="section">
       <div class="sec-header">
         <div>
-          <h2>Organisation en 5 postes parallèles</h2>
-          <p class="sec-sub">Inscrivez les prénoms et cochez chaque tâche réalisée : toute l’équipe suit l’avancement en temps réel.</p>
+          <h2>Organisation en 5 brigades parallèles</h2>
+          <p class="sec-sub">Rejoignez une brigade (1 Chef + jusqu’à 2 sous-brigadiers = 3 max) et cochez chaque tâche réalisée en temps réel.</p>
         </div>
         <div class="mode-bar">
           <button class="active" id="mode5Btn" onclick="setTeamMode(5)">5 personnes</button>
@@ -2714,7 +2811,8 @@
           { id: 'c10', qty: '1 paquet (≥ 4 tranches)', name: 'Cheddar en tranches', usedFor: '16 Hot-dogs feuilletés' },
           { id: 'c11', qty: '1 boîte (12 ou 16)', name: 'Vache qui Rit', usedFor: 'Mini Cheese Naans express' },
           { id: 'c12', qty: '350 g (1×250g + 1×125g)', name: 'Beurre demi-sel', usedFor: 'Toasts JB, Bûches Œufs de Lompe, Chips sarrasin, Egg Rolls, Naans, Muffins, Moules' },
-          { id: 'c13', qty: '10 à 12 œufs (1 boîte)', name: 'Œufs frais', usedFor: 'Egg Rolls (6) + Muffins Zaatar (1) + dorure Hot-Dogs (1)' }
+          { id: 'c13', qty: '10 à 12 œufs (1 boîte)', name: 'Œufs frais', usedFor: 'Egg Rolls (6) + Muffins Zaatar (1) + dorure Hot-Dogs (1)' },
+          { id: 'c19', qty: '1 assortiment (3–4 pièces, ~600–800 g)', name: 'Fromages pour plateau (Comté, Saint-Nectaire, Chèvre, Bleu…)', usedFor: 'Plateau de fromages du réveillon' }
         ]
       },
       {
@@ -2744,7 +2842,8 @@
           { id: 'v7', qty: '320 g (2 paquets)', name: 'Jambon cru (Prosciutto/Parme + Bayonne)', usedFor: 'Crostinis Figue-Prosciutto (150 g) + Rillettes Jambon-Ricotta (160 g)' },
           { id: 'v8', qty: '240–260 g (2 barquettes)', name: 'Carpaccio de bœuf (très fines tranches)', usedFor: 'Brochettes bœuf-fromage yakitori (16–18 tranches)' },
           { id: 'v9', qty: '200 g', name: 'Lardons fumés', usedFor: 'Tartelettes Montagne Cancoillotte (12 ou 24)' },
-          { id: 'v10', qty: '200 g (2 paquets)', name: 'Bacon en tranches', usedFor: 'Crostinis Brie fouetté (100 g) + 24 Tuiles/Sucettes Parmesan (100 g)' }
+          { id: 'v10', qty: '200 g (2 paquets)', name: 'Bacon en tranches', usedFor: 'Crostinis Brie fouetté (100 g) + 24 Tuiles/Sucettes Parmesan (100 g)' },
+          { id: 'v11', qty: '1 bloc / lobe (~400–500 g)', name: 'Foie gras de canard (mi-cuit ou entier)', usedFor: 'Buffet festif & toasts (confit d’oignons & pain d’épices déjà sur la liste)' }
         ]
       },
       {
@@ -2752,7 +2851,8 @@
         items: [
           { id: 'p1', qty: '320–350 g (2 paquets)', name: 'Saumon fumé', usedFor: 'Blinis sandwichs (200 g) + Bûches roulées Saumon-Citron vert (120 g)' },
           { id: 'p2', qty: '180–200 g', name: 'Crevettes roses cuites décortiquées', usedFor: 'Blinis sandwichs' },
-          { id: 'p3', qty: '1 pot (100 g)', name: 'Œufs de lompe rouges', usedFor: 'Mini bûches salées 4 parfums (Parfum 4)' }
+          { id: 'p3', qty: '1 pot (100 g)', name: 'Œufs de lompe rouges', usedFor: 'Mini bûches salées 4 parfums (Parfum 4)' },
+          { id: 'p4', qty: '2 grandes planches', name: 'Saumon fumé (planches buffet / apéro)', usedFor: 'Plateau de la mer & toasts (en plus des 2 paquets recettes)' }
         ]
       },
       {
@@ -2816,6 +2916,21 @@
     const STORE_KEY = 'reveillon31_v2_cache';
     const QUEUE_KEY = 'reveillon31_v2_pending';
     const MY_POSTE_KEY = 'reveillon31_my_poste';
+    const MY_USER_KEY = 'reveillon31_my_user';
+
+    function loadMyUser() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(MY_USER_KEY) || 'null');
+        if (raw && raw.id) return { id: String(raw.id), name: String(raw.name || '') };
+      } catch (_) {}
+      const created = { id: 'u_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '' };
+      try { localStorage.setItem(MY_USER_KEY, JSON.stringify(created)); } catch (_) {}
+      return created;
+    }
+    let myUser = loadMyUser();
+    function saveMyUser() {
+      try { localStorage.setItem(MY_USER_KEY, JSON.stringify(myUser)); } catch (_) {}
+    }
 
     function makeEmptyState() {
       return {
@@ -2826,6 +2941,7 @@
         roadmap: {},
         stationTasks: {},
         chefs: {},
+        brigades: {},
         customShop: {}
       };
     }
@@ -2994,36 +3110,26 @@
         } else {
           state = normalizeState(data);
         }
-      } else if (segs.length === 1) {
+      } else {
         const bucket = segs[0];
         if (state[bucket] === undefined) return;
+        let parent = state;
+        for (let i = 0; i < segs.length - 1; i++) {
+          const k = segs[i];
+          if (!parent[k] || typeof parent[k] !== 'object') parent[k] = {};
+          parent = parent[k];
+        }
+        const lastKey = segs[segs.length - 1];
         if (isPatch && data && typeof data === 'object') {
+          if (!parent[lastKey] || typeof parent[lastKey] !== 'object') parent[lastKey] = {};
           for (const [k, v] of Object.entries(data)) {
-            if (v === null) delete state[bucket][k];
-            else state[bucket][k] = v;
+            if (v === null) delete parent[lastKey][k];
+            else parent[lastKey][k] = v;
           }
         } else {
-          state[bucket] = (data && typeof data === 'object') ? data : {};
+          if (data === null) delete parent[lastKey];
+          else parent[lastKey] = data;
         }
-      } else if (segs.length === 2) {
-        const [bucket, key] = segs;
-        if (state[bucket] === undefined) return;
-        if (isPatch && data && typeof data === 'object') {
-          if (!state[bucket][key] || typeof state[bucket][key] !== 'object') state[bucket][key] = {};
-          for (const [k, v] of Object.entries(data)) {
-            if (v === null) delete state[bucket][key][k];
-            else state[bucket][key][k] = v;
-          }
-        } else {
-          if (data === null) delete state[bucket][key];
-          else state[bucket][key] = data;
-        }
-      } else if (segs.length === 3) {
-        const [bucket, k1, k2] = segs;
-        if (state[bucket] === undefined) return;
-        if (!state[bucket][k1] || typeof state[bucket][k1] !== 'object') state[bucket][k1] = {};
-        if (data === null) delete state[bucket][k1][k2];
-        else state[bucket][k1][k2] = data;
       }
       saveCache();
       renderAll();
@@ -3329,6 +3435,146 @@
       showToast('Liste de courses réinitialisée pour tout le monde.');
     }
 
+    function getBrigadeInfo(stationNum) {
+      const b = (state.brigades && state.brigades['p' + stationNum]) || {};
+      const chef = (b.chef && b.chef.id && b.chef.name) ? b.chef : null;
+      const membersObj = (b.members && typeof b.members === 'object') ? b.members : {};
+      const members = Object.values(membersObj).filter(m => m && m.id && m.name && (!chef || m.id !== chef.id));
+      const total = (chef ? 1 : 0) + members.length;
+      const amChef = !!(chef && chef.id === myUser.id);
+      const amSub = members.some(m => m.id === myUser.id);
+      return { chef, members, total, amChef, amSub, isMember: amChef || amSub };
+    }
+
+    function findMyCurrentBrigade() {
+      for (const s of STATIONS) {
+        const info = getBrigadeInfo(s.num);
+        if (info.isMember) return { num: s.num, info };
+      }
+      return null;
+    }
+
+    function ensureMyName() {
+      if (myUser.name && myUser.name.trim()) return myUser.name.trim();
+      const input = prompt('Entrez votre prénom pour rejoindre une brigade :');
+      if (!input || !input.trim()) return '';
+      myUser.name = input.trim().slice(0, 28);
+      saveMyUser();
+      renderUserPill();
+      return myUser.name;
+    }
+
+    function editMyName() {
+      const input = prompt('Votre prénom (enregistré sur ce téléphone) :', myUser.name || '');
+      if (input === null) return;
+      const clean = input.trim().slice(0, 28);
+      if (!clean) return;
+      myUser.name = clean;
+      saveMyUser();
+      // Also update display name in current brigade if already a member
+      const cur = findMyCurrentBrigade();
+      if (cur) {
+        const key = 'p' + cur.num;
+        if (cur.info.amChef) {
+          state.brigades[key].chef = { id: myUser.id, name: clean };
+          patchRemote('/brigades/' + key, { chef: { id: myUser.id, name: clean } });
+        } else if (cur.info.amSub) {
+          state.brigades[key].members[myUser.id] = { id: myUser.id, name: clean };
+          patchRemote('/brigades/' + key + '/members', { [myUser.id]: { id: myUser.id, name: clean } });
+        }
+        saveCache();
+      }
+      renderAll();
+      showToast('Prénom mis à jour : ' + clean);
+    }
+
+    function renderUserPill() {
+      const lbl = document.getElementById('myUserLabel');
+      if (lbl) lbl.textContent = myUser.name ? 'Chef : ' + myUser.name : 'Mon prénom…';
+    }
+
+    function joinBrigade(stationNum) {
+      const name = ensureMyName();
+      if (!name) return;
+
+      const target = getBrigadeInfo(stationNum);
+      if (target.isMember) return;
+      if (target.total >= 3) {
+        showToast('Cette brigade est déjà complète (3/3 personnes).');
+        return;
+      }
+
+      // Check if user is already in another brigade
+      const cur = findMyCurrentBrigade();
+      if (cur && cur.num !== stationNum) {
+        if (cur.info.amChef && cur.info.members.length > 0) {
+          showToast('Impossible : vous êtes Chef du Poste ' + cur.num + ' et vos sous-brigadiers doivent quitter d’abord.');
+          return;
+        }
+        // Leave previous brigade cleanly first
+        const prevKey = 'p' + cur.num;
+        if (cur.info.amChef) {
+          delete state.brigades[prevKey];
+          putRemote('/brigades/' + prevKey, null);
+        } else {
+          if (state.brigades[prevKey] && state.brigades[prevKey].members) {
+            delete state.brigades[prevKey].members[myUser.id];
+          }
+          patchRemote('/brigades/' + prevKey + '/members', { [myUser.id]: null });
+        }
+      }
+
+      const key = 'p' + stationNum;
+      if (!state.brigades[key] || typeof state.brigades[key] !== 'object') state.brigades[key] = {};
+      if (!target.chef) {
+        // Become the single Chef de brigade
+        const chefObj = { id: myUser.id, name };
+        state.brigades[key].chef = chefObj;
+        saveCache();
+        patchRemote('/brigades/' + key, { chef: chefObj });
+        setMyPoste(String(stationNum));
+        showToast('Vous êtes maintenant Chef de brigade du Poste ' + stationNum + ' !');
+      } else {
+        // Join as Sous-brigadier (max 2)
+        if (!state.brigades[key].members || typeof state.brigades[key].members !== 'object') {
+          state.brigades[key].members = {};
+        }
+        const subObj = { id: myUser.id, name };
+        state.brigades[key].members[myUser.id] = subObj;
+        saveCache();
+        patchRemote('/brigades/' + key + '/members', { [myUser.id]: subObj });
+        setMyPoste(String(stationNum));
+        showToast('Vous avez rejoint le Poste ' + stationNum + ' comme sous-brigadier !');
+      }
+    }
+
+    function leaveBrigade(stationNum) {
+      const info = getBrigadeInfo(stationNum);
+      if (!info.isMember) return;
+      const key = 'p' + stationNum;
+      if (info.amChef) {
+        if (info.members.length > 0) {
+          showToast('Chef verrouillé : vos sous-brigadiers doivent quitter la brigade avant vous !');
+          return;
+        }
+        delete state.brigades[key];
+        saveCache();
+        putRemote('/brigades/' + key, null);
+        if (ui.myPoste === String(stationNum)) setMyPoste('');
+        else renderAll();
+        showToast('Vous avez quitté le Poste ' + stationNum + '.');
+      } else {
+        if (state.brigades[key] && state.brigades[key].members) {
+          delete state.brigades[key].members[myUser.id];
+        }
+        saveCache();
+        patchRemote('/brigades/' + key + '/members', { [myUser.id]: null });
+        if (ui.myPoste === String(stationNum)) setMyPoste('');
+        else renderAll();
+        showToast('Vous avez quitté la brigade du Poste ' + stationNum + '.');
+      }
+    }
+
     function toggleStationTask(key) {
       const next = !state.stationTasks[key];
       if (next) state.stationTasks[key] = true;
@@ -3471,7 +3717,11 @@
         `;
       }).join('');
 
-      const chefName = state.chefs['p' + r.poste] ? ' (' + state.chefs['p' + r.poste] + ')' : '';
+      const bInfo = getBrigadeInfo(r.poste);
+      const brigadeNames = [];
+      if (bInfo.chef) brigadeNames.push('Chef : ' + bInfo.chef.name);
+      bInfo.members.forEach(m => brigadeNames.push(m.name));
+      const chefName = brigadeNames.length ? ' (' + brigadeNames.join(', ') + ')' : '';
 
       document.getElementById('focusBody').innerHTML = `
         <div class="focus-hero">
@@ -3844,7 +4094,28 @@
         const hiddenByPoste = ui.myPoste && String(s.num) !== ui.myPoste;
         const isMine = ui.myPoste === String(s.num);
         const doneCount = s.tasks.filter((_, idx) => !!state.stationTasks['t' + s.num + '_' + idx]).length;
-        const chefVal = state.chefs['p' + s.num] || '';
+        const b = getBrigadeInfo(s.num);
+        const chefLocked = b.amChef && b.members.length > 0;
+        const membersHtml = [];
+        if (b.chef) {
+          membersHtml.push(`<span class="brigade-member is-chef ${b.amChef ? 'is-me' : ''}"><span class="brigade-role">Chef</span> ${escHtml(b.chef.name)}</span>`);
+        }
+        b.members.forEach(m => {
+          const isMeSub = m.id === myUser.id;
+          membersHtml.push(`<span class="brigade-member ${isMeSub ? 'is-me' : ''}"><span class="brigade-role">Sous-brig.</span> ${escHtml(m.name)}</span>`);
+        });
+        let actionHtml = '';
+        if (b.amChef) {
+          actionHtml = chefLocked
+            ? `<button class="btn btn-sm" disabled title="Vos sous-brigadiers doivent quitter d’abord">Chef verrouillé</button><span class="brigade-lock-note">Impossible de quitter tant qu’un sous-brigadier est présent.</span>`
+            : `<button class="btn btn-sm" onclick="leaveBrigade(${s.num})">Quitter la brigade</button>`;
+        } else if (b.amSub) {
+          actionHtml = `<button class="btn btn-sm" onclick="leaveBrigade(${s.num})">Quitter la brigade</button>`;
+        } else if (b.total >= 3) {
+          actionHtml = `<button class="btn btn-sm" disabled>Brigade complète (3/3)</button>`;
+        } else {
+          actionHtml = `<button class="btn btn-coral btn-sm" onclick="joinBrigade(${s.num})">${b.chef ? 'Rejoindre (Sous-brigadier)' : 'Rejoindre (Chef de brigade)'}</button>`;
+        }
         return `
           <div class="station-card p${s.num} ${absorbed ? 'absorbed' : ''} ${hiddenByPoste ? 'station-hidden-by-poste' : ''}">
             <div class="station-top">
@@ -3855,13 +4126,22 @@
               </div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
                 <span class="aisle-badge ${doneCount === s.tasks.length ? 'done' : ''}">${doneCount}/${s.tasks.length}</span>
-                <button class="btn btn-sm pin-poste-btn ${isMine ? 'btn-coral' : ''}" onclick="setMyPoste('${isMine ? '' : s.num}')" title="Mémoriser ce poste uniquement sur ce téléphone">
-                  ${isMine ? '✓ Mon poste' : 'C’est mon poste'}
+                <button class="btn btn-sm pin-poste-btn ${isMine ? 'btn-coral' : ''}" onclick="setMyPoste('${isMine ? '' : s.num}')" title="Afficher uniquement ce poste sur ce téléphone">
+                  ${isMine ? '✓ Mon poste' : 'Afficher seul'}
                 </button>
               </div>
             </div>
 
-            <input class="chef-input" data-station="${s.num}" type="text" placeholder="Prénom du/de la chef assigné(e)…" value="${escHtml(chefVal)}" oninput="updateChefName(${s.num}, this.value)" />
+            <div class="brigade-box">
+              <div class="brigade-head">
+                <span>Brigade (${b.total} / 3 max)</span>
+                <span style="color:var(--muted);font-weight:600;">1 Chef · max 2 sous-brigadiers</span>
+              </div>
+              <div class="brigade-slots">
+                ${membersHtml.length ? membersHtml.join('') : '<span class="brigade-empty">Personne encore — le 1er à rejoindre devient Chef de brigade.</span>'}
+              </div>
+              <div class="brigade-actions">${actionHtml}</div>
+            </div>
 
             <div class="station-gear"><strong>Matériel :</strong> ${escHtml(s.gear)}</div>
 
@@ -3949,6 +4229,7 @@
     }
 
     function renderAll() {
+      renderUserPill();
       renderDashboard();
       renderRecipes();
       renderShopping();
